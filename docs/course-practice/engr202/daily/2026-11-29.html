@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGR 202 Daily Practice · Recover a Balanced Delta Impedance from Power Readings</title>
+<style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+</style></head><body><main>
+<a href="../../../engr202/">ENGR 202</a>
+<p><time datetime="2026-11-29">November 29, 2026</time></p>
+<h1>Recover a Balanced Delta Impedance from Power Readings</h1>
+<article class="worksheet">
+<p>A balanced three-phase source supplies the delta-connected load shown through ideal wires. The line-to-line voltage magnitude is <strong>120 V RMS</strong>. At the operating frequency, a three-phase power analyzer reports total absorbed average power <strong>P = 2160 W</strong> and total absorbed reactive power <strong>Q = −1620 var</strong>. All three branch impedances are identical. Use the passive sign convention for load power.</p>
+<figure><svg viewBox="0 0 540 285" role="img" aria-labelledby="circuit-title circuit-desc">
+<title id="circuit-title">Balanced delta load with three unknown identical impedances</title><desc id="circuit-desc">Three identical branch impedances connect phases a to b, b to c, and c to a in a triangle. Each supply line connects to one vertex.</desc>
+<g class="wire"><path d="M270 38 130 226H410Z M270 38H436 M130 226H40 M410 226H500"/></g>
+<g fill="#f6faf8" stroke="currentColor" stroke-width="2.6"><rect x="172" y="118" width="56" height="33" rx="3" transform="rotate(-53.3 200 134.5)"/><rect x="312" y="118" width="56" height="33" rx="3" transform="rotate(53.3 340 134.5)"/><rect x="242" y="209.5" width="56" height="33" rx="3"/></g>
+<g class="node"><circle cx="270" cy="38" r="4"/><circle cx="130" cy="226" r="4"/><circle cx="410" cy="226" r="4"/></g>
+<g text-anchor="middle"><text x="447" y="44">a</text><text x="27" y="232">b</text><text x="515" y="232">c</text><text x="200" y="141">Z</text><text x="340" y="141">Z</text><text x="270" y="233">Z</text><text x="270" y="273">Three identical branches</text></g>
+</svg></figure>
+<p><strong>Show your work.</strong> Find the complex power of one branch, then derive its impedance using the voltage across that branch. Find the supply line-current magnitude and state on paper whether the overall power factor is leading or lagging. Enter answers to three significant figures.</p>
+<form id="answers"><ol type="a"><li><label for="s">Magnitude of total three-phase complex power (VA)</label><input id="s" type="number" step="any" required data-answer="2700"></li>
+<li><label for="pf">Overall power factor (decimal)</label><input id="pf" type="number" step="any" required data-answer="0.8"></li>
+<li><label for="r">Resistance of each delta branch (Ω)</label><input id="r" type="number" step="any" required data-answer="12.8"></li>
+<li><label for="x">Signed reactance of each delta branch (Ω)</label><input id="x" type="number" step="any" required data-answer="-9.6"></li>
+<li><label for="line">Magnitude of each supply line current (A RMS)</label><input id="line" type="number" step="any" required data-answer="12.990381056766578"></li></ol><button type="submit">Check answers</button><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文推导</summary><ol type="a">
+<li>总复功率 S = 2160 − j1620 VA，幅值 |S| = √(2160² + 1620²) = 2700 VA。</li>
+<li>PF = P/|S| = 2160/2700 = 0.800。Q 为负，负载为容性，功率因数为 leading。</li>
+<li>平衡负载的每条 Δ 支路复功率为 S<sub>branch</sub> = S/3 = 720 − j540 VA。Δ 支路电压幅值等于线电压，为 120 V。由 S<sub>branch</sub> = |V<sub>branch</sub>|²/Z*，得 Z = 120²/(720 + j540) = 12.8 − j9.6 Ω。因此电阻为 12.8 Ω。</li>
+<li>阻抗虚部为 −9.60 Ω，保留负号。</li>
+<li>每条支路 |S<sub>branch</sub>| = 900 VA，支路电流幅值为 900/120 = 7.50 A。Δ 接线电流幅值为 √3 倍支路电流，故 |I<sub>line</sub>| = 7.50√3 ≈ 13.0 A RMS。</li>
+</ol><p>交叉验证：|Z| = 16 Ω，每支路电流 120/16 = 7.50 A。三支路总有功功率为 3(7.50)²(12.8) = 2160 W，总无功为 3(7.50)²(−9.6) = −1620 var。</p></details></article>
+<p lang="zh">原创题，参考 <a href="../hw5-9-midterm/hw9.html#question-4">HW 9 的三相功率读数练习</a>和 <a href="../hw5-9-midterm/hw9.html#question-2">平衡 Δ 负载</a>，改为从总功率反推支路阻抗。</p>
+</main>
+<script>
+const form = document.querySelector('#answers');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = Array.from(form.querySelectorAll('[data-answer]'));
+  const results = fields.map((field, index) => {
+    const answer = Number(field.dataset.answer);
+    const tolerance = 0.005 * Math.abs(answer);
+    const correct = Math.abs(field.valueAsNumber - answer) <= tolerance;
+    return '(' + 'abcdef'[index] + ') ' + (correct ? 'Correct' : 'Try again');
+  });
+  form.querySelector('output').textContent = results.join(' · ');
+});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
