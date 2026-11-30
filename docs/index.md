@@ -16,6 +16,8 @@ Several articles began as personal technical notes or Chinese answers on Zhihu a
 
 按课程查看 MTH 231、ENGR 202、ENGR 103 和 MTH 256 最近新增的练习网页。
 
+[**MTH 256 · 拉普拉斯变换推导排序题（27 题） →**](course-practice/differential-equations/laplace-proof-ordering/)
+
 ## Contact
 
 [Add me on WeChat · 微信二维码](wechat.md)
