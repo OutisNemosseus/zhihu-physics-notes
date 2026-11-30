@@ -38,6 +38,8 @@ title: 近期练习链接
 
 ## MTH 256 · 微分方程
 
+- [拉普拉斯变换推导排序题（27 题）](../differential-equations/laplace-proof-ordering/)
+
 - [Laplace 与阶跃函数 · 10 道作业同型原创复习（2026-11-30）](../differential-equations/laplace-heaviside-homework-review/)
 
 - [Exam 2 至 Final · Laplace 变换 · 28 道选择题](../differential-equations/laplace-exam2-final/)
