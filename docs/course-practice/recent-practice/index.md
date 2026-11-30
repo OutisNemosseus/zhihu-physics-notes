@@ -40,6 +40,8 @@ title: 近期练习链接
 
 ## MTH 256 · 微分方程
 
+- [轮换 09 · Dirac 冲量 · 5 道原创复习题（2026-11-30）](../differential-equations/rotation-09-dirac-impulse/)
+
 - [拉普拉斯变换推导排序题（27 题）](../differential-equations/laplace-proof-ordering/)
 
 - [Laplace 与阶跃函数 · 10 道作业同型原创复习（2026-11-30）](../differential-equations/laplace-heaviside-homework-review/)
