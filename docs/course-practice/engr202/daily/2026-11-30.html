@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGR 202 Daily Practice · Find the Thevenin Equivalent and Match the AC Load</title>
+<style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+</style></head><body><main>
+<a href="../../../engr202/">ENGR 202</a>
+<p><time datetime="2026-11-30">November 30, 2026</time></p>
+<h1>Find the Thevenin Equivalent and Match the AC Load</h1>
+<article class="worksheet">
+<p>An ideal source <strong>Vₛ = 20.0∠0° V RMS</strong> supplies the network shown at a fixed frequency. The resistor is <strong>4.00 Ω</strong> and the ideal inductor has impedance <strong>j4.00 Ω</strong> at this frequency. A passive adjustable load Z<sub>L</sub> can be connected across terminals a and b. Both its resistance and reactance can be chosen.</p>
+<figure><svg viewBox="0 0 590 270" role="img" aria-labelledby="circuit-title circuit-desc">
+<title id="circuit-title">AC network with a removable load across terminals a and b</title><desc id="circuit-desc">The source top terminal feeds a four ohm resistor leading to terminal a. An inductor of reactance j4 ohms connects from a to b. Terminal b connects to the source bottom terminal. The removable load connects in parallel with the inductor across a and b.</desc>
+<g class="wire"><path d="M73 116V70h73l8-9 10 18 10-18 10 18 10-18 10 18 10-18 8 9h246v48M73 166v57h395v-43M330 70v48a12 10 0 0 1 0 20a12 10 0 0 1 0 20a12 10 0 0 1 0 20a12 10 0 0 1 0 20v25"/><circle cx="73" cy="141" r="25"/><path d="M58 141q7.5-14 15 0t15 0"/><rect x="427" y="118" width="82" height="62" rx="3" stroke-dasharray="5 4"/></g>
+<g class="node"><circle cx="330" cy="70" r="4"/><circle cx="330" cy="223" r="4"/><circle cx="468" cy="70" r="4"/><circle cx="468" cy="223" r="4"/></g>
+<g text-anchor="middle"><text x="192" y="40">4.00 Ω</text><text x="272" y="163">j4.00 Ω</text><text x="468" y="156">Z<tspan baseline-shift="sub" font-size="14">L</tspan></text><text x="488" y="58">a</text><text x="488" y="243">b</text><text x="73" y="250">20.0 V RMS</text></g>
+</svg></figure>
+<p><strong>Show your work.</strong> First remove Z<sub>L</sub> and find Vₜₕ = Vₐ − Vᵦ. Then turn off the independent source and find Zₜₕ seen looking into a–b. Use those results to choose Z<sub>L</sub> for maximum average power. Enter answers to three significant figures.</p>
+<form id="answers"><ol type="a"><li><label for="v">Open-circuit Thevenin voltage magnitude |Vₜₕ| (V RMS)</label><input id="v" type="number" step="any" required data-answer="14.142135623730951"></li>
+<li><label for="phase">Angle of Vₜₕ relative to Vₛ (degrees)</label><input id="phase" type="number" step="any" required data-answer="45"></li>
+<li><label for="r">Optimal load resistance for maximum average load power (Ω)</label><input id="r" type="number" step="any" required data-answer="2"></li>
+<li><label for="x">Optimal signed load reactance (Ω)</label><input id="x" type="number" step="any" required data-answer="-2"></li>
+<li><label for="p">Maximum average power absorbed by the load (W)</label><input id="p" type="number" step="any" required data-answer="25"></li></ol><button type="submit">Check answers</button><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文推导</summary>
+<p>移除负载后，电感仍留在电路内。由分压得 Vₜₕ = 20(j4)/(4 + j4) = 10 + j10 V RMS。</p><ol type="a">
+<li>|Vₜₕ| = √(10² + 10²) = √200 ≈ 14.1 V RMS。</li>
+<li>Vₜₕ 的实部、虚部均为正且相等，相角为 +45.0°。</li>
+<li>求等效阻抗时，将独立理想电压源短路。从 a–b 看进去，4 Ω 电阻与 j4 Ω 电感并联。Zₜₕ = (4×j4)/(4 + j4) = 2 + j2 Ω。最佳复负载为 Zₜₕ 的共轭，故负载电阻为 2.00 Ω。</li>
+<li>最佳负载的电抗为 −2.00 Ω，故 Z<sub>L</sub> = 2 − j2 Ω。</li>
+<li>匹配后总串联阻抗为 Zₜₕ + Z<sub>L</sub> = 4 Ω。I<sub>L</sub> = (10 + j10)/4 = 2.5 + j2.5 A。|I<sub>L</sub>|² = 12.5 A²，所以 P<sub>L,max</sub> = 12.5 × 2 = 25.0 W。等效公式给出相同结果，P<sub>max</sub> = |Vₜₕ,RMS|²/[4Re(Zₜₕ)] = 200/8 = 25 W。</li>
+</ol><p>用原电路核对，接上最佳负载后 j4 ∥ (2 − j2) = 4 Ω，端口电压为 10 V。负载电流 10/(2 − j2) = 2.5 + j2.5 A，与等效电路一致。</p></details></article>
+<p lang="zh">原创题，参考 <a href="../hw5-9-midterm/hw6.html#question-2">HW 6 的最大平均功率传输考点</a>，加入交流 Thévenin 等效网络求解。</p>
+</main>
+<script>
+const form = document.querySelector('#answers');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = Array.from(form.querySelectorAll('[data-answer]'));
+  const results = fields.map((field, index) => {
+    const answer = Number(field.dataset.answer);
+    const tolerance = 0.005 * Math.abs(answer);
+    const correct = Math.abs(field.valueAsNumber - answer) <= tolerance;
+    return '(' + 'abcdef'[index] + ') ' + (correct ? 'Correct' : 'Try again');
+  });
+  form.querySelector('output').textContent = results.join(' · ');
+});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
