@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGR 202 Daily Practice · Current-Driven Parallel RLC Resonance</title>
+<style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+</style></head><body><main>
+<a href="../../../engr202/">ENGR 202</a>
+<p><time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Current-Driven Parallel RLC Resonance</h1>
+<article class="worksheet">
+<p>An ideal variable-frequency sinusoidal current source supplies <strong>0.200∠0° A RMS</strong> to the parallel network shown. Its current magnitude remains constant as the frequency changes. The components are <strong>R = 200 Ω</strong>, <strong>L = 50.0 mH</strong> and <strong>C = 20.0 μF</strong>. Both reactive components are ideal.</p>
+<figure><svg viewBox="0 0 650 265" role="img" aria-labelledby="circuit-title circuit-desc">
+<title id="circuit-title">Current source driving a parallel RLC network</title><desc id="circuit-desc">A sinusoidal current source, resistor, ideal inductor and ideal capacitor all connect across the same top and bottom nodes. The source current arrow points upward into the top node. Branch currents flow from top to bottom.</desc>
+<g class="wire"><path d="M74 112V63H547v67M74 162v64h473v-82M239 63v53m0 60v50M397 63v47a12 10 0 0 1 0 20a12 10 0 0 1 0 20a12 10 0 0 1 0 20a12 10 0 0 1 0 20v36M527 130h40m-40 14h40"/><rect x="225" y="116" width="28" height="60"/><circle cx="74" cy="137" r="25"/><path d="M74 153V121m-7 10 7-10 7 10"/></g>
+<g class="node"><circle cx="239" cy="63" r="4"/><circle cx="397" cy="63" r="4"/><circle cx="239" cy="226" r="4"/><circle cx="397" cy="226" r="4"/></g>
+<g text-anchor="middle"><text x="74" y="35">Iₛ = 0.200 A RMS</text><text x="239" y="99">R = 200 Ω</text><text x="397" y="99">L = 50.0 mH</text><text x="547" y="99">C = 20.0 μF</text><text x="315" y="252">Common return</text></g>
+</svg></figure>
+<p><strong>Show your work.</strong> Write the input admittance, find resonance by cancelling susceptance, and calculate the three branch-current phasors. Define f₁ and f₂ as the positive frequencies where the resistor power is half its resonant maximum. Derive the half-power bandwidth from that condition. Enter answers to three significant figures.</p>
+<form id="answers"><ol type="a"><li><label for="f">Resonant frequency f₀ (Hz)</label><input id="f" type="number" step="any" required data-answer="159.15494309189535"></li>
+<li><label for="v">Voltage magnitude across the parallel network at resonance (V RMS)</label><input id="v" type="number" step="any" required data-answer="40"></li>
+<li><label for="il">Inductor branch current magnitude at resonance (A RMS)</label><input id="il" type="number" step="any" required data-answer="0.8"></li>
+<li><label for="p">Average power absorbed by the network at resonance (W)</label><input id="p" type="number" step="any" required data-answer="8"></li>
+<li><label for="bw">Half-power bandwidth f₂ − f₁ (Hz)</label><input id="bw" type="number" step="any" required data-answer="39.78873577297384"></li></ol><button type="submit">Check answers</button><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文推导</summary>
+<p>并联电路先求导纳，Y(jω) = 1/R + j[ωC − 1/(ωL)]。端口电压 V = Iₛ/Y。</p><ol type="a">
+<li>谐振时 ω₀C = 1/(ω₀L)，所以 ω₀ = 1/√(LC) = 1/√[(0.0500)(20.0×10⁻⁶)] = 1000 rad/s。f₀ = ω₀/(2π) ≈ 159 Hz。</li>
+<li>此时 Y = 1/200 S，Z = 200 Ω，故 V = IₛR = 0.200 × 200 = 40.0∠0° V RMS。</li>
+<li>I<sub>L</sub> = V/(jω₀L) = 40/(j50) = −j0.800 A，幅值 0.800 A。电容电流 I<sub>C</sub> = jω₀CV = +j0.800 A，两者在源端相互抵消。电阻电流 I<sub>R</sub> = 40/200 = 0.200 A。</li>
+<li>理想电感和电容的平均功率为零，网络平均功率为 P = |V|²/R = 40²/200 = 8.00 W。源功率也为 Re(VIₛ*) = 40 × 0.200 = 8 W。</li>
+<li>令 B = ωC − 1/(ωL)。P = |Iₛ|²/[R((1/R)² + B²)]，谐振时最大。半功率条件为 |B| = 1/R。两根为 ω₁ = [√((1/R)² + 4C/L) − 1/R]/(2C)，ω₂ = [√((1/R)² + 4C/L) + 1/R]/(2C)。相减得 Δω = 1/(RC) = 250 rad/s，故 f₂ − f₁ = 250/(2π) ≈ 39.8 Hz。</li>
+</ol></details></article>
+<p lang="zh">原创题，参考 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%203%20Second%20Order%20Filters.pdf">OSU ENGR 202 · Kyle Webb 第 3 节的并联谐振与带宽</a>。</p>
+</main>
+<script>
+const form = document.querySelector('#answers');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = Array.from(form.querySelectorAll('[data-answer]'));
+  const results = fields.map((field, index) => {
+    const answer = Number(field.dataset.answer);
+    const tolerance = 0.005 * Math.abs(answer);
+    const correct = Math.abs(field.valueAsNumber - answer) <= tolerance;
+    return '(' + 'abcdef'[index] + ') ' + (correct ? 'Correct' : 'Try again');
+  });
+  form.querySelector('output').textContent = results.join(' · ');
+});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
