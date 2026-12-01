@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGR 103 · HW9 / HW2 / ICA3 原创练习</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f7;color:#182d3c;font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:clamp(12px,4vw,32px)}a{color:#0b5466}header{border-bottom:1px solid #adcad4}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.14}.eyebrow,.meta,figcaption{font-size:.88rem;color:#3e5662}nav,.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;align-items:center}button{min-height:44px;min-width:44px;font:inherit;color:#0a4759;background:white;border:1px solid #738f9a;border-radius:.45rem;padding:.4rem .55rem;cursor:pointer}button[aria-current]{background:#0b5667;color:white}button:disabled{cursor:default;opacity:.48}article{background:white;border:1px solid #afc5ce;border-radius:.65rem;padding:clamp(12px,4vw,22px)}h2{margin:0;font-size:1.25rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.85rem,2.5vw,1rem);background:#edf6f8;padding:.85rem;border-radius:.35rem;line-height:1.55}summary{padding:.6rem 0;color:#09596a;font-weight:700;cursor:pointer}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #00798d;outline-offset:3px}figure{margin:1rem 0}svg{max-width:100%;height:auto;font:14px system-ui,sans-serif;display:block}svg text{stroke:none;fill:#16374b}.pol,.mesh{text-anchor:middle;font-weight:bold}.mesh{fill:#086950}[hidden]{display:none!important}
+</style></head><body><main><header><a href="../../recent-practice/">‹ 近期练习</a><p class="eyebrow">ENGR 103 / 2026-11-30</p><h1>Python 作业同型练习</h1><p>10 道原创题。先练最新已核实的 HW9，再用 HW2 和 ICA3 复习。CSV 均为原创数据。答案默认收起。</p><p class="meta">HW9 第 3 题的梯形法另见 <a href="../rotation-07-composite-trapezoid/">已有 5 道梯形法练习</a>。</p></header>
+<nav aria-label="题号导航"><button type="button" aria-label="第 1 题">1</button><button type="button" aria-label="第 2 题">2</button><button type="button" aria-label="第 3 题">3</button><button type="button" aria-label="第 4 题">4</button><button type="button" aria-label="第 5 题">5</button><button type="button" aria-label="第 6 题">6</button><button type="button" aria-label="第 7 题">7</button><button type="button" aria-label="第 8 题">8</button><button type="button" aria-label="第 9 题">9</button><button type="button" aria-label="第 10 题">10</button></nav>
+<article><h2>1 · HW9 · 四网孔联立</h2><p class="meta">教师 HW9 第 1 题</p><p>四个网孔电流 I₁、I₂、I₃、I₄ 均取顺时针。用 NumPy 解图中的 4×4 网孔方程；显示四个网孔电流，并据此确定每只电阻的支路电流。支路 R₁…R₈ 的参考方向依次为 →、←、←、↓、↑、←、↓、←。数值单位为 V、Ω，输出用 A。</p><pre>系数矩阵 A：
+      44       -9      -13        0
+      -9       51       -7      -16
+     -13       -7       31      -11
+       0      -16      -11       44
+右端向量 b：[24,0,-15,38]</pre><figure><svg width="490" height="400" viewBox="0 0 490 400" role="img" aria-labelledby="diagram"><title id="diagram">四网孔电路、元件数值、三个电源极性和顺时针网孔参考方向</title><g fill="none" stroke="#234155" stroke-width="2"><path d="M55 78H190 M245 78H400V141 M55 78V96m0 28v32H111m55 0h133m55 0h46v12m0 28v57m0 0v37m0 28v39H352m-55 0H55V266m0 -55v-55 M225 156v25m0 55v42m0 55v24 M225 253h74m55 0h46"/><path d="M400 141v15"/><polyline points="190,78 200,78 205,73 210,83 215,73 220,83 225,73 230,83 235,78 245,78"/><polyline points="111,156 121,156 126,151 131,161 136,151 141,161 146,151 151,161 156,156 166,156"/><polyline points="299,156 309,156 314,151 319,161 324,151 329,161 334,151 339,161 344,156 354,156"/><polyline points="225,181 225,191 220,196 230,201 220,206 230,211 220,216 230,221 225,226 225,236"/><polyline points="55,211 55,221 50,226 60,231 50,236 60,241 50,246 60,251 55,256 55,266"/><polyline points="299,253 309,253 314,248 319,258 324,248 329,258 334,248 339,258 344,253 354,253"/><polyline points="225,278 225,288 220,293 230,298 220,303 230,308 220,313 230,318 225,323 225,333"/><polyline points="297,357 307,357 312,352 317,362 322,352 327,362 332,352 337,362 342,357 352,357"/><circle cx="55" cy="110" r="14" fill="#fffbec"/><text x="55" y="107" class="pol">+</text><text x="55" y="120" class="pol">−</text><text x="51" y="88" text-anchor="start">V1=24 V</text><circle cx="400" cy="182" r="14" fill="#fffbec"/><text x="400" y="179" class="pol">+</text><text x="400" y="192" class="pol">−</text><text x="404" y="160" text-anchor="end">V2=15 V</text><circle cx="400" cy="304" r="14" fill="#fffbec"/><text x="400" y="301" class="pol">−</text><text x="400" y="314" class="pol">+</text><text x="404" y="282" text-anchor="end">V3=38 V</text></g><g><text x="218" y="64" text-anchor="middle">R1=22 Ω</text><text x="138" y="144" text-anchor="middle">R2=9 Ω</text><text x="326" y="144" text-anchor="middle">R3=13 Ω</text><text x="191" y="204" text-anchor="middle">R4=7 Ω</text><text x="95" y="242" text-anchor="middle">R5=19 Ω</text><text x="326" y="240" text-anchor="middle">R6=11 Ω</text><text x="181" y="307" text-anchor="middle">R7=16 Ω</text><text x="326" y="380" text-anchor="middle">R8=17 Ω</text><path d="M209 121 a17 17 0 1 1 33 0m0 0l-2 -7m2 7 7 -3" fill="none" stroke="#086950" stroke-width="1.6"/><text x="225" y="118" class="mesh">I1</text><path d="M116 268 a17 17 0 1 1 33 0m0 0l-2 -7m2 7 7 -3" fill="none" stroke="#086950" stroke-width="1.6"/><text x="132" y="265" class="mesh">I2</text><path d="M298 206 a17 17 0 1 1 33 0m0 0l-2 -7m2 7 7 -3" fill="none" stroke="#086950" stroke-width="1.6"/><text x="314" y="203" class="mesh">I3</text><path d="M298 310 a17 17 0 1 1 33 0m0 0l-2 -7m2 7 7 -3" fill="none" stroke="#086950" stroke-width="1.6"/><text x="314" y="307" class="mesh">I4</text><circle cx="55" cy="156" r="3" fill="#234155"/><circle cx="225" cy="156" r="3" fill="#234155"/><circle cx="400" cy="156" r="3" fill="#234155"/><circle cx="225" cy="253" r="3" fill="#234155"/><circle cx="400" cy="253" r="3" fill="#234155"/><circle cx="225" cy="357" r="3" fill="#234155"/></g></svg><figcaption>原创电路图：箭头为各网孔的正方向；电阻支路参考方向见题干。</figcaption></figure><details><summary>查看答案</summary><pre>I₁… I₄ (A)：[0.767979,0.54955,0.3727,1.156648]
+R₁… R₈ (A)：[0.767979,0.218428,0.395278,0.17685,0.54955,-0.783948,-0.607097,1.156648]
+顺时针看共享支路：R₂=I₁−I₂，R₃=I₁−I₃，R₄=I₂−I₃，R₆=I₃−I₄，R₇=I₂−I₄。</pre></details></article>
+<article hidden><h2>2 · HW9 · 前向差分</h2><p class="meta">教师 HW9 第 2 题</p><p>用 20 个等间隔样本（含端点）生成电荷数组。画上下两个子图：上图只画 y(t)；下图叠画解析导数和前向差分，标明图例和单位。差分放在前一采样时刻，共 19 个，不给末点硬补一个值。</p><pre>0 ≤ t ≤ 2 s；y(t) = 1.4 sin(πt) C
+解析导数：1.4π cos(πt) A</pre><details><summary>查看答案</summary><pre>t = np.linspace(0, 2, 20)
+d_exact = 1.4*np.pi*np.cos(np.pi*t)
+d_forward = np.diff(y)/np.diff(t)；在 t[:-1] 上画。
+Δt = 2/19 s；第一个近似值 4.318503 A，最后一个 4.318503 A。</pre></details></article>
+<article hidden><h2>3 · HW9 · 八阶曲线拟合</h2><p class="meta">教师 HW9 第 4 题</p><p>读取下载的数据。用 np.polynomial.Polynomial.fit(x, y, 8) 拟合八阶多项式。在同一轴上绘制离散点和拟合曲线；横纵轴都标 m，图例区分数据与曲线。 图例给出拟合多项式（可显示缩放变量 u=(x−5)/5 的形式）。</p><pre>position.csv：逗号分隔，1 行表头、11 个数据点；x_m、y_m 都是 m。</pre><p><a download href="position.csv">下载 position.csv</a></p><details><summary>查看答案</summary><pre>x, y = np.loadtxt('position.csv', delimiter=',', skiprows=1, unpack=True)
+p = np.polynomial.Polynomial.fit(x, y, 8)
+用足够密的 x_fit 绘制 p(x_fit)。若设 u=(x−5)/5，按 u 的 0 至 8 次排列系数约为：[0.12,0.26,-0.52,0.13,0.41,-0.16,-0.28,0.08,0.09].
+校验：p(5) ≈ 0.12 m。</pre></details></article>
+<article hidden><h2>4 · HW2 · 七角度抛射数组</h2><p class="meta">教师 HW2 第 1 题 · 复习</p><p>用 NumPy 建立七个发射角的数组，计算并输出对应的射程数组 s 和峰值高度数组 h，两组结果都标 m。输入为角度制，传给三角函数前转弧度。本题无需 CSV 或图。</p><pre>v₀ = 230 m/s；g = 9.81 m/s²
+θ = [12,22,32,42,52,62,72] °
+s = v₀² sin(2θ)/g；h = v₀² sin²(θ)/(2g)</pre><details><summary>查看答案</summary><pre>s [m] ≈ [2193.31,3745.92,4846.71,5362.92,5232.28,4470.55,3169.61]
+h [m] ≈ [116.55,378.36,757.14,1207.2,1674.25,2101.97,2438.76]</pre></details></article>
+<article hidden><h2>5 · HW2 · 六行三列压力表</h2><p class="meta">教师 HW2 第 2 题 · 复习</p><p>用 np.meshgrid 生成高度和比重的二维网格；计算 6 行 3 列的压力表，按给定顺序每行对应一个高度，每列对应一种液体，输出单位 Pa。无需 CSV 或绘图。</p><pre>h [m] = [7,9,11,13,15,17]
+sg = [0.91,1.07,1.31]；g = 9.81 m/s²
+ρ = 1000 sg kg/m³；P = ρgh</pre><details><summary>查看答案</summary><pre>SG, H = np.meshgrid(sg, h)
+P = 1000*SG*9.81*H；P.shape == (6, 3)
+ 62489.7  73476.9  89957.7
+ 80343.9  94470.3 115659.9
+ 98198.1 115463.7 141362.1
+116052.3 136457.1 167064.3
+133906.5 157450.5 192766.5
+151760.7 178443.9 218468.7</pre></details></article>
+<article hidden><h2>6 · HW2 · 用切片和拼接生成 D–H</h2><p class="meta">教师 HW2 第 3 题 · 复习</p><p>用下列原创数组做索引、切片和拼接。D 取 A 第 3 列（shape (3,)）；E 将 B 与 D 并排（shape (3,2)）；F 按 B 后 D 拼成一维数组（shape (6,)，不是 (6,1)）；G 将 C 的前三个元素作为 A 的第 4 行（shape (4,3)）；H 按 A 的第 1 行第 3 列、C 的第 1 行第 2 列、B 的第 2 行第 1 列依次取值。标名输出 E、F、G、H。</p><pre>A = [[3,-2,8],[6,1,-4],[11,7,5]]
+B = [[9],[-6],[12]]
+C = [[14,-7,16,2]]</pre><details><summary>查看答案</summary><pre>D = [8,-4,5]
+E = [[9,8],[-6,-4],[12,5]]
+F = [9,-6,12,8,-4,5]
+G = [[3,-2,8],[6,1,-4],[11,7,5],[14,-7,16]]
+H = [8,-7,-6]</pre></details></article>
+<article hidden><h2>7 · HW2 · 六元线性方程组</h2><p class="meta">教师 HW2 第 4 题 · 复习</p><p>求解 Ax=b，逐个显示 a、b、c、d、e、f 的值（m）。列顺序依次是 a 到 f；矩阵每行给出一条完整方程的六个系数。无需 CSV 或绘图。</p><pre>A =
+       3       -5        6     -2.5      2.2        3
+    -2.5        4        3       -1       -3        6
+       4        2       -5        4       -1        3
+     1.7       -3        2        5       -2        5
+       5        2       -3       -4       -5      2.5
+       2        3       -2        5       -3       -5
+右端向量 = [57.72,-29.85,-28.3,6.67,-24.15,-28.9]</pre><details><summary>查看答案</summary><pre>np.linalg.solve(A, rhs) ≈ [2.1,-4.8,3.2,-1.2,3.6,-0.9] m。
+此向量回代得到 [57.72,-29.85,-28.3,6.67,-24.15,-28.9]。</pre></details></article>
+<article hidden><h2>8 · ICA3 · 电压散点和线性拟合</h2><p class="meta">教师 ICA3 第 1 题 · 复习</p><p>导入 CSV，将第一列作 x、第二列作 y。画蓝底红边圆点（大小 8、边宽 2）与 teal 虚线直线拟合（宽 2）。标题写“阈值电压测试”，蓝色粗体 20 pt、pad 10；横轴“时间 [s]”、纵轴“阈值电压 [V]”，蓝色半粗体 15 pt、labelpad 4、居中；加图例和蓝色网格。</p><pre>threshold.csv：逗号分隔，表头 time_s（s）、threshold_v（V）；12 个原创数据点。</pre><p><a download href="threshold.csv">下载 threshold.csv</a></p><details><summary>查看答案</summary><pre>读两列可用 np.loadtxt(..., delimiter=',', skiprows=1, unpack=True)。用 np.polyfit(time, voltage, 1)。
+拟合线：y ≈ 0.0119808x + 0.9302949 V。</pre></details></article>
+<article hidden><h2>9 · ICA3 · 指数拟合和对数纵轴</h2><p class="meta">教师 ICA3 第 3 题 · 复习</p><p>数据为模拟的芯片晶体管数。导入 CSV，年份为横轴、晶体管数为纵轴；画浅蓝色实心圆（大小 8、黑色描边）及指数拟合曲线，纵轴设对数尺度。标题“模拟芯片晶体管数量趋势”，轴标写明单位，加图例和黑色网格。</p><pre>chip-count.csv：逗号分隔，第一列 transistor_count（个），第二列 year（公历年）；15 个正数样本。</pre><p><a download href="chip-count.csv">下载 chip-count.csv</a></p><details><summary>查看答案</summary><pre>用 ln(count) 关于 year−1973 拟合直线，再指数还原。
+N ≈ 3317.712 × exp(0.3097215(year−1973))。
+用 ax.set_yscale('log')，而不是先把绘图用的 y 替换成 ln(N)。</pre></details></article>
+<article hidden><h2>10 · ICA3 · 三个轴、四次画线</h2><p class="meta">教师 ICA3 第 4 题 · 复习</p><p>从公式生成 α（含端点）与两条曲线。左上只画 y₁，左下只画 y₂，右侧跨两行并叠画 y₁、y₂。用蓝色实线和红色虚线区别；三图各有对应函数标题、图例、蓝色网格、横轴 Angle α [rad]、纵轴 Amplitude [V]。横轴用 0、π/2、π、3π/2、2π 刻度标签。不读 CSV。</p><pre>α = 0 到 2π，步长 π/12
+y₁ = 1.3 sin(α) V；y₂ = 0.8 cos(α) V
+┌──────────┬──────────────┐
+│ y₁       │              │
+├──────────┤ y₁ 与 y₂     │
+│ y₂       │              │
+└──────────┴──────────────┘</pre><details><summary>查看答案</summary><pre>α = np.linspace(0, 2*np.pi, 25)。检查 α=π/2 时 (y₁,y₂)=(1.3,0) V；α=π 时为 (0,−0.8) V。
+2×2 GridSpec：axes 坐标 [0,0]、[1,0]、[:,1]。曲线数依次 1、1、2。</pre></details></article>
+<div class="controls"><button id="prev" type="button" disabled>上一题</button><span id="pos" aria-live="polite">第 1 / 10 题</span><button id="next" type="button">下一题</button></div></main><script>
+"use strict";const cards=[...document.querySelectorAll("article")],nums=[...document.querySelectorAll("nav button")],prev=document.getElementById("prev"),next=document.getElementById("next"),pos=document.getElementById("pos");let current=0;
+function show(index,write){current=Math.min(cards.length-1,Math.max(index,0));cards.forEach((item,i)=>{item.hidden=i!==current;item.querySelector("details").open=false;});nums.forEach((item,i)=>{if(i===current)item.setAttribute("aria-current","step");else item.removeAttribute("aria-current");});prev.disabled=current===0;next.disabled=current===cards.length-1;pos.textContent="第 "+(current+1)+" / "+cards.length+" 题";if(write)history.replaceState(null,"","#q"+(current+1));}
+function hash(){const m=/^#q(\d{1,3})$/.exec(location.hash);return m?Number(m[1])-1:0;}
+nums.forEach((item,i)=>item.addEventListener("click",()=>show(i,true)));prev.addEventListener("click",()=>show(current-1,true));next.addEventListener("click",()=>show(current+1,true));addEventListener("hashchange",()=>show(hash(),false));show(hash(),false);
+</script></body></html>
