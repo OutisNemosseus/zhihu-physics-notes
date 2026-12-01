@@ -12,6 +12,10 @@ Several articles began as personal technical notes or Chinese answers on Zhihu a
 
 ## 近期练习汇总
 
+[**MTH 256 · Laplace 公式表版步骤选择题（28 题 · 96 步）**](course-practice/differential-equations/laplace-table-step-quiz/)
+
+直接使用期末公式表，逐步选择，提交后判分。
+
 [**MTH 256 · Laplace 排序步骤选择题（先选择，再提交判分）**](course-practice/differential-equations/laplace-step-quiz/)
 
 把推导的每一步变成选择题；选好后点击「提交答案」才显示对错。
