@@ -13,3 +13,28 @@ document.querySelectorAll('[data-done]').forEach(box=>{box.checked=read('done:'+
 document.querySelectorAll('[data-draft]').forEach(t=>{t.value=read('draft:'+t.dataset.draft)||'';t.addEventListener('input',()=>{const ok=save('draft:'+t.dataset.draft,t.value);t.closest('details').querySelector('.saved').textContent=ok?'草稿已保存在本浏览器':'浏览器未允许保存，请下载草稿'})});
 document.querySelectorAll('.download-draft').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector(`[data-draft="${b.dataset.key}"]`);const url=URL.createObjectURL(new Blob([t.value],{type:'text/x-python;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='My_'+b.dataset.key+'.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const content=b.parentElement.querySelector('code').textContent;try{await navigator.clipboard.writeText(content);b.textContent='已复制'}catch{b.textContent='请选中代码复制'}setTimeout(()=>b.textContent='复制代码',1600)}));
+
+// Vite publishes the editor and its shared styles with content-based filenames.
+async function loadStudyEditors() {
+  const base = new URL('../../../assets/python-editor/', document.baseURI);
+  const response = await fetch(new URL('manifest.json', base));
+  if (!response.ok) throw new Error('Editor manifest unavailable');
+  const manifest = await response.json();
+  const entry = manifest['study-editors.js'];
+  const styles = new Set();
+  function collect(chunk) {
+    for (const css of chunk.css || []) styles.add(css);
+    for (const key of chunk.imports || []) collect(manifest[key]);
+  }
+  collect(entry);
+  await Promise.all([...styles].map(file => new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL(file, base);
+    link.onload = resolve;
+    link.onerror = reject;
+    document.head.append(link);
+  })));
+  await import(new URL(entry.file, base));
+}
+loadStudyEditors().catch(console.error);
