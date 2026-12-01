@@ -1,3 +1,7 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L05, PDF pages 5, 9, 12.
+# L03, PDF pages 29, 32, 33.
+# Assignment formulas/parameters: HW 5, p. 2; adapted from ICA 5.3.
 """Tong Su | ENGR 103 HW 5-2 | Cylinder area/volume function and plots."""
 from pathlib import Path
 import matplotlib
@@ -18,9 +22,9 @@ if __name__ == "__main__":
     print(f"Test: area={sa12:.5f} in^2, volume={vol12:.5f} in^3")
     r = np.linspace(0, 10, 200)
     area, volume = cylsav(r, 15)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
-    ax1.plot(r, area, label="Surface area")
-    ax2.plot(r, volume, color="darkorange", label="Volume")
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 7))
+    ax1.plot(r, area, color="blue", label="Surface area")
+    ax2.plot(r, volume, color="blue", label="Volume")
     for ax, ylabel in ((ax1, "Area [in^2]"), (ax2, "Volume [in^3]")):
         ax.set(xlabel="Radius [in]", ylabel=ylabel)
         ax.grid()

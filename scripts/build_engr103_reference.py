@@ -48,8 +48,8 @@ DUE = {
 NOTES = {
     "ICA1": "The cooling equation in the handout contains a sign typo. The program follows the stated formulas for k and time since death.",
     "ICA2": "The trail-mix data are dimensionally inconsistent: the handout's bag counts require multiplying the listed ingredient figures by 2, while pounds-to-ounces requires multiplying by 16. Program 2_4 shows both interpretations.",
-    "HW5": "For the ellipse, the valid x range is [h-a, h+a]; with the assigned h=3 and a=6, this is [-3, 9]. The handout's generic [-a, 2a] coincides only for the supplied numbers.",
-    "ICA9": "The handout omits integration bounds and a time interval for 9_2/9_3. The reference chooses 0 to 10 s for ten velocity samples and 0 to 1 for the integral; adjust these if your instructor supplies other bounds.",
+    "HW5": "For the ellipse, the valid x range is [h-a, h+a]; with the assigned h=3 and a=6, this is [-3, 9]. The handout's [-a, 2a]=[-6, 12] includes points outside the real ellipse domain; the reference keeps the requested x range and masks non-real y values with NaN.",
+    "ICA9": "The handout omits integration bounds and a time interval for 9_2/9_3. The reference follows L09 p. 17 with 0 to 5 s for ten position samples and 0 to 1 for the integral; adjust these if your instructor supplies other bounds.",
     "ICA10": "ICA 10 has two separate handouts: polygon plotting and a click-to-play tic-tac-toe game. The latter needs a local Matplotlib GUI, so it is not included in headless batch execution.",
 }
 

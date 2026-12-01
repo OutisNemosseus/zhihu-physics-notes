@@ -1,0 +1,12 @@
+Mesh I1: 0.841 A
+Mesh I2: 0.721 A
+Mesh I3: 0.613 A
+Mesh I4: 1.575 A
+R1 current (signed in mesh direction): +0.841 A
+R2 current (signed in mesh direction): +0.120 A
+R3 current (signed in mesh direction): +0.228 A
+R4 current (signed in mesh direction): +0.108 A
+R5 current (signed in mesh direction): +0.721 A
+R6 current (signed in mesh direction): -0.962 A
+R7 current (signed in mesh direction): -0.854 A
+R8 current (signed in mesh direction): +1.575 A

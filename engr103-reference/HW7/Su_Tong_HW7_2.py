@@ -1,3 +1,6 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L07, PDF pages 29.
+# Assignment formulas/parameters: HW 7, p. 2; adapted from ICA 7.2.
 """Tong Su | ENGR 103 HW 7-2 | Symmetric Pascal matrices."""
 import numpy as np
 

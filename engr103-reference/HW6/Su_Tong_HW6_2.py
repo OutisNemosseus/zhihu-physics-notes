@@ -1,3 +1,7 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L06, PDF pages 16, 17.
+# L05, PDF pages 5, 9, 12.
+# Assignment formulas/parameters: HW 6, p. 2; adapted from ICA 6.2.
 """Tong Su | ENGR 103 HW 6-2 | Temperature conversion via if/elif."""
 
 

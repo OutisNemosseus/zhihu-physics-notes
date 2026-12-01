@@ -1,0 +1,3 @@
+Earth: flight time 3.604 s; maximum height 15.927 m
+Mars: flight time 9.479 s; maximum height 41.890 m
+Moon: flight time 21.824 s; maximum height 96.450 m

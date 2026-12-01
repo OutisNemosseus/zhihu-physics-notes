@@ -1,3 +1,7 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L09, PDF pages 15, 17.
+# L03, PDF pages 29, 32, 33.
+# Assignment formulas/parameters: HW 9, p. 2; adapted from ICA 9.2.
 """Tong Su | ENGR 103 HW 9-2 | Forward difference versus exact derivative."""
 from pathlib import Path
 import matplotlib

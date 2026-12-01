@@ -152,7 +152,7 @@ export const pairs = [
       [
         "生成轨迹数据",
         "t = np.linspace(0, flight_time, 60)\nx = vx * t\ny = vy * t - 0.5 * g * t**2",
-        "x = np.linspace(0.1, 20, 60)\ny = 5 * np.log10(x) + 10"
+        "x = np.linspace(0.1, 20, 60)\ny = 5 * np.log(x) + 10"
       ],
       [
         "逐帧更新曲线",

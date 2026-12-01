@@ -1,0 +1,2 @@
+Dot product: -26
+Angle: 126.788 degrees

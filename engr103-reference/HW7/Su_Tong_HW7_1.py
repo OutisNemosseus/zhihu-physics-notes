@@ -1,3 +1,7 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L07, PDF pages 23, 24, 25.
+# L05, PDF pages 5, 9, 12.
+# Assignment formulas/parameters: HW 7, p. 1; adapted from ICA 7.1.
 """Tong Su | ENGR 103 HW 7-1 | Triangle areas using a loop."""
 from math import radians, sin
 import numpy as np

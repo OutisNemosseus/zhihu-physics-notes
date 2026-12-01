@@ -1,3 +1,7 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L05, PDF pages 5, 9, 12.
+# L02, PDF pages 29, 58.
+# Assignment formulas/parameters: HW 5, p. 1; adapted from ICA 5.1.
 """Tong Su | ENGR 103 HW 5-1 | Distance between polar points."""
 from math import cos, radians, sqrt
 

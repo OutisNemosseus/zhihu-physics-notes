@@ -1,3 +1,6 @@
+# Lecture references (original excerpts and page images are on the study page):
+# L09, PDF pages 6, 7, 8.
+# Assignment formulas/parameters: HW 9, p. 1; adapted from ICA 9.1.
 """Tong Su | ENGR 103 HW 9-1 | Mesh and resistor currents."""
 import numpy as np
 
