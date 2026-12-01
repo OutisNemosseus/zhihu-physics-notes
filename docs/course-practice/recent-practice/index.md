@@ -8,7 +8,7 @@ title: 近期练习链接
 
 ## MTH 231 · 离散数学
 
-- [期末复习 · 10 道原创同型题（2026-11-30）](../logic/final-review-structure/)
+- [期末模拟 · 16 道原创同型题](../logic/final-review-structure/)（2026-11-30 初版；2026-12-01 补全第 11–16 题）
 
 - [轮换 06 · Kruskal 最小生成树 · 5 道原创图题（2026-11-24）](../logic/rotation-06-kruskal/)
 
