@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICA ↔ HW 5–9 · 代码、原题、运行图与课件引用</title><link rel="stylesheet" href="study.css"></head><body><div class="top"><a href="../../../">Zhihu Physics Notes</a><span>ENGR 103 · 课程对照练习</span></div><main><section class="hero"><p class="eyebrow">从课堂例题到自己完成作业</p><h1>ICA ↔ HW <span>5–9</span></h1><p class="intro">左边看 ICA 完整代码，右边看 HW 原题、实际运行结果与老师课件出处。按步骤迁移方法，再自己写出 HW。</p><div class="stats"><span><b>18</b> 道 ICA</span><span><b>17</b> 道 HW</span><span><b>10</b> 份原题 PDF</span><span><b>7</b> 份课件 PDF</span></div><p class="muted">整理核对：2026-11-30 · 35 个程序全部成功运行。图形版式是重绘，老师原图另列；没有绘图要求的题目显示数值结果。</p><div class="links"><a href="downloads/ICA5-9.zip">下载全部 ICA 5–9 代码与数据</a><a href="legacy.html">保留的旧版概念练习</a><a href="verification.json">查看数值校验记录</a></div></section><nav class="weeknav" aria-label="选择作业组"><a href="#week5" data-filter="5">第 5 组</a><a href="#week6" data-filter="6">第 6 组</a><a href="#week7" data-filter="7">第 7 组</a><a href="#week8" data-filter="8">第 8 组</a><a href="#week9" data-filter="9">第 9 组</a><button data-filter="all">全部</button><span id="progress">0 / 17 已练习</span></nav><details class="directory"><summary>17 道 HW 快速目录</summary><div><a href="#hw5_1" data-jump="5">HW 5.1 · 极坐标两点距离</a><a href="#hw5_2" data-jump="5">HW 5.2 · 圆柱表面积与体积</a><a href="#hw5_3" data-jump="5">HW 5.3 · 椭圆上下两半</a><a href="#hw6_1" data-jump="6">HW 6.1 · 对数曲线动画</a><a href="#hw6_2" data-jump="6">HW 6.2 · 温度换算 · if / elif</a><a href="#hw6_3" data-jump="6">HW 6.3 · 温度换算 · match</a><a href="#hw7_1" data-jump="7">HW 7.1 · 按行计算三角形面积</a><a href="#hw7_2" data-jump="7">HW 7.2 · Pascal 矩阵</a><a href="#hw7_3" data-jump="7">HW 7.3 · 递归求整数各位和</a><a href="#hw8_1" data-jump="8">HW 8.1 · 文本文件读写</a><a href="#hw8_2" data-jump="8">HW 8.2 · CSV 文件读写</a><a href="#hw8_3" data-jump="8">HW 8.3 · 单工作表 Excel</a><a href="#hw8_4" data-jump="8">HW 8.4 · 多工作表 Excel</a><a href="#hw9_1" data-jump="9">HW 9.1 · 电路网孔与电阻电流</a><a href="#hw9_2" data-jump="9">HW 9.2 · 电荷与前向差分电流</a><a href="#hw9_3" data-jump="9">HW 9.3 · 梯形积分计算电荷</a><a href="#hw9_4" data-jump="9">HW 9.4 · 八次多项式拟合</a></div></details><section class="week" data-week="5" id="week5"><div class="weekhead"><h2>第 5 组 · ICA ↔ HW</h2><div class="links"><a href="pdf/HW5.pdf#page=1" target="_blank">HW 5 原题 PDF</a><a href="pdf/ICA5.pdf#page=1" target="_blank">ICA 5 原题 PDF</a><a href="downloads/ICA5.zip">下载本组 ICA</a></div></div><article id="hw5_1" class="pair"><header><div><span class="eyebrow">ICA 5.1 ↔ HW 5.1</span><h2>极坐标两点距离</h2><p>把数学公式封装成函数：输入参数 → 计算 → return。</p></div><label class="done"><input type="checkbox" data-done="HW5_1"> 已练习</label></header>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICA ↔ HW 5–9 · 代码、原题、运行图与课件引用</title><link rel="stylesheet" href="study.css"></head><body><div class="top"><a href="../../../">Zhihu Physics Notes</a><span>ENGR 103 · 课程对照练习</span></div><main><section class="hero"><p class="eyebrow">从课堂例题到自己完成作业</p><h1>ICA ↔ HW <span>5–9</span></h1><p class="intro">左边看 ICA 完整代码，右边看 HW 原题、实际运行结果与老师课件出处。按步骤迁移方法，再自己写出 HW。</p><p>在 VS Code 中解压本组 ZIP，打开 .py 后点击 ▶ 运行。绘图题会弹出图窗，ICA 6.1 会先保存 GIF；计算题在终端显示结果。各组用到的第三方库可一次安装：<code>python -m pip install numpy matplotlib pillow pandas openpyxl scipy</code>。</p><div class="stats"><span><b>18</b> 道 ICA</span><span><b>17</b> 道 HW</span><span><b>10</b> 份原题 PDF</span><span><b>7</b> 份课件 PDF</span></div><p class="muted">整理核对：2026-11-30 · 35 个程序全部成功运行。图形版式是重绘，老师原图另列；没有绘图要求的题目显示数值结果。</p><div class="links"><a href="downloads/ICA5-9.zip">下载全部 ICA 5–9 代码与数据</a><a href="legacy.html">保留的旧版概念练习</a><a href="verification.json">查看数值校验记录</a></div></section><nav class="weeknav" aria-label="选择作业组"><a href="#week5" data-filter="5">第 5 组</a><a href="#week6" data-filter="6">第 6 组</a><a href="#week7" data-filter="7">第 7 组</a><a href="#week8" data-filter="8">第 8 组</a><a href="#week9" data-filter="9">第 9 组</a><button data-filter="all">全部</button><span id="progress">0 / 17 已练习</span></nav><details class="directory"><summary>17 道 HW 快速目录</summary><div><a href="#hw5_1" data-jump="5">HW 5.1 · 极坐标两点距离</a><a href="#hw5_2" data-jump="5">HW 5.2 · 圆柱表面积与体积</a><a href="#hw5_3" data-jump="5">HW 5.3 · 椭圆上下两半</a><a href="#hw6_1" data-jump="6">HW 6.1 · 对数曲线动画</a><a href="#hw6_2" data-jump="6">HW 6.2 · 温度换算 · if / elif</a><a href="#hw6_3" data-jump="6">HW 6.3 · 温度换算 · match</a><a href="#hw7_1" data-jump="7">HW 7.1 · 按行计算三角形面积</a><a href="#hw7_2" data-jump="7">HW 7.2 · Pascal 矩阵</a><a href="#hw7_3" data-jump="7">HW 7.3 · 递归求整数各位和</a><a href="#hw8_1" data-jump="8">HW 8.1 · 文本文件读写</a><a href="#hw8_2" data-jump="8">HW 8.2 · CSV 文件读写</a><a href="#hw8_3" data-jump="8">HW 8.3 · 单工作表 Excel</a><a href="#hw8_4" data-jump="8">HW 8.4 · 多工作表 Excel</a><a href="#hw9_1" data-jump="9">HW 9.1 · 电路网孔与电阻电流</a><a href="#hw9_2" data-jump="9">HW 9.2 · 电荷与前向差分电流</a><a href="#hw9_3" data-jump="9">HW 9.3 · 梯形积分计算电荷</a><a href="#hw9_4" data-jump="9">HW 9.4 · 八次多项式拟合</a></div></details><section class="week" data-week="5" id="week5"><div class="weekhead"><h2>第 5 组 · ICA ↔ HW</h2><div class="links"><a href="pdf/HW5.pdf#page=1" target="_blank">HW 5 原题 PDF</a><a href="pdf/ICA5.pdf#page=1" target="_blank">ICA 5 原题 PDF</a><a href="downloads/ICA5.zip">下载本组 ICA</a></div></div><article id="hw5_1" class="pair"><header><div><span class="eyebrow">ICA 5.1 ↔ HW 5.1</span><h2>极坐标两点距离</h2><p>把数学公式封装成函数：输入参数 → 计算 → return。</p></div><label class="done"><input type="checkbox" data-done="HW5_1"> 已练习</label></header>
 <div class="columns"><div class="column ica"><h3>ICA 5.1 · 完整参考代码</h3><p class="muted">依据原题整理／修订的可运行版本；不把整理代码冒充老师课件原文。</p><div class="links"><a href="code/ICA5/Su_Tong_ICA5_1.py" download>下载 .py</a><a href="downloads/ICA5.zip">本组代码＋数据 ZIP</a><a href="pdf/ICA5.pdf#page=1" target="_blank">ICA 原题 PDF</a></div><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>&quot;&quot;&quot;Tong Su | ENGR 103 ICA 5-1 | Dot product and angle without np.dot.&quot;&quot;&quot;
 from math import acos, degrees, sqrt
 
@@ -47,8 +47,6 @@ if __name__ == &quot;__main__&quot;:
 </div></div><details class="workspace"><summary>在这里写自己的 HW 5.1 代码</summary><p>草稿只保存在当前浏览器；可下载后在 Python 中运行。本输入框不执行代码。</p><textarea data-draft="HW5_1" aria-label="HW 5.1 我的代码" spellcheck="false" placeholder="# 在这里自己写 HW 5.1 的代码"></textarea><button class="download-draft" data-key="HW5_1">下载我的 .py 草稿</button><span class="saved" aria-live="polite"></span></details></article><article id="hw5_2" class="pair"><header><div><span class="eyebrow">ICA 5.3 ↔ HW 5.2</span><h2>圆柱表面积与体积</h2><p>一次传入数组，返回多组结果，再拆开画两张子图。</p></div><label class="done"><input type="checkbox" data-done="HW5_2"> 已练习</label></header>
 <div class="columns"><div class="column ica"><h3>ICA 5.3 · 完整参考代码</h3><p class="muted">依据原题整理／修订的可运行版本；不把整理代码冒充老师课件原文。</p><div class="links"><a href="code/ICA5/Su_Tong_ICA5_3.py" download>下载 .py</a><a href="downloads/ICA5.zip">本组代码＋数据 ZIP</a><a href="pdf/ICA5.pdf#page=1" target="_blank">ICA 原题 PDF</a></div><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>&quot;&quot;&quot;Tong Su | ENGR 103 ICA 5-3 | Projectile height and speed on three worlds.&quot;&quot;&quot;
 from pathlib import Path
-import matplotlib
-matplotlib.use(&quot;Agg&quot;)
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -78,6 +76,7 @@ for ax in (ax_h, ax_v):
     ax.grid()
 fig.tight_layout()
 fig.savefig(Path(__file__).with_name(&quot;ICA5_3.png&quot;), dpi=160)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA5_3.png" target="_blank"><img loading="lazy" src="results/ICA5_3.png" alt="ICA5_3 实际运行图"></a><pre class="output">Earth: flight time 3.604 s; maximum height 15.927 m
 Mars: flight time 9.479 s; maximum height 41.890 m
 Moon: flight time 21.824 s; maximum height 96.450 m</pre></details></div><div class="column hw"><h3>HW 5.2 · 题目与目标结果</h3><p class="note">r=12、h=25 的数值测试和 r=0…10、h=15 的绘图是两组不同输入。</p><div class="links"><a href="pdf/HW5.pdf#page=2" target="_blank">打开 HW 5 原题 · 第 2 页</a><a href="pdf/HW5.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 2 页</summary><a href="pages/HW5-2.webp" target="_blank"><img loading="lazy" src="pages/HW5-2.webp" alt="HW 5 原题第 2 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW5_2.png" target="_blank"><img loading="lazy" src="results/HW5_2.png" alt="HW5_2 实际运行图"></a><pre class="output">Test: area=2789.73428 in^2, volume=11309.73355 in^3</pre><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw5-2.jpeg" target="_blank"><img loading="lazy" src="figures/hw5-2.jpeg" alt="老师原图"></a></details>
@@ -122,8 +121,6 @@ if __name__ == &quot;__main__&quot;:
 </div></div><details class="workspace"><summary>在这里写自己的 HW 5.2 代码</summary><p>草稿只保存在当前浏览器；可下载后在 Python 中运行。本输入框不执行代码。</p><textarea data-draft="HW5_2" aria-label="HW 5.2 我的代码" spellcheck="false" placeholder="# 在这里自己写 HW 5.2 的代码"></textarea><button class="download-draft" data-key="HW5_2">下载我的 .py 草稿</button><span class="saved" aria-live="polite"></span></details></article><article id="hw5_3" class="pair"><header><div><span class="eyebrow">ICA 5.3 ↔ HW 5.3</span><h2>椭圆上下两半</h2><p>复用默认参数与多返回值，把 h、k 当作中心坐标。</p></div><label class="done"><input type="checkbox" data-done="HW5_3"> 已练习</label></header>
 <div class="columns"><div class="column ica"><h3>ICA 5.3 · 完整参考代码</h3><p class="muted">依据原题整理／修订的可运行版本；不把整理代码冒充老师课件原文。</p><div class="links"><a href="code/ICA5/Su_Tong_ICA5_3.py" download>下载 .py</a><a href="downloads/ICA5.zip">本组代码＋数据 ZIP</a><a href="pdf/ICA5.pdf#page=1" target="_blank">ICA 原题 PDF</a></div><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>&quot;&quot;&quot;Tong Su | ENGR 103 ICA 5-3 | Projectile height and speed on three worlds.&quot;&quot;&quot;
 from pathlib import Path
-import matplotlib
-matplotlib.use(&quot;Agg&quot;)
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -153,6 +150,7 @@ for ax in (ax_h, ax_v):
     ax.grid()
 fig.tight_layout()
 fig.savefig(Path(__file__).with_name(&quot;ICA5_3.png&quot;), dpi=160)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA5_3.png" target="_blank"><img loading="lazy" src="results/ICA5_3.png" alt="ICA5_3 实际运行图"></a><pre class="output">Earth: flight time 3.604 s; maximum height 15.927 m
 Mars: flight time 9.479 s; maximum height 41.890 m
 Moon: flight time 21.824 s; maximum height 96.450 m</pre></details></div><div class="column hw"><h3>HW 5.3 · 题目与目标结果</h3><p class="note">原题 x∈[-a,2a]=[-6,12]；实数椭圆只存在于 [-3,9]。本程序保留题目 x 范围，区间外用 NaN，避免错误地把负根号强行裁成 0。</p><div class="links"><a href="pdf/HW5.pdf#page=3" target="_blank">打开 HW 5 原题 · 第 3 页</a><a href="pdf/HW5.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 3 页</summary><a href="pages/HW5-3.webp" target="_blank"><img loading="lazy" src="pages/HW5-3.webp" alt="HW 5 原题第 3 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW5_3.png" target="_blank"><img loading="lazy" src="results/HW5_3.png" alt="HW5_3 实际运行图"></a><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw5-3.jpeg" target="_blank"><img loading="lazy" src="figures/hw5-3.jpeg" alt="老师原图"></a></details>
@@ -207,8 +205,6 @@ print(f&quot;Angle between vectors: {angle_deg:.3f} degrees&quot;)
 Angle between vectors: 126.788 degrees</pre></details><details class="citation"><summary><span class="badge">L05 · p.19、20、21</span> 从另一个文件导入函数</summary><p>对应 ICA 5.2；保留被导入的 .py 文件，并放在同一文件夹。</p><details><summary>展开老师原课件截图（可点击放大）</summary><figure><a href="slides/L05-19.webp" target="_blank"><img loading="lazy" src="slides/L05-19.webp" alt="L05 第 19 页原课件"></a><figcaption>L05 · p.19 <a href="pdf/L05.pdf#page=19" target="_blank">打开原 PDF</a></figcaption></figure><figure><a href="slides/L05-20.webp" target="_blank"><img loading="lazy" src="slides/L05-20.webp" alt="L05 第 20 页原课件"></a><figcaption>L05 · p.20 <a href="pdf/L05.pdf#page=20" target="_blank">打开原 PDF</a></figcaption></figure><figure><a href="slides/L05-21.webp" target="_blank"><img loading="lazy" src="slides/L05-21.webp" alt="L05 第 21 页原课件"></a><figcaption>L05 · p.21 <a href="pdf/L05.pdf#page=21" target="_blank">打开原 PDF</a></figcaption></figure></details></details></article></section><section class="week" data-week="6" id="week6"><div class="weekhead"><h2>第 6 组 · ICA ↔ HW</h2><div class="links"><a href="pdf/HW6.pdf#page=1" target="_blank">HW 6 原题 PDF</a><a href="pdf/ICA6.pdf#page=1" target="_blank">ICA 6 原题 PDF</a><a href="downloads/ICA6.zip">下载本组 ICA</a></div></div><article id="hw6_1" class="pair"><header><div><span class="eyebrow">ICA 6.1 ↔ HW 6.1</span><h2>对数曲线动画</h2><p>沿用初始化对象、逐帧 update 和 PillowWriter 保存流程。</p></div><label class="done"><input type="checkbox" data-done="HW6_1"> 已练习</label></header>
 <div class="columns"><div class="column ica"><h3>ICA 6.1 · 完整参考代码</h3><p class="muted">依据原题整理／修订的可运行版本；不把整理代码冒充老师课件原文。</p><div class="links"><a href="code/ICA6/Su_Tong_ICA6_1.py" download>下载 .py</a><a href="downloads/ICA6.zip">本组代码＋数据 ZIP</a><a href="pdf/ICA6.pdf#page=1" target="_blank">ICA 原题 PDF</a></div><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>&quot;&quot;&quot;Tong Su | ENGR 103 ICA 6-1 | Animate a projectile and save a GIF.&quot;&quot;&quot;
 from pathlib import Path
-import matplotlib
-matplotlib.use(&quot;Agg&quot;)
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 import numpy as np
@@ -234,8 +230,8 @@ def update(frame):
 
 animation = FuncAnimation(fig, update, frames=len(t), interval=40, blit=True)
 animation.save(Path(__file__).with_name(&quot;ICA6_1.gif&quot;), writer=PillowWriter(fps=20))
-plt.close(fig)
 print(f&quot;Flight time: {tf:.3f} s; GIF saved as ICA6_1.gif&quot;)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><details><summary>播放实际生成的 GIF</summary><a href="results/ICA6_1.gif" target="_blank"><img loading="lazy" src="results/ICA6_1.gif" alt="ICA6_1 动画"></a></details><pre class="output">Flight time: 3.604 s; GIF saved as ICA6_1.gif</pre></details></div><div class="column hw"><h3>HW 6.1 · 题目与目标结果</h3><p class="note">老师示例末端 y≈24.98，因此采用自然对数 np.log；不是 np.log10。下方提供最终帧和实际生成的 GIF。</p><div class="links"><a href="pdf/HW6.pdf#page=1" target="_blank">打开 HW 6 原题 · 第 1 页</a><a href="pdf/HW6.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 1 页</summary><a href="pages/HW6-1.webp" target="_blank"><img loading="lazy" src="pages/HW6-1.webp" alt="HW 6 原题第 1 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW6_1.png" target="_blank"><img loading="lazy" src="results/HW6_1.png" alt="HW6_1 实际运行图"></a><details><summary>播放实际生成的 GIF</summary><a href="results/HW6_1.gif" target="_blank"><img loading="lazy" src="results/HW6_1.gif" alt="HW6_1 动画"></a></details><pre class="output">Saved HW6_1.gif</pre><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw6-1.jpeg" target="_blank"><img loading="lazy" src="figures/hw6-1.jpeg" alt="老师原图"></a></details>
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p><details class="citation"><summary><span class="badge">L05 · p.30、31、32、33、34</span> 逐帧更新与 GIF 保存</summary><p>摘录 p.34 的导入与保存语句；完整 update 函数见 p.32。图中变量和路径需要按 HW 改写。</p><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>from matplotlib.animation import FuncAnimation, PillowWriter
 ani.save(&quot;animation.gif&quot;, writer=PillowWriter(fps=24))</code></pre></div><details><summary>展开老师原课件截图（可点击放大）</summary><figure><a href="slides/L05-30.webp" target="_blank"><img loading="lazy" src="slides/L05-30.webp" alt="L05 第 30 页原课件"></a><figcaption>L05 · p.30 <a href="pdf/L05.pdf#page=30" target="_blank">打开原 PDF</a></figcaption></figure><figure><a href="slides/L05-31.webp" target="_blank"><img loading="lazy" src="slides/L05-31.webp" alt="L05 第 31 页原课件"></a><figcaption>L05 · p.31 <a href="pdf/L05.pdf#page=31" target="_blank">打开原 PDF</a></figcaption></figure><figure><a href="slides/L05-32.webp" target="_blank"><img loading="lazy" src="slides/L05-32.webp" alt="L05 第 32 页原课件"></a><figcaption>L05 · p.32 <a href="pdf/L05.pdf#page=32" target="_blank">打开原 PDF</a></figcaption></figure><figure><a href="slides/L05-33.webp" target="_blank"><img loading="lazy" src="slides/L05-33.webp" alt="L05 第 33 页原课件"></a><figcaption>L05 · p.33 <a href="pdf/L05.pdf#page=33" target="_blank">打开原 PDF</a></figcaption></figure><figure><a href="slides/L05-34.webp" target="_blank"><img loading="lazy" src="slides/L05-34.webp" alt="L05 第 34 页原课件"></a><figcaption>L05 · p.34 <a href="pdf/L05.pdf#page=34" target="_blank">打开原 PDF</a></figcaption></figure></details></details>
@@ -731,7 +727,7 @@ ax3.set_ylabel(&quot;Voltage (v) [volts]&quot;, color=&quot;blue&quot;)
 ax3.grid(c=&quot;blue&quot;, ls=&quot;:&quot;, lw=0.5)
 ax3.legend(loc=&quot;lower left&quot;, fontsize=8)
 fig.savefig(&#x27;ICA8_1.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA8_1.png" target="_blank"><img loading="lazy" src="results/ICA8_1.png" alt="ICA8_1 实际运行图"></a></details></div><div class="column hw"><h3>HW 8.1 · 题目与目标结果</h3><p class="note">100 个点，theta 从 0 到 4π；逗号加空格分隔，五位小数，第一行是列名。写出再读回，比较两幅图。</p><div class="links"><a href="pdf/HW8.pdf#page=1" target="_blank">打开 HW 8 原题 · 第 1 页</a><a href="pdf/HW8.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 1 页</summary><a href="pages/HW8-1.webp" target="_blank"><img loading="lazy" src="pages/HW8-1.webp" alt="HW 8 原题第 1 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW8_1.png" target="_blank"><img loading="lazy" src="results/HW8_1.png" alt="HW8_1 实际运行图"></a><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw8-1.jpeg" target="_blank"><img loading="lazy" src="figures/hw8-1.jpeg" alt="老师原图"></a></details>
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p><details class="citation"><summary><span class="badge">L08 · p.18</span> with open 写入文本</summary><p>p.18 原例用两位小数；HW 8.1 要求五位小数，列名和自变量改为 theta。</p><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>with open(&quot;dataFile1.txt&quot;, &quot;w&quot;) as f:
     f.write(&quot;x, y1, y2\n&quot;)
@@ -871,7 +867,7 @@ axs[1].set_ylabel(&quot;Voltage (v) [volts]&quot;, color=&quot;blue&quot;)
 axs[1].grid(c=&quot;blue&quot;, ls=&quot;:&quot;, lw=0.5)
 axs[1].legend(loc=&quot;lower left&quot;, fontsize=8)
 fig.savefig(&#x27;ICA8_2.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA8_2.png" target="_blank"><img loading="lazy" src="results/ICA8_2.png" alt="ICA8_2 实际运行图"></a></details></div><div class="column hw"><h3>HW 8.2 · 题目与目标结果</h3><p class="note">文件 sinusoidal_2.csv；列 theta、y1、y2，index=False 避免多出索引列。</p><div class="links"><a href="pdf/HW8.pdf#page=2" target="_blank">打开 HW 8 原题 · 第 2 页</a><a href="pdf/HW8.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 2 页</summary><a href="pages/HW8-2.webp" target="_blank"><img loading="lazy" src="pages/HW8-2.webp" alt="HW 8 原题第 2 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW8_2.png" target="_blank"><img loading="lazy" src="results/HW8_2.png" alt="HW8_2 实际运行图"></a><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw8-2.jpeg" target="_blank"><img loading="lazy" src="figures/hw8-2.jpeg" alt="老师原图"></a></details>
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p><details class="citation"><summary><span class="badge">L08 · p.32</span> DataFrame → CSV</summary><p>p.32 原代码；HW 8.2 更换字典列名、函数参数及文件名。</p><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>data = {&quot;x&quot;: x, &quot;y1&quot;: y1, &quot;y2&quot;: y2}
 df1 = pd.DataFrame(data)
@@ -1002,7 +998,7 @@ axs[1].set_ylabel(&quot;Voltage (v) [volts]&quot;, color=&quot;blue&quot;)
 axs[1].grid(c=&quot;blue&quot;, ls=&quot;:&quot;, lw=0.5)
 axs[1].legend(loc=&quot;lower right&quot;, fontsize=8)
 fig.savefig(&#x27;ICA8_3.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA8_3.png" target="_blank"><img loading="lazy" src="results/ICA8_3.png" alt="ICA8_3 实际运行图"></a></details></div><div class="column hw"><h3>HW 8.3 · 题目与目标结果</h3><p class="note">文件 sinusoidal_3.xlsx。读取时使用写入的同一个工作表名称，返回三列数组。</p><div class="links"><a href="pdf/HW8.pdf#page=3" target="_blank">打开 HW 8 原题 · 第 3 页</a><a href="pdf/HW8.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 3 页</summary><a href="pages/HW8-3.webp" target="_blank"><img loading="lazy" src="pages/HW8-3.webp" alt="HW 8 原题第 3 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW8_3.png" target="_blank"><img loading="lazy" src="results/HW8_3.png" alt="HW8_3 实际运行图"></a><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw8-3.jpeg" target="_blank"><img loading="lazy" src="figures/hw8-3.jpeg" alt="老师原图"></a></details>
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p><details class="citation"><summary><span class="badge">L08 · p.39、43、44</span> 单工作表 Excel 写入与读取</summary><p>摘录 p.39（该页代码确实写 dataFile5.xlsx）；读取方法见 p.43–44。HW 8.3 使用题目规定的文件名、函数名和工作表参数。</p><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>data = {&quot;x&quot;: x, &quot;y1&quot;: y1, &quot;y2&quot;: y2}
 df1 = pd.DataFrame(data)
@@ -1146,7 +1142,7 @@ ax3.set_ylabel(&quot;Voltage (v) [volts]&quot;, color=&quot;blue&quot;)
 ax3.grid(c=&quot;blue&quot;, ls=&quot;:&quot;, lw=0.5)
 ax3.legend(loc=&quot;lower right&quot;, fontsize=8)
 fig.savefig(&#x27;ICA8_4.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA8_4.png" target="_blank"><img loading="lazy" src="results/ICA8_4.png" alt="ICA8_4 实际运行图"></a></details></div><div class="column hw"><h3>HW 8.4 · 题目与目标结果</h3><p class="note">文件 sinusoidal_4.xlsx；工作表必须命名 y1(theta)、y2(theta)。上方原图跨两列，下方分别显示两张表读回的曲线。</p><div class="links"><a href="pdf/HW8.pdf#page=4" target="_blank">打开 HW 8 原题 · 第 4 页</a><a href="pdf/HW8.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 4 页</summary><a href="pages/HW8-4.webp" target="_blank"><img loading="lazy" src="pages/HW8-4.webp" alt="HW 8 原题第 4 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW8_4.png" target="_blank"><img loading="lazy" src="results/HW8_4.png" alt="HW8_4 实际运行图"></a><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw8-4.jpeg" target="_blank"><img loading="lazy" src="figures/hw8-4.jpeg" alt="老师原图"></a></details>
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p><details class="citation"><summary><span class="badge">L08 · p.41、44</span> 一个 ExcelWriter，多张工作表</summary><p>写入摘录 p.41，读取摘录 p.44；中间中文注释是本页加的出处说明。HW 8.4 改为 y1(theta)、y2(theta)。</p><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>with pd.ExcelWriter(&quot;dataFile5.xlsx&quot;) as writer:
     df_y1.to_excel(writer,sheet_name=&quot;y1(x)&quot;,index=False)
@@ -1340,7 +1336,7 @@ axs[1].set_ylabel(&#x27;Velocity v(t) [m/sec]&#x27;)
 axs[1].grid()
 axs[1].legend()
 fig.savefig(&#x27;ICA9_2.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA9_2.png" target="_blank"><img loading="lazy" src="results/ICA9_2.png" alt="ICA9_2 实际运行图"></a></details></div><div class="column hw"><h3>HW 9.2 · 题目与目标结果</h3><p class="note">20 个采样点产生 19 个前向差分值，画在 t[:-1] 上；精确电流是 2π cos(2πt)。</p><div class="links"><a href="pdf/HW9.pdf#page=2" target="_blank">打开 HW 9 原题 · 第 2 页</a><a href="pdf/HW9.pdf" download>下载原 PDF</a></div><details><summary>在本页展开原题 PDF 第 2 页</summary><a href="pages/HW9-2.webp" target="_blank"><img loading="lazy" src="pages/HW9-2.webp" alt="HW 9 原题第 2 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW9_2.png" target="_blank"><img loading="lazy" src="results/HW9_2.png" alt="HW9_2 实际运行图"></a><p class="check">已运行并核对公式与数值；与原题示例有差异的地方已单独标明。</p><details><summary>老师 PDF 中的原示例图（与运行图分开）</summary><a href="figures/hw9-2.jpeg" target="_blank"><img loading="lazy" src="figures/hw9-2.jpeg" alt="老师原图"></a></details>
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p><details class="citation"><summary><span class="badge">L09 · p.15、17</span> 前向差分</summary><p>摘录 p.17 的 13–14、21 行。该页 22 行重新 linspace 的画法会错放前向差分时间点；本页修正为 ts[:-1]，并明确这是修正。</p><div class="codebox"><button class="copy" type="button">复制代码</button><pre><code>dx = np.diff(xs)
 dt = np.diff(ts)
@@ -1430,7 +1426,7 @@ for ax, N1 in zip(axs.flat, [4, 8, 16, 32]):
     ax.legend(fontsize=8)
 fig.suptitle(&#x27;ENGR103 ICA9_3&#x27;)
 fig.savefig(&#x27;ICA9_3.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA9_3.png" target="_blank"><img loading="lazy" src="results/ICA9_3.png" alt="ICA9_3 实际运行图"></a><pre class="output">True integral = 49.858325
 N = 4: integral = 50.114070, error = 0.5129%
 N = 8: integral = 49.331177, error = -1.0573%
@@ -1485,12 +1481,14 @@ ENGR 103 - ICA 9-4 | Prepared with ChatGPT for review.
 Sources: L08 File I_O with Python, p. 35;
 L09 Engineering Applications, pp. 51-52.
 &#x27;&#x27;&#x27;
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 
 # L08, p. 35: pd.read_csv() and column-label indexing; filename adapted.
-df = pd.read_csv(&#x27;ENGR103_ICA_09_X_Y_Position_Data.csv&#x27;)
+df = pd.read_csv(Path(__file__).with_name(&#x27;ENGR103_ICA_09_X_Y_Position_Data.csv&#x27;))
 x = df[&#x27;x&#x27;]
 y = df[&#x27;y&#x27;]
 
@@ -1521,7 +1519,7 @@ ax.set_ylabel(&#x27;y-axis (y) [Units]&#x27;)
 ax.grid()
 ax.legend()
 fig.savefig(&#x27;ICA9_4.png&#x27;, dpi=160)
-plt.close(fig)
+plt.show()
 </code></pre></div><details><summary>ICA 的运行结果</summary><a href="results/ICA9_4.png" target="_blank"><img loading="lazy" src="results/ICA9_4.png" alt="ICA9_4 实际运行图"></a><pre class="output">Polynomial fit: -28.90274299 + 40.76138284·x - 13.414417·x² + 1.02512473·x³
 R-squared: 0.9909968403790855</pre></details></div><div class="column hw"><h3>HW 9.4 · 题目与目标结果</h3><p class="note">必须使用 HW 数据文件，而非 ICA 数据。平滑曲线要在密集 x 网格上计算；不能把 convert().coef 当作降幂系数传给 np.polyval。</p><div class="links"><a href="pdf/HW9.pdf#page=4" target="_blank">打开 HW 9 原题 · 第 4 页</a><a href="pdf/HW9.pdf" download>下载原 PDF</a></div><p><a href="code/HW9/ENGR103_HW_09_X Y Position Data.csv" download>下载 HW 9.4 原始 CSV 数据</a></p><details><summary>在本页展开原题 PDF 第 4 页</summary><a href="pages/HW9-4.webp" target="_blank"><img loading="lazy" src="pages/HW9-4.webp" alt="HW 9 原题第 4 页"></a></details><h4>参考程序实际运行结果</h4><a href="results/HW9_4.png" target="_blank"><img loading="lazy" src="results/HW9_4.png" alt="HW9_4 实际运行图"></a><pre class="output">Degree: 8
 Coefficients (constant through x^8): [-3.02842668e-05  1.03284103e+00 -5.64299539e-01 -4.24362093e-03

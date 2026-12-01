@@ -55,4 +55,4 @@ for ax, N1 in zip(axs.flat, [4, 8, 16, 32]):
     ax.legend(fontsize=8)
 fig.suptitle('ENGR103 ICA9_3')
 fig.savefig('ICA9_3.png', dpi=160)
-plt.close(fig)
+plt.show()

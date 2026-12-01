@@ -1,7 +1,5 @@
 """Tong Su | ENGR 103 ICA 5-3 | Projectile height and speed on three worlds."""
 from pathlib import Path
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -31,3 +29,4 @@ for ax in (ax_h, ax_v):
     ax.grid()
 fig.tight_layout()
 fig.savefig(Path(__file__).with_name("ICA5_3.png"), dpi=160)
+plt.show()

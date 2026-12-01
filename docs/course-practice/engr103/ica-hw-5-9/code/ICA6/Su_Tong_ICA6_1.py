@@ -1,7 +1,5 @@
 """Tong Su | ENGR 103 ICA 6-1 | Animate a projectile and save a GIF."""
 from pathlib import Path
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 import numpy as np
@@ -27,5 +25,5 @@ def update(frame):
 
 animation = FuncAnimation(fig, update, frames=len(t), interval=40, blit=True)
 animation.save(Path(__file__).with_name("ICA6_1.gif"), writer=PillowWriter(fps=20))
-plt.close(fig)
 print(f"Flight time: {tf:.3f} s; GIF saved as ICA6_1.gif")
+plt.show()

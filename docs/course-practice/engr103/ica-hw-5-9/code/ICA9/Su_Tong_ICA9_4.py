@@ -5,12 +5,14 @@ ENGR 103 - ICA 9-4 | Prepared with ChatGPT for review.
 Sources: L08 File I_O with Python, p. 35;
 L09 Engineering Applications, pp. 51-52.
 '''
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 
 # L08, p. 35: pd.read_csv() and column-label indexing; filename adapted.
-df = pd.read_csv('ENGR103_ICA_09_X_Y_Position_Data.csv')
+df = pd.read_csv(Path(__file__).with_name('ENGR103_ICA_09_X_Y_Position_Data.csv'))
 x = df['x']
 y = df['y']
 
@@ -41,4 +43,4 @@ ax.set_ylabel('y-axis (y) [Units]')
 ax.grid()
 ax.legend()
 fig.savefig('ICA9_4.png', dpi=160)
-plt.close(fig)
+plt.show()
