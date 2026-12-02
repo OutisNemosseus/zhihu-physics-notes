@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGR 202 Daily Practice · Loading Between Two RC Stages</title><style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+
+textarea{display:block;width:100%;min-height:130px;font:inherit;border:1px solid #648780;border-radius:6px;padding:10px}small{font-size:.9rem}figcaption{font-size:.9rem} .note{border-left:4px solid var(--accent);padding-left:12px}
+</style></head><body><main><a href="../../../engr202/">ENGR 202</a>
+<p><time datetime="2026-12-02">December 2, 2026</time> · Prepared for Tong Su</p><h1>Loading Between Two RC Stages</h1>
+<article class="worksheet"><p>An ideal sinusoidal voltage source <strong>Vₛ = 6.00∠0° V RMS</strong> operates at <strong>ω = 1000 rad/s</strong>. It drives the two-stage RC ladder shown below. Both resistors are <strong>R = 1.00 kΩ</strong> and both capacitors are <strong>C = 1.00 μF</strong>. The output is measured by an ideal voltmeter of infinite input resistance. All components are ideal.</p>
+<figure><svg viewBox="0 0 720 290" role="img" aria-labelledby="ct cd"><title id="ct">Two directly connected RC low-pass stages</title><desc id="cd">The source connects through R1 to node V1 and through R2 to output Vo. C1 connects V1 to ground. C2 connects Vo to ground. The source bottom terminal and both capacitor bottom terminals share ground. Source current Is is directed rightward from the positive source terminal.</desc>
+<g class="wire"><circle cx="68" cy="165" r="29"/><path d="M68 136V82H175m70 0h75m0 0h105m70 0h90v69m-20 0h40m-40 15h40m-20 0v80H68v-52M320 82v69m-20 0h40m-40 15h40m-20 0v80M175 69h70v26h-70zM425 69h70v26h-70zM320 246v14m-18 0h36m-30 7h24m-18 7h12M110 55h45m-9-6 9 6-9 6"/></g>
+<g class="node"><circle cx="320" cy="82" r="4"/><circle cx="585" cy="82" r="4"/><circle cx="320" cy="246" r="4"/></g>
+<g text-anchor="middle"><text x="68" y="125">+</text><text x="68" y="207">−</text><text x="68" y="172">~</text><text x="210" y="50">R₁ = 1.00 kΩ</text><text x="460" y="50">R₂ = 1.00 kΩ</text><text x="320" y="117">V₁</text><text x="585" y="117">Vₒ</text><text x="132" y="38">Iₛ</text><text x="400" y="188">C₁ = 1.00 μF</text><text x="596" y="213">C₂ = 1.00 μF</text><text x="94" y="281">Vₛ = 6.00∠0° V RMS</text></g></svg>
+<figcaption>Both capacitor bottom terminals and the source return share ground. The stages are directly connected.</figcaption></figure>
+<p><strong>Show your work on paper.</strong> Write KCL at V₁ and Vₒ. Derive H(jω) = Vₒ/Vₛ before inserting numbers. Find the output-voltage and source-current phasors, and verify average power by adding the power dissipated in R₁ and R₂. Use RMS phasors and give answers to three significant figures.</p>
+<form id="answers"><ol type="a">
+<li><label for="vo">Output voltage magnitude |Vₒ| (V RMS)</label><input id="vo" type="number" step="any" required data-answer="2"></li>
+<li><label for="phase">Output phase relative to Vₛ (degrees, from −180 to +180)</label><input id="phase" type="number" step="any" required data-answer="-90"></li>
+<li><label for="is">Source current magnitude |Iₛ| (mA RMS), directed as shown</label><input id="is" type="number" step="any" required data-answer="4.47213595499958"></li>
+<li><label for="power">Average power delivered by the source to the RC ladder (mW)</label><input id="power" type="number" step="any" required data-answer="24"></li>
+<li><label for="buffer">Now disconnect R₂ from V₁ and insert an ideal unity-gain voltage buffer: its input senses V₁, its output drives R₂, and its input current is zero. Keep all other components and the source unchanged. What is the new output magnitude (V RMS)?</label><input id="buffer" type="number" step="any" required data-answer="3"></li></ol>
+<label for="work">Optional derivation notes (not automatically graded; keep a written derivation)</label><textarea id="work" placeholder="Write your node equations and phasor calculations here."></textarea>
+<p><button type="submit">Check answers</button> <button type="reset">Clear answers</button></p><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文逐步解析</summary>
+<p><strong>1．先写节点方程。</strong> 电容导纳为 jωC。在输出节点，(Vₒ − V₁)/R + jωCVₒ = 0，所以 V₁ = (1 + jωRC)Vₒ。</p>
+<p>在第一个节点，(V₁ − Vₛ)/R + jωCV₁ + (V₁ − Vₒ)/R = 0，即 Vₛ = (2 + jωRC)V₁ − Vₒ。代入上一式：</p>
+<p class="math">H(jω) = Vₒ/Vₛ = 1/[1 + 3jωRC + (jωRC)²]。</p>
+<p><strong>2．输出相量。</strong> ωRC = 1000 × 1000 × 10⁻⁶ = 1，因此 H = 1/(1 + 3j − 1) = −j/3，Vₒ = −j2.00 V RMS。故 (a) 2.00 V，(b) −90.0°。</p>
+<p><strong>3．源电流。</strong> V₁ = (1 + j)(−j2) = 2 − j2 V。Iₛ = (Vₛ − V₁)/R = (4 + j2) mA，故 (c) |Iₛ| = √(4² + 2²) = 4.47 mA，电流相角约 +26.6°。</p>
+<p><strong>4．核验平均功率。</strong> 源向网络提供的复功率 S = VₛIₛ* = 6(4 − j2) = 24 − j12 mVA，故 (d) P = 24.0 mW。独立核验：R₁ 功率为 |Iₛ|²R = 20.0 mW；R₂ 电流 (V₁ − Vₒ)/R = 2.00 mA，功率为 4.00 mW。总计 24.0 mW，理想电容平均功率为零。</p>
+<p><strong>5．插入缓冲器。</strong> 第一级不再向第二级提供电流。两级各自的传递函数均为 1/(1 + jωRC)，总传递函数为 1/(1 + jωRC)²。在本题频率处为 1/(1 + j)² = −j/2，因此 (e) 新输出为 −j3.00 V，幅值 3.00 V RMS。直接连接时，第二级的输入阻抗会加载第一级，不能把两个独立、空载 RC 级的增益直接相乘。</p></details></article>
+<p lang="zh" class="note">本页仅含一道原创题及其连贯小问。考点：阻抗、节点分析、RC 频率响应、级间负载效应与 RMS 复功率。参考 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%202%20First%20Order%20Filters.pdf">OSU ENGR 202 · Kyle Webb：Section 2 First-Order Filters</a>（阻抗分压与 RC 低通），并结合公开课程第 1、6 节的相量和交流功率考点。本次未能读取 E. Rissberger 当前班 Canvas 课程与 Midterm 2，故未核实下一场考试范围，也不声称与某道教师真题逐一对应。</p>
+</main><script>
+const form = document.querySelector('#answers');
+form.addEventListener('submit', event => {
+event.preventDefault();
+const fields = Array.from(form.querySelectorAll('[data-answer]'));
+form.querySelector('output').textContent = fields.map((field,index) => {
+ const answer=Number(field.dataset.answer);
+ const correct=Number.isFinite(field.valueAsNumber) && Math.abs(field.valueAsNumber-answer)<=0.005*Math.abs(answer);
+ return '('+'abcde'[index]+') '+(correct?'Correct':'Try again');
+}).join(' · ');
+});
+form.addEventListener('reset',()=>{form.querySelector('output').textContent='';});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
