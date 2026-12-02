@@ -27,6 +27,8 @@ title: 近期练习链接
 
 ## ENGR 202 · 电路
 
+- [轮换 10 · 理想变压器两侧波形 · 5 道原创带图练习（2026-12-02）](../engr202/rotation-10-ideal-transformer/)
+
 - [轮换 08 · 平衡三相 Δ 负载 · 5 道带图原创练习（2026-11-28）](../engr202/rotation-08-balanced-delta/)
 
 - [Midterm 1 · 原题、电路图与解析](../engr202/midterm1-review/index.html)

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENGR 202 · 理想变压器两侧波形 · 轮换 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5f5;color:#17343e;font:16px/1.62 system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:clamp(12px,4vw,34px)}a{color:#075c65}h1{font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.14;margin:.4em 0}h2{font-size:1.28rem;margin:0}.eyebrow,footer,figcaption{font-size:.9rem;color:#405862}nav{display:flex;align-items:center;flex-wrap:wrap;gap:.42rem;margin:.9rem 0}button{color:inherit;background:#fff;border:1px solid #78999a;border-radius:.52rem;min-height:44px;min-width:44px;padding:.25rem .5rem;font:inherit;cursor:pointer}button[aria-current=true]{background:#09636a;color:white}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #965009;outline-offset:2px}[hidden]{display:none!important}article{background:white;border:1px solid #b9d0d0;border-radius:1rem;padding:clamp(12px,4vw,25px)}figure{margin:.5rem 0}svg{display:block;width:100%;height:auto;max-width:530px;margin:auto;overflow:visible}figcaption{text-align:center}summary{padding:.65rem 0;cursor:pointer;font-weight:bold;color:#074e58}details{margin-top:.65rem;border-top:1px solid #c4d6d7}code{font-family:"Cambria Math",serif;font-size:1.08em;overflow-wrap:anywhere}.steps{background:#f0f7f6;border-radius:8px;padding:.55em .85em}.steps p{margin:.4em 0}
+</style></head><body><main>
+<header><a href="../../recent-practice/">← 近期练习</a><p class="eyebrow">ENGR 202 · 轮换 10 · 2026-12-02</p><h1>理想变压器：一次侧和二次侧波形</h1><p>5 道原创练习，沿用 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%205%20Magnetically%20Coupled%20Circuits.pdf#page=22">OSU Kyle Webb 公开课件第 22–24 页</a>例题的电路结构和四项计算。不是本学期老师的 HW10 或期末原题。</p></header>
+<nav aria-label="题号"><button type="button" data-q="0" aria-label="第 1 题">1</button><button type="button" data-q="1" aria-label="第 2 题">2</button><button type="button" data-q="2" aria-label="第 3 题">3</button><button type="button" data-q="3" aria-label="第 4 题">4</button><button type="button" data-q="4" aria-label="第 5 题">5</button><output id="counter" aria-live="polite"></output></nav>
+<article data-task ><h2>第 1 题</h2>
+<p>源电压为 <code>vₛ(t) = 12 cos(4000t) V</code>，所给幅值为峰值，<code>t</code> 以秒计。源串联电阻为 20 Ω，理想变压器匝数比 <code>N₁:N₂ = 1:4</code>，二次侧为 160 Ω 电阻与 80 mH 电感串联。</p>
+<figure><svg viewBox="0 0 440 207" role="img" aria-labelledby="diagram1"><title id="diagram1">交流源串联 20 欧姆接到理想变压器一次侧。变比 1 比 4；二次侧接 160 欧姆与 80 毫亨串联。两个同名端在上方。i₁ 流入一次侧同名端，i₂ 从二次侧同名端流向负载。</title>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 90V52H70l5 -7 7 14 7 -14 7 14 7 -14 7 14 5 -7h57v13m0 0c20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25v13H40v-52"/>
+<circle cx="40" cy="108" r="18"/><path d="M30 108q5 -8 10 0t10 0M202 68v94m6 -94v94"/>
+<path d="M238 65V52h112v22l-7 5 14 7 -14 7 14 7 -14 7 7 5v5c20 0 20 16 0 16 20 0 20 16 0 16 20 0 20 16 0 16v13H238v-13m0 -100c-20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25"/>
+<path d="M124 52h26m-5 -4 5 4 -5 4m116 -4h30m-5 -4 5 4 -5 4"/>
+</g><g fill="currentColor"><circle cx="183" cy="63" r="3.3"/><circle cx="227" cy="63" r="3.3"/>
+<g font-size="15"><text x="62" y="33">20 Ω</text><text x="125" y="40">i₁</text><text x="267" y="40">i₂</text><text x="366" y="96">160 Ω</text><text x="366" y="143">80 mH</text><text x="27" y="154">vₛ</text><text x="133" y="92">+</text><text x="131" y="117">v₁</text><text x="133" y="143">−</text><text x="269" y="92">+</text><text x="268" y="117">v₂</text><text x="269" y="143">−</text><text x="205" y="199" text-anchor="middle">1 : 4</text></g></g></svg><figcaption>同名端在上；电压上正下负。i₁ 流入变压器，i₂ 流向负载。</figcaption></figure>
+<p>在正弦稳态下，求一次侧的 <code>v₁(t)、i₁(t)</code>，以及二次侧的 <code>v₂(t)、i₂(t)</code>。以余弦为基准，给出四个时域表达式。</p>
+<details><summary>展开答案与解题步骤</summary><div class="steps">
+<p>令 <code>a = N₁/N₂ = 1/4</code>。二次侧串联负载为 <code>Zᴸ = R + jωL = 160 + j320 Ω</code>；折算到一次侧为 <code>a²Zᴸ = 10 + j20 Ω</code>。</p>
+<p><code>I₁ = Vₛ/(Rₛ + a²Zᴸ)</code>，<code>V₁ = I₁a²Zᴸ</code>；按图中方向，<code>V₂ = V₁/a</code>、<code>I₂ = aI₁</code>。</p>
+<p><code>v₁(t) = 7.442 cos(4000t + 29.74°) V</code><br>
+<code>i₁(t) = 332.82 cos(4000t − 33.69°) mA</code><br>
+<code>v₂(t) = 29.768 cos(4000t + 29.74°) V</code><br>
+<code>i₂(t) = 83.205 cos(4000t − 33.69°) mA</code></p></div></details></article>
+<article data-task hidden><h2>第 2 题</h2>
+<p>源电压为 <code>vₛ(t) = 18 cos(6000t) V</code>，所给幅值为峰值，<code>t</code> 以秒计。源串联电阻为 12 Ω，理想变压器匝数比 <code>N₁:N₂ = 1:5</code>，二次侧为 200 Ω 电阻与 50 mH 电感串联。</p>
+<figure><svg viewBox="0 0 440 207" role="img" aria-labelledby="diagram2"><title id="diagram2">交流源串联 12 欧姆接到理想变压器一次侧。变比 1 比 5；二次侧接 200 欧姆与 50 毫亨串联。两个同名端在上方。i₁ 流入一次侧同名端，i₂ 从二次侧同名端流向负载。</title>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 90V52H70l5 -7 7 14 7 -14 7 14 7 -14 7 14 5 -7h57v13m0 0c20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25v13H40v-52"/>
+<circle cx="40" cy="108" r="18"/><path d="M30 108q5 -8 10 0t10 0M202 68v94m6 -94v94"/>
+<path d="M238 65V52h112v22l-7 5 14 7 -14 7 14 7 -14 7 7 5v5c20 0 20 16 0 16 20 0 20 16 0 16 20 0 20 16 0 16v13H238v-13m0 -100c-20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25"/>
+<path d="M124 52h26m-5 -4 5 4 -5 4m116 -4h30m-5 -4 5 4 -5 4"/>
+</g><g fill="currentColor"><circle cx="183" cy="63" r="3.3"/><circle cx="227" cy="63" r="3.3"/>
+<g font-size="15"><text x="62" y="33">12 Ω</text><text x="125" y="40">i₁</text><text x="267" y="40">i₂</text><text x="366" y="96">200 Ω</text><text x="366" y="143">50 mH</text><text x="27" y="154">vₛ</text><text x="133" y="92">+</text><text x="131" y="117">v₁</text><text x="133" y="143">−</text><text x="269" y="92">+</text><text x="268" y="117">v₂</text><text x="269" y="143">−</text><text x="205" y="199" text-anchor="middle">1 : 5</text></g></g></svg><figcaption>同名端在上；电压上正下负。i₁ 流入变压器，i₂ 流向负载。</figcaption></figure>
+<p>在正弦稳态下，求一次侧的 <code>v₁(t)、i₁(t)</code>，以及二次侧的 <code>v₂(t)、i₂(t)</code>。以余弦为基准，给出四个时域表达式。</p>
+<details><summary>展开答案与解题步骤</summary><div class="steps">
+<p>令 <code>a = N₁/N₂ = 1/5</code>。二次侧串联负载为 <code>Zᴸ = R + jωL = 200 + j300 Ω</code>；折算到一次侧为 <code>a²Zᴸ = 8 + j12 Ω</code>。</p>
+<p><code>I₁ = Vₛ/(Rₛ + a²Zᴸ)</code>，<code>V₁ = I₁a²Zᴸ</code>；按图中方向，<code>V₂ = V₁/a</code>、<code>I₂ = aI₁</code>。</p>
+<p><code>v₁(t) = 11.13 cos(6000t + 25.35°) V</code><br>
+<code>i₁(t) = 771.744 cos(6000t − 30.96°) mA</code><br>
+<code>v₂(t) = 55.651 cos(6000t + 25.35°) V</code><br>
+<code>i₂(t) = 154.349 cos(6000t − 30.96°) mA</code></p></div></details></article>
+<article data-task hidden><h2>第 3 题</h2>
+<p>源电压为 <code>vₛ(t) = 24 cos(5000t) V</code>，所给幅值为峰值，<code>t</code> 以秒计。源串联电阻为 12 Ω，理想变压器匝数比 <code>N₁:N₂ = 2:7</code>，二次侧为 98 Ω 电阻与 49 mH 电感串联。</p>
+<figure><svg viewBox="0 0 440 207" role="img" aria-labelledby="diagram3"><title id="diagram3">交流源串联 12 欧姆接到理想变压器一次侧。变比 2 比 7；二次侧接 98 欧姆与 49 毫亨串联。两个同名端在上方。i₁ 流入一次侧同名端，i₂ 从二次侧同名端流向负载。</title>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 90V52H70l5 -7 7 14 7 -14 7 14 7 -14 7 14 5 -7h57v13m0 0c20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25v13H40v-52"/>
+<circle cx="40" cy="108" r="18"/><path d="M30 108q5 -8 10 0t10 0M202 68v94m6 -94v94"/>
+<path d="M238 65V52h112v22l-7 5 14 7 -14 7 14 7 -14 7 7 5v5c20 0 20 16 0 16 20 0 20 16 0 16 20 0 20 16 0 16v13H238v-13m0 -100c-20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25"/>
+<path d="M124 52h26m-5 -4 5 4 -5 4m116 -4h30m-5 -4 5 4 -5 4"/>
+</g><g fill="currentColor"><circle cx="183" cy="63" r="3.3"/><circle cx="227" cy="63" r="3.3"/>
+<g font-size="15"><text x="62" y="33">12 Ω</text><text x="125" y="40">i₁</text><text x="267" y="40">i₂</text><text x="366" y="96">98 Ω</text><text x="366" y="143">49 mH</text><text x="27" y="154">vₛ</text><text x="133" y="92">+</text><text x="131" y="117">v₁</text><text x="133" y="143">−</text><text x="269" y="92">+</text><text x="268" y="117">v₂</text><text x="269" y="143">−</text><text x="205" y="199" text-anchor="middle">2 : 7</text></g></g></svg><figcaption>同名端在上；电压上正下负。i₁ 流入变压器，i₂ 流向负载。</figcaption></figure>
+<p>在正弦稳态下，求一次侧的 <code>v₁(t)、i₁(t)</code>，以及二次侧的 <code>v₂(t)、i₂(t)</code>。以余弦为基准，给出四个时域表达式。</p>
+<details><summary>展开答案与解题步骤</summary><div class="steps">
+<p>令 <code>a = N₁/N₂ = 2/7</code>。二次侧串联负载为 <code>Zᴸ = R + jωL = 98 + j245 Ω</code>；折算到一次侧为 <code>a²Zᴸ = 8 + j20 Ω</code>。</p>
+<p><code>I₁ = Vₛ/(Rₛ + a²Zᴸ)</code>，<code>V₁ = I₁a²Zᴸ</code>；按图中方向，<code>V₂ = V₁/a</code>、<code>I₂ = aI₁</code>。</p>
+<p><code>v₁(t) = 18.278 cos(5000t + 23.2°) V</code><br>
+<code>i₁(t) = 848.528 cos(5000t − 45°) mA</code><br>
+<code>v₂(t) = 63.972 cos(5000t + 23.2°) V</code><br>
+<code>i₂(t) = 242.437 cos(5000t − 45°) mA</code></p></div></details></article>
+<article data-task hidden><h2>第 4 题</h2>
+<p>源电压为 <code>vₛ(t) = 10 cos(8000t) V</code>，所给幅值为峰值，<code>t</code> 以秒计。源串联电阻为 15 Ω，理想变压器匝数比 <code>N₁:N₂ = 3:8</code>，二次侧为 64 Ω 电阻与 25 mH 电感串联。</p>
+<figure><svg viewBox="0 0 440 207" role="img" aria-labelledby="diagram4"><title id="diagram4">交流源串联 15 欧姆接到理想变压器一次侧。变比 3 比 8；二次侧接 64 欧姆与 25 毫亨串联。两个同名端在上方。i₁ 流入一次侧同名端，i₂ 从二次侧同名端流向负载。</title>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 90V52H70l5 -7 7 14 7 -14 7 14 7 -14 7 14 5 -7h57v13m0 0c20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25v13H40v-52"/>
+<circle cx="40" cy="108" r="18"/><path d="M30 108q5 -8 10 0t10 0M202 68v94m6 -94v94"/>
+<path d="M238 65V52h112v22l-7 5 14 7 -14 7 14 7 -14 7 7 5v5c20 0 20 16 0 16 20 0 20 16 0 16 20 0 20 16 0 16v13H238v-13m0 -100c-20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25"/>
+<path d="M124 52h26m-5 -4 5 4 -5 4m116 -4h30m-5 -4 5 4 -5 4"/>
+</g><g fill="currentColor"><circle cx="183" cy="63" r="3.3"/><circle cx="227" cy="63" r="3.3"/>
+<g font-size="15"><text x="62" y="33">15 Ω</text><text x="125" y="40">i₁</text><text x="267" y="40">i₂</text><text x="366" y="96">64 Ω</text><text x="366" y="143">25 mH</text><text x="27" y="154">vₛ</text><text x="133" y="92">+</text><text x="131" y="117">v₁</text><text x="133" y="143">−</text><text x="269" y="92">+</text><text x="268" y="117">v₂</text><text x="269" y="143">−</text><text x="205" y="199" text-anchor="middle">3 : 8</text></g></g></svg><figcaption>同名端在上；电压上正下负。i₁ 流入变压器，i₂ 流向负载。</figcaption></figure>
+<p>在正弦稳态下，求一次侧的 <code>v₁(t)、i₁(t)</code>，以及二次侧的 <code>v₂(t)、i₂(t)</code>。以余弦为基准，给出四个时域表达式。</p>
+<details><summary>展开答案与解题步骤</summary><div class="steps">
+<p>令 <code>a = N₁/N₂ = 3/8</code>。二次侧串联负载为 <code>Zᴸ = R + jωL = 64 + j200 Ω</code>；折算到一次侧为 <code>a²Zᴸ = 9 + j28.125 Ω</code>。</p>
+<p><code>I₁ = Vₛ/(Rₛ + a²Zᴸ)</code>，<code>V₁ = I₁a²Zᴸ</code>；按图中方向，<code>V₂ = V₁/a</code>、<code>I₂ = aI₁</code>。</p>
+<p><code>v₁(t) = 7.987 cos(8000t + 22.73°) V</code><br>
+<code>i₁(t) = 270.466 cos(8000t − 49.52°) mA</code><br>
+<code>v₂(t) = 21.298 cos(8000t + 22.73°) V</code><br>
+<code>i₂(t) = 101.425 cos(8000t − 49.52°) mA</code></p></div></details></article>
+<article data-task hidden><h2>第 5 题</h2>
+<p>源电压为 <code>vₛ(t) = 16 cos(2500t) V</code>，所给幅值为峰值，<code>t</code> 以秒计。源串联电阻为 25 Ω，理想变压器匝数比 <code>N₁:N₂ = 2:5</code>，二次侧为 125 Ω 电阻与 200 mH 电感串联。</p>
+<figure><svg viewBox="0 0 440 207" role="img" aria-labelledby="diagram5"><title id="diagram5">交流源串联 25 欧姆接到理想变压器一次侧。变比 2 比 5；二次侧接 125 欧姆与 200 毫亨串联。两个同名端在上方。i₁ 流入一次侧同名端，i₂ 从二次侧同名端流向负载。</title>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 90V52H70l5 -7 7 14 7 -14 7 14 7 -14 7 14 5 -7h57v13m0 0c20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25 20 0 20 25 0 25v13H40v-52"/>
+<circle cx="40" cy="108" r="18"/><path d="M30 108q5 -8 10 0t10 0M202 68v94m6 -94v94"/>
+<path d="M238 65V52h112v22l-7 5 14 7 -14 7 14 7 -14 7 7 5v5c20 0 20 16 0 16 20 0 20 16 0 16 20 0 20 16 0 16v13H238v-13m0 -100c-20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25 -20 0 -20 25 0 25"/>
+<path d="M124 52h26m-5 -4 5 4 -5 4m116 -4h30m-5 -4 5 4 -5 4"/>
+</g><g fill="currentColor"><circle cx="183" cy="63" r="3.3"/><circle cx="227" cy="63" r="3.3"/>
+<g font-size="15"><text x="62" y="33">25 Ω</text><text x="125" y="40">i₁</text><text x="267" y="40">i₂</text><text x="366" y="96">125 Ω</text><text x="366" y="143">200 mH</text><text x="27" y="154">vₛ</text><text x="133" y="92">+</text><text x="131" y="117">v₁</text><text x="133" y="143">−</text><text x="269" y="92">+</text><text x="268" y="117">v₂</text><text x="269" y="143">−</text><text x="205" y="199" text-anchor="middle">2 : 5</text></g></g></svg><figcaption>同名端在上；电压上正下负。i₁ 流入变压器，i₂ 流向负载。</figcaption></figure>
+<p>在正弦稳态下，求一次侧的 <code>v₁(t)、i₁(t)</code>，以及二次侧的 <code>v₂(t)、i₂(t)</code>。以余弦为基准，给出四个时域表达式。</p>
+<details><summary>展开答案与解题步骤</summary><div class="steps">
+<p>令 <code>a = N₁/N₂ = 2/5</code>。二次侧串联负载为 <code>Zᴸ = R + jωL = 125 + j500 Ω</code>；折算到一次侧为 <code>a²Zᴸ = 20 + j80 Ω</code>。</p>
+<p><code>I₁ = Vₛ/(Rₛ + a²Zᴸ)</code>，<code>V₁ = I₁a²Zᴸ</code>；按图中方向，<code>V₂ = V₁/a</code>、<code>I₂ = aI₁</code>。</p>
+<p><code>v₁(t) = 14.374 cos(2500t + 15.32°) V</code><br>
+<code>i₁(t) = 174.315 cos(2500t − 60.64°) mA</code><br>
+<code>v₂(t) = 35.936 cos(2500t + 15.32°) V</code><br>
+<code>i₂(t) = 69.726 cos(2500t − 60.64°) mA</code></p></div></details></article>
+<nav aria-label="翻题"><button id="prev" type="button" disabled>上一题</button><button id="next" type="button">下一题</button></nav>
+<footer><a href="../../recent-practice/">返回近期练习汇总</a></footer><noscript>请启用 JavaScript 以切换题目。</noscript>
+</main>
+<script>
+(() => {
+ const tasks=[...document.querySelectorAll("[data-task]")], buttons=[...document.querySelectorAll("[data-q]")];
+ const prev=document.getElementById("prev"), next=document.getElementById("next"), counter=document.getElementById("counter");
+ let current=0;
+ function render(index, save=false) {
+   current=Math.max(0,Math.min(tasks.length-1,index));
+   tasks.forEach((task,i)=>{task.hidden=i!==current;task.querySelector("details").open=false;});
+   buttons.forEach((btn,i)=>{ if(i===current)btn.setAttribute("aria-current","true"); else btn.removeAttribute("aria-current"); });
+   prev.disabled=current===0;next.disabled=current===tasks.length-1;
+   counter.textContent="第 "+(current+1)+" / "+tasks.length+" 题";
+   if(save)history.replaceState(null,"","#Q"+(current+1));
+ }
+ const fromHash=()=>{const m=location.hash.match(/^#Q([1-5])$/);render(m?Number(m[1])-1:0);};
+ buttons.forEach(b=>b.addEventListener("click",()=>render(Number(b.dataset.q),true)));
+ prev.addEventListener("click",()=>render(current-1,true));
+ next.addEventListener("click",()=>render(current+1,true));
+ window.addEventListener("hashchange",fromHash);fromHash();
+})();
+</script></body></html>
