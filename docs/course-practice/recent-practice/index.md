@@ -36,6 +36,8 @@ title: 近期练习链接
 
 ## ENGR 103 · Python
 
+- [ICA3 · 三条阻尼曲线 · 原创同型复习（2026-12-02）](../engr103/ica3-damped-original-review/)
+
 - [ICA10 · 闭合多边形与三连棋 · 2 道原创同型练习（2026-12-02）](../engr103/ica10-original-review/)
 
 - [HW9、HW2、ICA3 · 10 道原创同型练习（2026-11-30）](../engr103/hw9-hw2-ica3-original-review/)
