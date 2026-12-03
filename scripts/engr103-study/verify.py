@@ -40,12 +40,12 @@ check('HW8.1: header, 100 rows, 5 decimals and delimiter',raw[0]=='theta, y1, y2
 for n,df in [(2,pd.read_csv(f/'sinusoidal_2.csv')),(3,pd.read_excel(f/'sinusoidal_3.xlsx'))]:check(f'HW8.{n}: all columns and all 100 values round-trip',list(df)==['theta','y1','y2'] and np.allclose(df.to_numpy(),expected,atol=1e-12))
 book=pd.read_excel(f/'sinusoidal_4.xlsx',sheet_name=None);check('HW8.4: exact sheet names',set(book)=={'y1(theta)','y2(theta)'})
 for n in [1,2]:check(f'HW8.4: sheet {n} values',np.allclose(book[f'y{n}(theta)'].to_numpy(),expected[:,[0,n]]))
-a=load('HW9',1);check('HW9.1: linear solve residual',np.linalg.norm(a['A']@a['meshes']-np.array([20,0,-12,40]))<1e-12);check('HW9.1: teacher mesh currents',np.allclose(a['meshes'],[.841,.721,.613,1.575],atol=.0005));check('HW9.1: all 8 resistor currents',len(a['branch'])==8)
-a=load('HW9',2);check('HW9.2: exactly 20 samples and 19 differences',len(a['t'])==20 and len(a['derivative_forward'])==19);check('HW9.2: forward secants',np.allclose(a['derivative_forward'],np.diff(np.sin(2*np.pi*a['t']))/np.diff(a['t'])));check('HW9.2: plotted at left endpoints',np.array_equal(a['ax2'].lines[1].get_xdata(),a['t'][:-1]))
+a=load('HW9',1);check('HW9.1: linear solve residual',np.linalg.norm(a['A']@a['C']-np.array([20,0,-12,40]))<1e-12);check('HW9.1: teacher mesh currents',np.allclose(a['C'],[.841,.721,.613,1.575],atol=.0005));check('HW9.1: all 8 resistor currents',len(a['branch'])==8)
+a=load('HW9',2);check('HW9.2: exactly 20 samples and 19 differences',len(a['ts'])==20 and len(a['dxdt'])==19);check('HW9.2: forward secants',np.allclose(a['dxdt'],np.diff(np.sin(2*np.pi*a['ts']))/np.diff(a['ts'])));check('HW9.2: plotted at left endpoints',np.array_equal(a['axs'][1].lines[1].get_xdata(),a['ts'][:-1]))
 a=load('HW9',3);est=[]
 for n in [4,8,16,32]:
- t=np.linspace(-.25,.25,n+1);est.append(a['integrate'].trapezoid(a['current'](t),t))
-check('HW9.3: 2 C exact and convergence under doubling',np.isclose(a['exact'],2) and np.all(np.diff(est)>0) and np.all(np.array(est)<2) and 2-est[-1]<.002)
+ t=np.linspace(-.25,.25,n+1);est.append(a['integrate'].trapezoid(a['f'](t),t))
+check('HW9.3: 2 C exact and convergence under doubling',np.isclose(a['I'],2) and np.all(np.diff(est)>0) and np.all(np.array(est)<2) and 2-est[-1]<.002)
 a=load('HW9',4);check('HW9.4: degree 8 and source data',a['polynomial'].degree()==8 and len(a['x'])==len(pd.read_csv(REF/'HW9/ENGR103_HW_09_X Y Position Data.csv')));scaled=(a['x']-a['x'].mean())/(a['x'].max()-a['x'].min())*2;V=np.polynomial.polynomial.polyvander(scaled,8);independent=V@np.linalg.lstsq(V,a['y'],rcond=None)[0];check('HW9.4: independent least-squares comparison',np.allclose(a['y_pred'],independent,atol=1e-10))
 class Links(HTMLParser):
  def __init__(self):super().__init__();self.urls=[];self.pairs=0
@@ -66,3 +66,4 @@ for p in (SITE/'results').glob('*'):
 report={'checked_on':'2026-11-30','programs_executed':35,'hw_count':17,'ica_count':18,'status':'passed','checks':checks,'hw9_3_integrals':est,'hw9_4_r_squared':a['r2'],'notes':['Figure styling is redrawn; original instructor figures are separate.','HW5.3: non-real y values outside ellipse domain are NaN.','HW9.2: forward differences use original left endpoints, correcting lecture p.17 line 22.']}
 (SITE/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(f'{len(checks)} numerical / content / local asset checks passed.')
+

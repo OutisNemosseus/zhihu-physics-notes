@@ -1,7 +1,5 @@
-# Lecture references (original excerpts and page images are on the study page):
-# L07, PDF pages 29.
-# Assignment formulas/parameters: HW 7, p. 2; adapted from ICA 7.2.
 """Tong Su | ENGR 103 HW 7-2 | Symmetric Pascal matrices."""
+# L07, PDF pages 29.
 import numpy as np
 
 
@@ -9,11 +7,11 @@ def pasm(n):
     """Return an n-by-n Pascal matrix with ones on top row and left column."""
     if not isinstance(n, int) or n < 1:
         raise ValueError("n must be a positive integer.")
-    result = np.ones((n, n), dtype=object)
-    for row in range(1, n):
-        for col in range(1, n):
-            result[row, col] = result[row - 1, col] + result[row, col - 1]
-    return result
+    matrix = np.ones((n, n), dtype=object)
+    for i in range(1, n):
+        for j in range(1, n):
+            matrix[i, j] = matrix[i - 1, j] + matrix[i, j - 1]
+    return matrix
 
 
 if __name__ == "__main__":

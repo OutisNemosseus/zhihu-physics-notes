@@ -1,8 +1,6 @@
-# Lecture references (original excerpts and page images are on the study page):
+"""Tong Su | ENGR 103 HW 6-3 | Temperature conversion via match."""
 # L06, PDF pages 22, 23.
 # L05, PDF pages 5, 9, 12.
-# Assignment formulas/parameters: HW 6, p. 2; adapted from ICA 6.3.
-"""Tong Su | ENGR 103 HW 6-3 | Temperature conversion via match."""
 
 
 def convtemp(t, in_unit="F", out_unit="C"):

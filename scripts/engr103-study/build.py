@@ -80,7 +80,7 @@ for w in range(5,10):
  for hw,ic,page,title,connection,refs,note in PAIRS:
   if int(hw[0])!=w:continue
   key='HW'+hw;name=hw.replace('_','.');teacher=SITE/'figures'/f'hw{hw.replace("_","-")}.jpeg'
-  comparison=annotated_answer((SITE/files['ICA'+ic]).read_text(), (SITE/files[key]).read_text())
+  comparison=annotated_answer((SITE/files['ICA'+ic]).read_text(), (SITE/files[key]).read_text(), hw)
   (SITE/'comparison'/f'{key}.py').write_text(comparison)
   if not teacher.exists():teacher=teacher.with_suffix('.png')
   teacherhtml=f'<details><summary>老师 PDF 中的原示例图（与运行图分开）</summary>{img(str(teacher.relative_to(SITE)),"老师原图")}</details>' if teacher.exists() else ''
@@ -91,7 +91,7 @@ for w in range(5,10):
   body.append(f'''<article id="hw{hw}" class="pair"><header><div><span class="eyebrow">ICA {ic.replace('_','.')} ↔ HW {name}</span><h2>{title}</h2><p>{connection}</p></div><label class="done"><input type="checkbox" data-done="{key}"> 已练习</label></header>
 <div class="columns"><div class="column ica">{ica(ic)}</div><div class="column hw"><h3>HW {name} · 题目与目标结果</h3><p class="note">{note}</p><div class="links"><a href="{pdf('HW',w,page)}" target="_blank">打开 HW {w} 原题 · 第 {page} 页</a><a href="pdf/HW{w}.pdf" download>下载原 PDF</a></div>{data}<details><summary>在本页展开原题 PDF 第 {page} 页</summary>{img(f'pages/HW{w}-{page}.webp',f'HW {w} 原题第 {page} 页')}</details><h4>参考程序实际运行结果</h4>{output(key)}{verify}{teacherhtml}
 <h4>HW 用到的老师课件代码 · 可核对出处</h4><p class="muted">课件原例与本题的改动分别说明；页码指 PDF 页码。展开条目可复制原例、查看原页。</p>{''.join(cite(k) for k in refs)}
-<details class="answer"><summary>完成后核对：HW {name} 对照答案 · ICA 改成 HW</summary><p>改动处用 # 保留 ICA 原行，紧接着是 HW 写法。两题共用的代码只列一次。</p>{code(comparison)}<a href="comparison/{key}.py" download>下载 HW {name} 参考 .py</a> · <a href="downloads/HW{w}.zip">本组 HW 代码＋数据 ZIP</a></details>
+<details class="answer"><summary>完成后核对：HW {name} 对照答案 · ICA 改成 HW</summary><p>沿用 ICA 原程序；关键改动上方用 # 标出原行。重复的变量替换和删去的 ICA 专用代码不再逐行列出。</p>{code(comparison)}<a href="comparison/{key}.py" download>下载 HW {name} 参考 .py</a> · <a href="downloads/HW{w}.zip">本组 HW 代码＋数据 ZIP</a></details>
 </div></div><details class="workspace"><summary>在这里写自己的 HW {name} 代码</summary><p>草稿只保存在当前浏览器；可下载后在 Python 中运行。本输入框不执行代码。</p><textarea data-draft="{key}" aria-label="HW {name} 我的代码" spellcheck="false" placeholder="# 在这里自己写 HW {name} 的代码"></textarea><button class="download-draft" data-key="{key}">下载我的 .py 草稿</button><span class="saved" aria-live="polite"></span></details></article>''')
  if w in [5,6]:
   extra='5_2' if w==5 else '6_4'

@@ -1,69 +1,41 @@
-"""Display an ICA-to-HW comparison as an executable Python script."""
-from difflib import SequenceMatcher
+"""Pair only the teaching changes with the ICA lines they replace.
+
+Each pair contains unique statement prefixes from the matching ICA and HW.
+Mechanical renames, labels, metadata and removed examples stay out of the diff.
+"""
 from io import StringIO
-import re
-from tokenize import NEWLINE, NL, generate_tokens
+from tokenize import NEWLINE, generate_tokens
+
+PAIRS = {
+    "5_1": [("def dotproduct", "def poldist"), ("return scalar", "return sqrt")],
+    "5_2": [("def prohvt", "def cylsav"), ("return h, v, t", "return 2 * np.pi")],
+    "5_3": [("def prohvt", "def ellipse"), ("t = np.linspace", "x = np.linspace"), ("return h, v, t", "return x, y")],
+    "6_1": [("v0, angle, g =", "a, b ="), ("t = np.linspace", "x = np.linspace"), ("y = v0", "y = a *"), ("return line, point", "return line, point, label"), ("animation = FuncAnimation", "animation = FuncAnimation")],
+    "6_2": [("def us2metlen", "def convtemp"), ('if in_unit == "in"', 'if in_unit == "F"'), ("meters = x * 0.0254", "kelvin = (t +"), ("return meters / 1e-9", "return kelvin * 9 / 5 -")],
+    "6_3": [("def met2uslen", "def convtemp"), ('case "cm": meters', 'case "C": kelvin'), ('case "in": return', 'case "F": return')],
+    "7_1": [("def hcdcalc", "def triarea"), ("return ((values", "for a, b, angle")],
+    "7_2": [("def rowcol", "def pasm"), ("matrix = np.empty", "matrix = np.ones"), ("matrix[i - 1, j - 1] =", "matrix[i, j] =")],
+    "7_3": [("def fib", "def sumdig"), ("values.append", "return num %")],
+    "8_1": [("def file_write2", "def filewrite"), ("f.write(f'{t[i]},", "f.write(f'{theta[i]"), ("def file_read", "def fileread"), ("ax1 = plt.subplot", "ax1 = plt.subplot")],
+    "8_2": [("def file_write_csv", "def filewritecsv"), ("def file_read_csv", "def filereadcsv")],
+    "8_3": [("def file_write_excel", "def filewriteexcel"), ("def file_read_excel", "def filereadexcel")],
+    "8_4": [("def file_write_excel_mult", "def filewriteexcelm"), ("def file_read_excel_mult", "def filereadexcelm"), ("ax1 = plt.subplot", "ax1 = plt.subplot")],
+    "9_1": [("A = np.array", "A = np.array"), ("B = np.array", "B = np.array")],
+    "9_2": [("N = ", "N = "), ("ts = np.linspace", "ts = np.linspace"), ("xs = ", "xs = "), ("deriv = ", "deriv = ")],
+    "9_3": [("f = lambda", "f = lambda"), ("intf = lambda", "intf = lambda"), ("a = ", "a = "), ("b = ", "b = ")],
+    "9_4": [("df = pd.read_csv", "df = pd.read_csv"), ("degree = ", "degree = ")],
+}
+SAMPLES = [("t = np.linspace", "theta = np.linspace"), ("v1 = 8 *", "y1 = 3 *"), ("v2 = 12 *", "y2 = 7 *")]
 
 
-def statements(source):
-    """Keep multiline strings, expressions and explicit continuations intact."""
-    lines = source.splitlines(keepends=True)
-    parts = []
-    start = 0
-    for token in generate_tokens(StringIO(source).readline):
-        end = token.end[0]
-        if token.type == NEWLINE or (
-            token.type == NL and start == end - 1
-            and lines[start].lstrip().startswith("#")
-        ):
-            parts.append("".join(lines[start:end]))
-            start = end
-        elif token.type == NL and start == end - 1 and not lines[start].strip():
-            parts.append(lines[start])
-            start = end
-    if start < len(lines):
-        parts.append("".join(lines[start:]))
-    return parts
-
-
-def annotated_answer(ica, hw):
-    old, new = statements(ica), statements(hw)
-    # Blank lines carry no code and make poor alignment points.
-    old_units = [part for part in old if part.strip()]
-    new_units = [part for part in new if part.strip()]
-    positions = [i for i, part in enumerate(new) if part.strip()] + [len(new)]
-    matcher = SequenceMatcher(None, old_units, new_units, autojunk=False)
+def annotated_answer(ica, hw, key):
+    old, new = ica.splitlines(True), hw.splitlines(True)
+    ends = [t.end[0] for t in generate_tokens(StringIO(ica).readline) if t.type == NEWLINE]
     insertions = {}
-    def mark(parts, position):
-        comments = []
-        for unit in parts:
-            indent = unit[:len(unit) - len(unit.lstrip())]
-            for line in unit.splitlines():
-                comments.append(indent + "# " + line[len(indent):] + "\n")
-        index = positions[position]
-        insertions[index] = insertions.get(index, "") + "".join(comments)
-
-    def role(unit):
-        # Align changed statements by their role inside an unmatched block.
-        stripped = unit.lstrip()
-        if stripped.startswith(("\"\"\"", "'''")):
-            return ("docstring",)
-        if stripped.startswith("#"):
-            return ("comment", unit)
-        head = re.match(r"(?:async )?def |(?:from|import|return|if|elif|else|for|while|case|match)\b|[\w.]+", stripped)
-        return (len(unit) - len(stripped), head[0] if head else stripped)
-
-    for tag, i, j, k, end in matcher.get_opcodes():
-        if tag == "delete":
-            mark(old_units[i:j], k)
-        elif tag == "replace":
-            before = old_units[i:j]
-            after = new_units[k:end]
-            roles = SequenceMatcher(None, list(map(role, before)), list(map(role, after)), autojunk=False)
-            for change, a, b, c, _ in roles.get_opcodes():
-                if change == "equal":
-                    for offset in range(b - a):
-                        mark([before[a + offset]], k + c + offset)
-                elif change in ("replace", "delete"):
-                    mark(before[a:b], k + c)
-    return "".join(insertions.get(i, "") + part for i, part in enumerate(new + [""]))
+    for before, after in PAIRS[key] + (SAMPLES if key.startswith("8_") else []):
+        start, = (i for i, line in enumerate(old) if line.lstrip().startswith(before))
+        dest, = (i for i, line in enumerate(new) if line.lstrip().startswith(after))
+        end = next(n for n in ends if n > start)
+        indent = old[start][:len(old[start]) - len(old[start].lstrip())]
+        insertions[dest] = "".join(indent + "# " + line[len(indent):] for line in old[start:end])
+    return "".join(insertions.get(i, "") + line for i, line in enumerate(new))

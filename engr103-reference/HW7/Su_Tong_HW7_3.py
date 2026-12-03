@@ -1,7 +1,5 @@
-# Lecture references (original excerpts and page images are on the study page):
-# L07, PDF pages 34.
-# Assignment formulas/parameters: HW 7, p. 2; adapted from ICA 7.3.
 """Tong Su | ENGR 103 HW 7-3 | Recursive digit sum without loops."""
+# L07, PDF pages 34.
 
 
 def sumdig(num):

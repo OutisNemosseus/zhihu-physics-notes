@@ -1,11 +1,7 @@
-# Lecture references (original excerpts and page images are on the study page):
+"""Tong Su | ENGR 103 HW 5-3 | Upper and lower halves of an ellipse."""
 # L05, PDF pages 5, 9, 12.
 # L03, PDF pages 29, 32, 33.
-# Assignment formulas/parameters: HW 5, p. 3; adapted from ICA 5.3.
-"""Tong Su | ENGR 103 HW 5-3 | Upper and lower halves of an ellipse."""
 from pathlib import Path
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -22,14 +18,14 @@ def ellipse(a, b, h=0, k=0):
     return x, y + k, -y + k
 
 
-if __name__ == "__main__":
-    x, top, bottom = ellipse(6, 3, 3, 1)
-    fig, ax = plt.subplots(figsize=(7, 5))
-    ax.plot(x, top, label="Upper half")
-    ax.plot(x, bottom, label="Lower half")
-    ax.set_aspect("equal")
-    ax.set(xlabel="x [cm]", ylabel="y [cm]", title="Ellipse centered at (3, 1) cm")
-    ax.grid()
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(Path(__file__).with_name("HW5_3.png"), dpi=160)
+x, top, bottom = ellipse(6, 3, 3, 1)
+fig, ax = plt.subplots(figsize=(7, 5))
+ax.plot(x, top, label="Upper half")
+ax.plot(x, bottom, label="Lower half")
+ax.set_aspect("equal")
+ax.set(xlabel="x [cm]", ylabel="y [cm]", title="Ellipse centered at (3, 1) cm")
+ax.grid()
+ax.legend()
+fig.tight_layout()
+fig.savefig(Path(__file__).with_name("HW5_3.png"), dpi=160)
+plt.show()
