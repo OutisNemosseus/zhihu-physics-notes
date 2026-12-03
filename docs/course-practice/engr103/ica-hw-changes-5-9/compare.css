@@ -11,3 +11,6 @@
 .pane:first-child .changed{background:#ffebe7}.pane:last-child .changed{background:#ddf5e8}.empty{padding:0 .8rem;color:#657b80}
 .week,.pair{scroll-margin-top:5rem}
 @media(max-width:760px){.diff{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}.block{padding:.75rem}.topics{gap:.45rem}.resources{padding:.5rem .75rem}}
+.attribution{margin:0 0 1rem;padding:.7rem 1rem;border-left:3px solid #298474;background:#edf6f3}
+.attribution p{margin:.35rem 0;line-height:1.55}.attribution a{display:inline-block;margin-right:.9rem;font-weight:600}
+.pane .study-editor{margin:0}.monaco-editor .compare-ica{background:rgba(210,88,82,.19)}.monaco-editor .compare-hw{background:rgba(70,174,109,.19)}
