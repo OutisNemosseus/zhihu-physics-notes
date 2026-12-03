@@ -1,0 +1,186 @@
+5_1
+7,11|Distance between two points given in polar coordinates|输入两点的极坐标，由一个函数返回直线距离。
+7|Name the function poldist(ra, theta_a, rb, theta_b)|函数定义给出名称和四个参数的顺序。
+7,11|ra = radius of point A|ra 在平方项及乘积项中出现。
+7,11|theta_a = angle of A from the positive x-axis, in degrees|A 点角度以度输入；radians 将角度差转为弧度。
+7,11|rb = radius of point B|rb 是第二个点的半径。
+7,11|theta_b = angle of B from the positive x-axis, in degrees|公式使用 theta_a − theta_b。
+11|d = √(ra² + rb² − 2 ra rb cos(θa − θb))|sqrt 对整个余弦定理表达式开平方。
+11|Return d|return 直接返回距离表达式，无需创建名为 d 的变量。
+15|Test ra=2, θa=30°, rb=5, θb=135°|测试调用的四个实参按函数签名排列。
+15|Expected distance in the PDF: 5.8460|题面写 5.8460；按公式结果为 5.8460568678，:.4f 四舍五入显示 5.8461。
+5_2
+9,13|Create cylsav(r, h) to return cylinder surface area and volume|两个形参、两个返回量。
+9,13|r = radius of cylinder|r 同时出现在侧面积、底面积和体积中。
+9,13|h = height of cylinder|h 用于侧面积和体积。
+13|Return sa, v|逗号分开的两个表达式依次是总表面积、体积。
+13|sa = 2πrh + 2πr²|return 中逗号左边是侧面加上下底面。
+13|v = πr²h|逗号右边是体积。
+16-17|Test r=12, h=25; sa=2789.73428, v=11309.73355|解包成 sa12 和 vol12，按五位小数打印核对。
+10|Include the comments section of the function|函数体首行是说明两个返回量和单位的文档字符串。
+18|Make r a NumPy array, 0 ≤ r ≤ 10 in|linspace 生成包含两端的半径数组；300 是参考程序选的点数。
+19|Let h = 15 in|绘图调用的第二个参数是 15，和前面的标量测试分开。
+19-24|Calculate and graph surface area and volume in subplots|用同一半径数组求两个结果，上图画面积，下图画体积。
+5_3
+9,18|Create ellipse(a, b, h=0, k=0); return x and y coordinates|使用两个必填半轴和两个可选中心坐标。
+ref|Ellipse background reference|原题的 SlideShare 条目是背景阅读。|https://www.slideshare.net/slideshow/81-the-ellipse/256936361
+9,13-14|a = semi-major axis|a 决定采样区间和横向归一化尺度。
+9,17|b = semi-minor axis|b 乘在根号前，决定纵向尺度。
+9,14|h = x-coordinate of center, default 0|默认值在函数签名；x − h 实现水平平移。
+9,18|k = y-coordinate of center, default 0|两条半支都加 k。
+13|Make x a NumPy array, −a ≤ x ≤ 2a|linspace 的两个端点直接对应题目。
+14-18|y₁ = b√(1 − ((x−h)/a)²) + k|正根加 k。只在根号非负的位置计算。
+14-18|y₂ = −b√(1 − ((x−h)/a)²) + k|负根加 k；无实数解的位置保留 NaN。
+18|Return x, y₁, y₂|三个返回值依次是横坐标、上半支、下半支。
+21|Use a=6 cm, b=3 cm, h=3 cm, k=1 cm|调用的四个实参给出这条椭圆的尺寸和中心。
+22-26|Graph both sets of points as shown|两次 plot 共用一个坐标系，equal 保持两轴比例一致。
+6_1
+9|Coefficient a = 5 m|并行赋值左边第一项。
+9|Coefficient b = 10 m|并行赋值左边第二项。
+8|Horizontal distance: 0.1 ≤ x ≤ 20 m|用含两端的正数数组作为对数的输入。
+10|Vertical distance: y = a log(x) + b|np.log 是自然对数，x=20 时 y≈24.98 m。
+11-18,21-25,28|Create the animation as shown|先建图线、点和文字，再逐帧更新，FuncAnimation 调用 update。
+29|Save the animation to a GIF file|animation.save 指定 HW6_1.gif 和 PillowWriter。
+6_2
+6|Function name: convtemp(t, in_unit="F", out_unit="C")|t 是待换算温度；默认华氏输入、摄氏输出。
+8-17|Input units F, C, K, R|四个输入分支先换成同一中间量 kelvin。
+20-28|Output units F, C, K, R|四个输出分支分别从 kelvin 返回目标温标。
+8-17,20-28|Use if, elif, else statements|输入分支用 else 捕获未知单位，输出分支在最后一个 elif 后处理错误。
+8-15,20-27|Use the temperature conversion equations in Table 1|每次从表中选一个输入温标和一个输出温标。经 K 的两步组合实现四种温标间的换算。
+6_3
+6|Function name: convtemp(t, in_unit="F", out_unit="C")|函数签名与 6.2 相同，本题改变分支写法。
+8-13|Input units F, C, K, R|第一个 match 判断输入温标。
+16-21|Output units F, C, K, R|第二个 match 判断目标温标。
+8-13,16-21|Use match statements|匹配四个 case；case _ 捕获未知单位。
+9-12,17-20|Use the temperature conversion equations in Table 1|每对温标用“转成 K，再转出 K”实现表中关系。
+7_1
+7,13-15|Define triarea(AB) to calculate the area of each triangle|对每行的两边和夹角算出一个面积。
+9-11,19|AB rows contain [length_a, length_b, included angle in degrees]|数组必须是二维且有三列。示例输入每一行是一组三角形数据。
+14-15|Return a NumPy column array [[area1], [area2], …]|每个结果包在单元素列表里，转为数组后形状是 (n,1)。
+14|area = ½ab sin(x), with x in degrees|先用 deg2rad 把度转为弧度再求正弦。
+13-14|Use a loop to calculate each triangle area|for 每次解包一行，append 加入该行的面积。
+19|Test [[1,2,20], [5,7,30], [8,2,60], [5,5,45]]|逐行使用题给数据。
+14-15,20|Expected column: 0.342, 8.75, 6.928, 8.836 in the PDF|第四项按公式为 8.8388348，打印三位小数是 8.839；前三项与题面一致。
+7_2
+6,10-14|Create a symmetric n × n Pascal matrix using pasm(n)|先分配 n 行 n 列，再用同一递推式填满内部。
+10-12|First row and first column always equal 1|初始化为全 1；循环索引从 1 开始，保留索引 0 的边界。
+13|Each other value equals the number above plus the number to the left|例如题面第 3 行第 4 列，对应 Python 的 matrix[2,3]，结果是 4+6=10。
+10,14|Return the matrix as a 2D NumPy array|matrix 由 np.ones 创建，由 return 返回。
+18|Create a 4 × 4 Pascal matrix|pasm(4)。
+19|Create a 7 × 7 Pascal matrix|pasm(7)。
+7_3
+5,11-13|Create sumdig(num) to sum the digits of an integer|一位数直接返回，否则累加末位并递归处理剩余数字。
+7-8|Input must be an integer; raise an error for a float|例如 1.0 会触发 TypeError。
+13,17|Return 21 when num = 123456|返回值来自函数；末行调用并打印题目给的测试。
+13|Use modulus to obtain the last digit: 123456 % 10 = 6|加号左边取出个位。
+13|Use floor division to remove the last digit: 123456 // 10 = 12345|递归调用的参数去掉最后一位。
+5-13|Use recursion, with no loops or other functions to compute the sum|计算由 sumdig 自身递归完成。type 和 TypeError 用于执行题目要求的输入检查。
+9_1
+12-17,21-26|Determine current in each resistor using the mesh current method|先解四个网孔电流，再对共享电阻取网孔电流之差，输出八个支路电流。
+12,16|Mesh 1: (R₁+R₂+R₃)I₁ − R₂I₂ − R₃I₃ = V₁|A 第 1 行与 B 的第 1 项。
+13,16|Mesh 2: −R₂I₁ + (R₂+R₄+R₅+R₇)I₂ − R₄I₃ − R₇I₄ = 0|A 第 2 行与 B 的第 2 项。
+14,16|Mesh 3: −R₃I₁ − R₄I₂ + (R₃+R₄+R₆)I₃ − R₆I₄ = −V₂|A 第 3 行；B 中 V₂ 前面的负号要保留。
+15,16|Mesh 4: −R₇I₂ − R₆I₃ + (R₆+R₇+R₈)I₄ = V₃|A 第 4 行；第 1 个系数为 0。
+11|V₁=20 V, V₂=12 V, V₃=40 V|同一行按顺序给三个电源赋值。
+9|R₁=18 Ω, R₂=10 Ω, R₃=16 Ω, R₄=6 Ω|第一组电阻值。
+10|R₅=15 Ω, R₆=8 Ω, R₇=12 Ω, R₈=14 Ω|第二组电阻值。
+17|Use C = np.linalg.solve(A,B) to solve for I₁, I₂, I₃, I₄|C[0] 至 C[3] 依次为四个解。
+ref|See the Lecture Slides|L09 第 7 页给求解语句；电路方程及参数见 HW 第 1 页。|L09:7
+17-19|Expected I₁ = 0.841 A|C[0]，循环中的第一项。
+17-19|Expected I₂ = 0.721 A|C[1]，循环中的第二项。
+17-19|Expected I₃ = 0.613 A|C[2]，循环中的第三项。
+17-19|Expected I₄ = 1.575 A|C[3]，循环中的第四项。
+9_2
+14-15,19,21|Numerical differentiation using the forward difference method|相邻电荷相减除以相邻时间差，近似值放在每段左端点。
+ref|See the Lecture Slides|L09 第 14 页定义左端点差分，第 17 页给 Python 示例。|L09:14 L09:17
+13|Using the function: y(t) = sin(2πt) [C]|ts 是时间数组，xs 存放题目的电荷 y(t)。
+16|dy/dt = 2π cos(2πt) [C/sec] or [A]|deriv 保存解析电流；这里直接计算导数公式。
+12|0 ≤ t ≤ 1 [sec]|linspace 的前两个参数是起点 0 和终点 1；endpoint=True 包含终点。
+11-12|With 20 samples|N=20，传入 linspace 的第三个参数后生成 20 个时刻。
+24-28|Graph the function y(t)|上图 plot(ts, xs)：横轴是时间 t，纵轴是电荷 y(t)。
+31,33-35|Graph the derivative|下图实线画解析电流；横轴仍是时间 t。
+19,21,32|Graph the approximate derivative using forward difference|下图虚线画 19 个近似电流，横坐标用 ts[:-1] 的 19 个左端点。
+9_3
+37-40|Numerical integration using the trapezoidal rule|每个网格计算函数值，再以 trapezoid 求近似定积分。
+ref|See the Lecture Slides|L09 第 26 页给 drawtrap，第 27 页给数值积分与误差，第 28 页展示四种分段。|L09:26 L09:27 L09:28
+21|Function to integrate: y(t) = 2π cos(2πt) [A]|f 是电流函数。
+22,30|True integral: I = ∫ₐᵇ 2π cos(2πt) dt [C]|sin(2πt) 是原函数，定积分需要取 intf(b) − intf(a)，结果是 2 C。
+25-26|Integrate from a = −0.25 s to b = 0.25 s|分别设置积分下限和上限。
+36-42|Find values for N = 4, 8, 16, 32 trapezoidal segments|循环遍历四种段数；每次用 N1+1 个端点，打印对应积分和误差。
+43-47|Graph the function and its trapezoidal approximation|蓝线画密集采样曲线，红点虚线连接梯形顶点，黑线与填充标出梯形。
+48-50|Show your values on the graph|ax.text 在每个子图上标出段数、真值、近似值及相对误差。
+9_4
+15-17|Import ENGR103_HW_09_X Y Position Data.csv|从程序同目录读取题给文件，再选取 x、y 两列。
+21|Use np.polynomial.Polynomial.fit()|调用指定的拟合函数，传入数据与 degree。
+20-22|Fit an 8th order polynomial|degree=8 传入 fit；再用系数构造 polynomial 对象。
+38|Graph the data|原始 x、y 用蓝色圆点绘制。
+33-34,39|Graph the polynomial function|在密集网格 xfit 上求拟合值 yfit，用红线与原始点同图显示。
+8_1
+37-39|Create the data for θ, y₁ and y₂|先生成角度，再在同一组角度上计算两路距离。
+37|0 ≤ θ ≤ 4π [rad]|linspace 的起点和终点给出范围。
+37|With 100 values|第三个参数 100 指定采样点数。
+38|y₁(θ) = 3 sin(θ) [cm]|逐元素求正弦后乘 3。
+39|y₂(θ) = 7 cos(θ) [cm]|逐元素求余弦后乘 7。
+48-49,52-56|Graph the data on the first subplot|横轴用原始数组 theta，纵轴分别用 y1、y2。
+12|Define filewrite(filename, theta, y1, y2)|这一行定义题目指定的写入接口。
+13-16,42|Use a context manager and write line by line|with open 以写模式打开文件，for 循环每次写一行。
+42|Save to sinusoidal_1.txt|写入函数的第一个实参给出题目指定的文件名。
+16|Separate values with a comma and a space|每组格式表达式之间都写了逗号和一个空格。
+16|Format floating-point values with five decimal places|三个 :.5f 分别控制三个数的小数位。
+14|Include column labels: theta, y1, y2|文本题直接写表头；pandas 题由字典的键生成表头。
+20|Define fileread(filename)|该函数从题给文件读回数据。
+21-23,43|Use a context manager to read sinusoidal_1.txt|函数内部执行读取，调用处给出相同文件名。
+22|Read the header lines|readline() 先取表头，数据从下一行开始。
+25-33|Return theta, y1 and y2 as NumPy arrays|使用三个预分配的 NumPy 数组，填入浮点值后返回。
+50,60-64|Graph the readback on the second subplot|绘图使用从文件读回的数组。
+8_2
+25-27|Create the data for θ, y₁ and y₂|先生成角度，再在同一组角度上计算两路距离。
+25|0 ≤ θ ≤ 4π [rad]|linspace 的起点和终点给出范围。
+25|With 100 values|第三个参数 100 指定采样点数。
+26|y₁(θ) = 3 sin(θ) [cm]|逐元素求正弦后乘 3。
+27|y₂(θ) = 7 cos(θ) [cm]|逐元素求余弦后乘 7。
+36,39-43|Graph the data on the first subplot|横轴用原始数组 theta，纵轴分别用 y1、y2。
+13|Define filewritecsv(filename, theta, y1, y2)|这一行定义题目指定的写入接口。
+14-15,30|Write using pandas DataFrame and to_csv()|把三列组成 DataFrame，通过 to_csv 写入文件。
+30|Save to sinusoidal_2.csv|写入函数的第一个实参给出题目指定的文件名。
+14|Include column labels: theta, y1, y2|文本题直接写表头；pandas 题由字典的键生成表头。
+19|Define filereadcsv(filename)|该函数从题给文件读回数据。
+20,31|Use pandas read_csv() to read sinusoidal_2.csv|函数内部执行读取，调用处给出相同文件名。
+20|Read the header lines|pandas 默认把首行作为列名；随后用字符串列名访问数据，所以无需单独调用 readline()。
+21|Return theta, y1 and y2 as NumPy arrays|三次 .to_numpy() 将各列转为数组，按 theta、y1、y2 的顺序返回。
+47-51|Graph the readback on the second subplot|绘图使用从文件读回的数组。
+8_3
+25-27|Create the data for θ, y₁ and y₂|先生成角度，再在同一组角度上计算两路距离。
+25|0 ≤ θ ≤ 4π [rad]|linspace 的起点和终点给出范围。
+25|With 100 values|第三个参数 100 指定采样点数。
+26|y₁(θ) = 3 sin(θ) [cm]|逐元素求正弦后乘 3。
+27|y₂(θ) = 7 cos(θ) [cm]|逐元素求余弦后乘 7。
+36,39-43|Graph the data on the first subplot|横轴用原始数组 theta，纵轴分别用 y1、y2。
+13|Define filewriteexcel(filename, sheetname, theta, y1, y2)|这一行定义题目指定的写入接口。
+14-15,30|Write using pandas DataFrame and to_excel()|把三列写入以 sheetname 命名的单张表。
+30|Save to sinusoidal_3.xlsx|写入函数的第一个实参给出题目指定的文件名。
+14|Include column labels: theta, y1, y2|文本题直接写表头；pandas 题由字典的键生成表头。
+19|Define filereadexcel(filename, sheetname)|该函数从题给文件读回数据。
+20,31|Use pandas read_excel() to read sinusoidal_3.xlsx|函数内部执行读取，调用处给出相同文件名。
+20|Read the header lines|pandas 默认把首行作为列名；随后用字符串列名访问数据，所以无需单独调用 readline()。
+21|Return theta, y1 and y2 as NumPy arrays|三次 .to_numpy() 将各列转为数组，按 theta、y1、y2 的顺序返回。
+47-51|Graph the readback on the second subplot|绘图使用从文件读回的数组。
+8_4
+29-31|Create the data for θ, y₁ and y₂|先生成角度，再在同一组角度上计算两路距离。
+29|0 ≤ θ ≤ 4π [rad]|linspace 的起点和终点给出范围。
+29|With 100 values|第三个参数 100 指定采样点数。
+30|y₁(θ) = 3 sin(θ) [cm]|逐元素求正弦后乘 3。
+31|y₂(θ) = 7 cos(θ) [cm]|逐元素求余弦后乘 7。
+40-41,46-50|Graph the data on the first subplot|横轴用原始数组 theta，纵轴分别用 y1、y2。
+13|Define filewriteexcelm(filename, sheetname1, sheetname2, theta, y1, y2)|这一行定义题目指定的写入接口。
+14-18,34|Write multiple sheets with DataFrame, ExcelWriter and to_excel()|共用一个 ExcelWriter，两个 DataFrame 分别写入指定工作表。
+34|Save to sinusoidal_4.xlsx|写入函数的第一个实参给出题目指定的文件名。
+14-15|Include column labels: theta, y1, y2|第一张表存 theta、y1，第二张表存 theta、y2。
+17,34|sheetname1 = y1(theta)|实参指定第 1 张表的名称，to_excel 使用对应的 sheetname。
+18,34|sheetname2 = y2(theta)|实参指定第 2 张表的名称，to_excel 使用对应的 sheetname。
+22|Define filereadexcelm(filename, sheetname1, sheetname2)|该函数从题给文件读回数据。
+23-24,35|Use read_excel() to read both sheets in sinusoidal_4.xlsx|函数内部执行读取，调用处给出相同文件名。
+23-24|Read the header lines|pandas 默认把首行作为列名；随后用字符串列名访问数据，所以无需单独调用 readline()。
+25|Return theta, y1 and y2 as NumPy arrays|三次 .to_numpy() 将各列转为数组，按 theta、y1、y2 的顺序返回。
+42,54-57|Graph the readback on the second subplot|第二张子图绘制第一张工作表读回的 y1。
+43,61-64|Graph the readback on the third subplot|第三张子图绘制第二张工作表读回的 y2。

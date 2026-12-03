@@ -77,7 +77,8 @@ const observer = new IntersectionObserver(entries => {
       });
       if (compare) {
         const selector = '[data-side="' + target.dataset.side + '"] .line code';
-        const file = [...target.closest('article').querySelectorAll(selector)].map(el => el.textContent).join('\n');
+        const article = target.closest('article');
+        const file = article.querySelector('template[data-full-source]')?.content.textContent ?? [...article.querySelectorAll(selector)].map(el => el.textContent).join('\n');
         contexts.set(editor.getModel(), {file, first});
         const decorations = [];
         target.querySelectorAll('.line').forEach((line, index) => {
