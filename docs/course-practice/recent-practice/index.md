@@ -38,6 +38,8 @@ title: 近期练习链接
 
 ## ENGR 103 · Python
 
+- [ICA9 · 弹簧、前向差分、梯形法与三次拟合 · 4 道原创同型复习（2026-12-03）](../engr103/ica9-original-review/)
+
 - [ICA3 · 三条阻尼曲线 · 原创同型复习（2026-12-02）](../engr103/ica3-damped-original-review/)
 
 - [ICA10 · 闭合多边形与三连棋 · 2 道原创同型练习（2026-12-02）](../engr103/ica10-original-review/)
