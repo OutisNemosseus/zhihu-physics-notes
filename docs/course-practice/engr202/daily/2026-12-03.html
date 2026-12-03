@@ -37,12 +37,12 @@ figure svg text{font-size:20px}.note{border-left:4px solid var(--accent);padding
 <p>LC vC″ + RC vC′ + vC = 10，或 vC″ + 200vC′ + 100000vC = 1000000。</p>
 <p><strong>2．初始条件不能套成零。</strong> 电容电压与电感电流连续，所以 vC(0+) = 4 V，i(0+) = 0 A，进而 vC′(0+) = i(0+)/C = 0 V/s。最终直流稳态时电容开路，vC(∞) = 10 V。</p>
 <p><strong>3．判断阻尼。</strong> α = R/(2L) = 20/(2 × 0.100) = <strong>100 s⁻¹</strong>。ω₀ = 1/√(LC) = √100000 ≈ 316 rad/s。α &lt; ω₀，所以为欠阻尼；ωd = √(ω₀² − α²) = √(100000 − 10000) = <strong>300 rad/s</strong>。特征根为 −100 ± j300 s⁻¹。</p>
-<p><strong>4．求完整响应。</strong> 写成 vC(t) = 10 + e⁻¹⁰⁰ᵗ[A cos(300t) + B sin(300t)]。由 vC(0) = 4，A = −6；由 vC′(0) = −100A + 300B = 0，B = −2。因此：</p>
-<p class="math"><strong>vC(t) = 10 − e⁻¹⁰⁰ᵗ[6 cos(300t) + 2 sin(300t)] V，t ≥ 0。</strong> 式中 t 以秒计。</p>
-<p>t = 0.00500 s 时，vC = 10 − e⁻⁰·⁵[6 cos(1.5) + 2 sin(1.5)] ≈ <strong>8.533 V</strong>（三位有效数字为 8.53 V）。三角函数角度使用弧度。</p>
-<p><strong>5．通过导数确定第一峰。</strong> 微分后 vC′(t) = 2000e⁻¹⁰⁰ᵗ sin(300t) V/s。t = 0 是起点，之后的第一个驻点满足 300t = π。导数在此由正变负，故为第一个最大值：</p>
-<p>tpeak = π/300 s = <strong>10.5 ms</strong>；vC(tpeak) = 10 + 6e⁻π/³ ≈ <strong>12.1 V</strong>。</p>
-<p><strong>独立检查。</strong> i(t) = C vC′(t) = 0.200e⁻¹⁰⁰ᵗ sin(300t) A。它从零开始；初始 di/dt = (10 − 4)/0.100 = 60.0 A/s，与 KVL 一致。输出从 4 V 上升并越过 10 V，然后振荡衰减到 10 V。</p>
+<p><strong>4．求完整响应。</strong> 写成 vC(t) = 10 + e<sup>−100t</sup>[A cos(300t) + B sin(300t)]。由 vC(0) = 4，A = −6；由 vC′(0) = −100A + 300B = 0，B = −2。因此：</p>
+<p class="math"><strong>vC(t) = 10 − e<sup>−100t</sup>[6 cos(300t) + 2 sin(300t)] V，t ≥ 0。</strong> 式中 t 以秒计。</p>
+<p>t = 0.00500 s 时，vC = 10 − e<sup>−0.5</sup>[6 cos(1.5) + 2 sin(1.5)] ≈ <strong>8.533 V</strong>（三位有效数字为 8.53 V）。三角函数角度使用弧度。</p>
+<p><strong>5．通过导数确定第一峰。</strong> 微分后 vC′(t) = 2000e<sup>−100t</sup> sin(300t) V/s。t = 0 是起点，之后的第一个驻点满足 300t = π。导数在此由正变负，故为第一个最大值：</p>
+<p>tpeak = π/300 s = <strong>10.5 ms</strong>；vC(tpeak) = 10 + 6e<sup>−π/3</sup> ≈ <strong>12.1 V</strong>。</p>
+<p><strong>独立检查。</strong> i(t) = C vC′(t) = 0.200e<sup>−100t</sup> sin(300t) A。它从零开始；初始 di/dt = (10 − 4)/0.100 = 60.0 A/s，与 KVL 一致。输出从 4 V 上升并越过 10 V，然后振荡衰减到 10 V。</p>
 </details></article>
 <p lang="zh" class="note">本页恰好一道原创题及其连贯小问。参考 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%204%20Second%20Order%20Transient%20Response.pdf">OSU ENGR 202 · Kyle Webb：Section 4 Second-Order Transient Response</a>（KVL 建模、欠阻尼响应与阶跃响应指标）；预充电初值为本题原创设置。本次无法读取 E. Rissberger 当前班 Canvas 课程与 Midterm 2，未核实下一场考试范围，不声称与某道教师真题逐一对应。</p>
 </main><script>
