@@ -10,6 +10,14 @@ Notes on physics, mathematics, semiconductors, and computational research.
 
 Several articles began as personal technical notes or Chinese answers on Zhihu and were later translated and edited into English.
 
+## ENGR 103 · HW 5–9 题意与代码
+
+[**HW 5–9 · 老师每条题目要求对应哪段代码**](course-practice/engr103/hw-requirements-5-9/)
+
+按老师 PDF 顺序查看英文条件、中文解释、对应 Python 代码与行号，涵盖 HW 5–9 共 17 题；可打开原题 PDF 和下载完整代码。
+
+[ICA → HW 5–9 · 逐段改动与课件出处](course-practice/engr103/ica-hw-changes-5-9/) · [ICA 与 HW 5–9 · 代码、原题与运行图](course-practice/engr103/ica-hw-5-9/)
+
 ## 近期练习汇总
 
 [**MTH 256 · Laplace 公式表版步骤选择题（28 题 · 96 步）**](course-practice/differential-equations/laplace-table-step-quiz/)
