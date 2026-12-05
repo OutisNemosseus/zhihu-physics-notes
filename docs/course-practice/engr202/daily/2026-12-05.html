@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGR 202 Daily Practice · Floating Neutral in an Unbalanced Wye Load</title><style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+
+textarea{display:block;width:100%;min-height:130px;font:inherit;border:1px solid #648780;border-radius:6px;padding:10px}small{font-size:.9rem}figcaption{font-size:.9rem} .note{border-left:4px solid var(--accent);padding-left:12px}
+
+figure svg text{font-size:20px}.note{border-left:4px solid var(--accent);padding-left:12px}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+</style></head><body><main><a href="../../../engr202/">ENGR 202</a><p><time datetime="2026-12-05">December 5, 2026</time> · Prepared for Tong Su</p><h1>Floating Neutral in an Unbalanced Wye Load</h1>
+<article class="worksheet">
+<p>An ideal positive-sequence, Y-connected three-phase source supplies an unbalanced resistive Y load through ideal wires. The source phase voltages, referenced to source neutral <strong>n</strong>, are <strong>V_An = 120∠0° V</strong>, <strong>V_Bn = 120∠−120° V</strong>, and <strong>V_Cn = 120∠+120° V</strong>, all RMS.</p>
+<p>The resistances are <strong>R_A = 20.0 Ω</strong>, <strong>R_B = 30.0 Ω</strong>, and <strong>R_C = 60.0 Ω</strong>. The load star point <strong>N is initially floating</strong>: there is no neutral conductor between N and n, and no other connection to ground. Define V_Nn = V_N − V_n and each line current from its source phase toward N.</p>
+<figure><svg viewBox="0 0 720 370" role="img" aria-labelledby="ct cd">
+<title id="ct">Unbalanced wye load with an open neutral</title><desc id="cd">Three ideal phase voltage sources share their negative terminals at source neutral n on the left. Their positive terminals A, B and C feed resistors 20, 30 and 60 ohms respectively, all ending at the common load star point N on the right. The two neutral nodes are not connected. Phase-A current points from A through its resistor toward N.</desc>
+<g class="wire"><path d="M50 80V320M550 80v240"/><circle cx="140" cy="80" r="25"/><circle cx="140" cy="180" r="25"/><circle cx="140" cy="280" r="25"/><path d="M50 80h65m50 0h135m70 0h180M50 180h65m50 0h135m70 0h180M50 280h65m50 0h135m70 0h180M300 67h70v26h-70zM300 167h70v26h-70zM300 267h70v26h-70zM222 45h47m-9-6 9 6-9 6"/></g>
+<g class="node"><circle cx="50" cy="80" r="4"/><circle cx="50" cy="180" r="4"/><circle cx="50" cy="280" r="4"/><circle cx="550" cy="80" r="4"/><circle cx="550" cy="180" r="4"/><circle cx="550" cy="280" r="4"/></g>
+<g text-anchor="middle"><text x="140" y="87">~</text><text x="140" y="187">~</text><text x="140" y="287">~</text><text x="94" y="69">−</text><text x="183" y="69">+</text><text x="94" y="169">−</text><text x="183" y="169">+</text><text x="94" y="269">−</text><text x="183" y="269">+</text><text x="215" y="107">A</text><text x="215" y="207">B</text><text x="215" y="307">C</text><text x="335" y="57">R_A = 20.0 Ω</text><text x="335" y="157">R_B = 30.0 Ω</text><text x="335" y="257">R_C = 60.0 Ω</text><text x="247" y="29">I_A</text><text x="50" y="347">n</text><text x="550" y="347">N</text><text x="305" y="350">No neutral wire</text></g></svg>
+<figcaption>Source phasors are given above. Lowercase n is the source reference; uppercase N is the floating load star point.</figcaption></figure>
+<p><strong>Show your work on paper.</strong> Write KCL at N and solve for V_Nn in rectangular and polar form. Find all three line-current phasors and verify their sum. Compute total load power by summing the individual branch powers; independently check the result from the source phasors. For part (e), connect N to n with an ideal wire while leaving the source and resistors unchanged. Enter three significant figures.</p>
+<form id="answers"><ol type="a"><li><label for="vn">Floating-neutral voltage magnitude |V_Nn| (V RMS)</label><input id="vn" type="number" step="any" required data-answer="34.64101615137755"></li>
+<li><label for="phase">Phase of V_Nn relative to V_An (degrees, −180 to +180)</label><input id="phase" type="number" step="any" required data-answer="-30" data-angle="true"></li>
+<li><label for="ia">Phase-A line current magnitude |I_A| (A RMS)</label><input id="ia" type="number" step="any" required data-answer="4.58257569495584"></li>
+<li><label for="p">Total average load power with the neutral open (W)</label><input id="p" type="number" step="any" required data-answer="1320"></li>
+<li><label for="pn">Total average load power after an ideal wire connects N to n (W)</label><input id="pn" type="number" step="any" required data-answer="1440"></li></ol><p><button type="submit">Check answers</button> <button type="reset">Clear answers</button></p><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文逐步解析</summary>
+<p><strong>1．先区分两个中性点。</strong> 取电源中性点 n 为参考零电位。负载不平衡且没有中性线，所以不能直接令 N 的电位为零。各支路实际电压为 V_AN = V_An − V_Nn，另外两相同理。</p>
+<p><strong>2．在悬浮节点 N 写 KCL。</strong> 三个线电流均指向 N，故 (V_An − V_Nn)/20 + (V_Bn − V_Nn)/30 + (V_Cn − V_Nn)/60 = 0。</p>
+<p class="math">V_Nn = [V_An/20 + V_Bn/30 + V_Cn/60]/[1/20 + 1/30 + 1/60]。</p>
+<p>V_An = 120，V_Bn = −60 − j60√3，V_Cn = −60 + j60√3 V。分子为 3 − j√3 A，分母为 0.100 S，所以 V_Nn = <strong>30 − j10√3 V = 34.6∠−30.0° V RMS</strong>。</p>
+<p><strong>3．用支路两端的电位差求电流。</strong></p>
+<p>I_A = [120 − (30 − j10√3)]/20 = <strong>4.50 + j0.866 A</strong>，故 |I_A| = √21 ≈ <strong>4.58 A RMS</strong>。</p>
+<p>I_B = [−60 − j60√3 − (30 − j10√3)]/30 = <strong>−3.00 − j2.887 A</strong>。</p>
+<p>I_C = [−60 + j60√3 − (30 − j10√3)]/60 = <strong>−1.50 + j2.021 A</strong>。保留精确值相加，I_A + I_B + I_C = 0，满足无中性线时的 KCL。</p>
+<p><strong>4．分别计算三支路功率。</strong> 均为纯电阻，P = |I|²R。得到 P_A = 420 W，P_B = 520 W，P_C = 380 W，总计 <strong>1320 W（1.32 kW）</strong>。不能在不平衡负载上直接套用平衡三相的单支路三倍公式。</p>
+<p>独立核验：电源向线路提供的总复功率 S = V_An I_A* + V_Bn I_B* + V_Cn I_C* = <strong>1320 + j0 VA</strong>。各支路电压相对 n 与相对 N 的差别贡献为 V_Nn(I_A + I_B + I_C)* = 0，因此两种算法一致。</p>
+<p><strong>5．接上理想中性线后重新计算。</strong> 此时 V_Nn = 0，各电阻两端电压幅值均为 120 V，故总平均功率为 120²(1/20 + 1/30 + 1/60) = <strong>1440 W（1.44 kW）</strong>。中性线使负载星点电位固定，但三相电流仍然不平衡。</p>
+</details></article>
+<p lang="zh" class="note">本页恰好一道原创题及其连贯小问。参考 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%207%20Three%20Phase%20Circuit%20Fundamentals.pdf">OSU ENGR 202 · Kyle Webb：Section 7 Three-Phase Circuit Fundamentals</a> 中的正相序、Y 接与功率基础；不平衡悬浮中性点是本题结合 KCL 的原创拓展。本次未能读取 E. Rissberger 当前班 Canvas 课程与 Midterm 2，未核实下一场考试范围，不声称与某道教师真题逐一对应。</p>
+</main><script>
+const form=document.querySelector('#answers');
+form.addEventListener('submit',event=>{
+event.preventDefault();
+form.querySelector('output').textContent=Array.from(form.querySelectorAll('[data-answer]')).map((field,index)=>{
+const answer=Number(field.dataset.answer),value=field.valueAsNumber;
+const error=field.dataset.angle?Math.abs(((value-answer+180)%360+360)%360-180):Math.abs(value-answer);
+const tolerance=field.dataset.angle?0.5:0.005*Math.abs(answer);
+const correct=Number.isFinite(value)&&error<=tolerance;
+return '('+'abcde'[index]+') '+(correct?'Correct':'Try again');
+}).join(' · ');
+});
+form.addEventListener('reset',()=>{form.querySelector('output').textContent='';});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
