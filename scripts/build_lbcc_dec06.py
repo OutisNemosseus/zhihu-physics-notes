@@ -38,7 +38,8 @@ def inverse(g,n,F,title='Inverse Laplace transform'):
     if len(parts)>1:
         for k,p in enumerate(parts):
             ans=ilt(p)
-            steps.append(exprstep(f'查表：第 {k+1} 项的逆变换',ans,'只处理当前这一项：'+f'${tex(p)}$。幂函数用 n!/s^(n+1)，指数用 1/(s-a)，正弦分子必须有频率，余弦分子必须有 s。保留这一项原来的系数和正负号。'))
+            steps.append(exprstep('查表：单独还原当前这一项',ans,'只处理当前这一项：'+f'${tex(p)}$。幂函数用 n!/s^(n+1)，指数用 1/(s-a)，正弦分子必须有频率，余弦分子必须有 s。保留这一项原来的系数和正负号。'))
+            steps[-1]['focus']=tex(p)
     else:
         den=S.denom(F); fact=S.factor(den); apart=S.apart(F,s)
         if fact!=S.expand(fact) and S.degree(den,s)>1 and all(S.degree(f,s)==1 for f,k in S.factor_list(den,s)[1]):
