@@ -8,6 +8,8 @@ title: 近期练习链接
 
 ## MTH 231 · 离散数学
 
+- [轮换 12 · 后缀表达式求值 · 5 组原创复习（2026-12-06）](../logic/rotation-12-postfix/)
+
 - [Written Homework 9 · 树、遍历与最小生成树 · 10 道原创同型练习（2026-12-02）](../logic/whw9-original-review/)
 
 - [期末模拟 · 16 道原创同型题](../logic/final-review-structure/)（2026-11-30 初版；2026-12-01 补全第 11–16 题）
