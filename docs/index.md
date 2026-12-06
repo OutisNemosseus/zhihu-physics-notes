@@ -20,6 +20,10 @@ Several articles began as personal technical notes or Chinese answers on Zhihu a
 
 ## 近期练习汇总
 
+[**MTH 256 · 12月6日六份作业 · 52题 / 243步选择与解析**](course-practice/differential-equations/lbcc-2026-12-06/)
+
+按原作业分组，每步提交后看解析，支持错题重练与保存进度。
+
 [**MTH 256 · Laplace 公式表版步骤选择题（28 题 · 96 步）**](course-practice/differential-equations/laplace-table-step-quiz/)
 
 直接使用期末公式表，逐步选择，提交后判分。

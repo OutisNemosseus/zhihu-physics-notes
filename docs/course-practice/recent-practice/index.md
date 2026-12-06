@@ -54,6 +54,8 @@ title: 近期练习链接
 
 ## MTH 256 · 微分方程
 
+- [12月6日六份作业 · 全部52题 / 243步选择与解析](../differential-equations/lbcc-2026-12-06/)
+
 - [Laplace 公式表版步骤选择题 · 28 题 / 96 步 · 提交后判分](../differential-equations/laplace-table-step-quiz/)
 
 - [Laplace 排序步骤选择题 · 先选择，再提交判分](../differential-equations/laplace-step-quiz/)
