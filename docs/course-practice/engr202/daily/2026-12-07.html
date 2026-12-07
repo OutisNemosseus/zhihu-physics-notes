@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGR 202 Daily Practice · Unity Power Factor with Feeder Inductance</title><style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+
+textarea{display:block;width:100%;min-height:130px;font:inherit;border:1px solid #648780;border-radius:6px;padding:10px}small{font-size:.9rem}figcaption{font-size:.9rem} .note{border-left:4px solid var(--accent);padding-left:12px}
+
+figure svg text{font-size:20px}.note{border-left:4px solid var(--accent);padding-left:12px}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+</style></head><body><main><a href="../../../engr202/">ENGR 202</a><p><time datetime="2026-12-07">December 7, 2026</time> · Prepared for Tong Su</p><h1>Unity Power Factor with Feeder Inductance</h1>
+<article class="worksheet"><p>An ideal sinusoidal source <strong>Vₛ = 120∠0° V RMS</strong> operates at <strong>ω = 1000 rad/s</strong>. It supplies a load <strong>ZL = 4.00 + j3.00 Ω</strong> through a feeder whose total series impedance is <strong>Zf = 1.00 + j2.50 Ω</strong> at this frequency. The return conductor is ideal. Both impedance boxes are passive series RL equivalents.</p>
+<p>With switch S open, the capacitor is disconnected. When S closes, an ideal capacitor C is connected <strong>in parallel with ZL, after the feeder</strong>. All stated values are exact for the analysis. The target is unity power factor <strong>seen by the source, including the feeder</strong>.</p>
+<figure><svg viewBox="0 0 760 400" role="img" aria-labelledby="ct cd"><title id="ct">Feeder impedance supplying a load and a switched shunt capacitor</title><desc id="cd">The source connects through the series feeder impedance Zf to the load terminal. ZL connects this terminal to the return. A second parallel branch contains switch S and capacitor C in series. S is open for the first two parts and closed for the last three parts. The feeder is upstream of both load and capacitor. Source current Is flows rightward through the feeder.</desc>
+<g class="wire"><circle cx="70" cy="200" r="29"/><path d="M70 171V90h100m220 0h260v20m0 0 30 31m-30 9v80m-22 0h44m-44 16h44m-22 0v94H70V229M480 90v65m0 90v95M170 68h220v44H170zM462 155h36v90h-36zM109 54h42m-9-6 9 6-9 6"/></g>
+<g class="node"><circle cx="480" cy="90" r="4"/><circle cx="480" cy="340" r="4"/><circle cx="650" cy="110" r="4"/><circle cx="650" cy="150" r="4"/></g>
+<g text-anchor="middle"><text x="70" y="195">+</text><text x="70" y="219">−</text><text x="280" y="96">Zf = 1 + j2.50 Ω</text><text x="370" y="191">ZL</text><text x="370" y="219">4 + j3 Ω</text><text x="700" y="138">S</text><text x="704" y="253">C</text><text x="132" y="36">Iₛ</text><text x="236" y="377">Vₛ = 120∠0° V RMS</text></g></svg><figcaption>Impedance boxes represent the specified RL networks. S is open for (a)–(b), closed for (c)–(e).</figcaption></figure>
+<p><strong>Show your work on paper.</strong> For S open, find the total input impedance and state whether the source power factor is leading or lagging. Find the load power, excluding feeder loss. For S closed, derive the complete input impedance as a function of C and solve for <strong>all positive C values</strong> that make the source power factor 1.00. Verify that the real input resistance is positive for each solution. For the smaller C, calculate the source-current phasor and verify real-power balance. Enter three significant figures.</p>
+<form id="answers"><ol type="a"><li><label for="pf">Source power-factor magnitude with S open (dimensionless)</label><input id="pf" type="number" step="any" required data-answer="0.6726727939963124"></li>
+<li><label for="p">Average power absorbed by ZL with S open (W)</label><input id="p" type="number" step="any" required data-answer="1042.5339366515836"></li>
+<li><label for="c1">Smaller positive capacitance giving unity source power factor (μF)</label><input id="c1" type="number" step="any" required data-answer="200"></li>
+<li><label for="c2">Larger positive capacitance giving unity source power factor (μF)</label><input id="c2" type="number" step="any" required data-answer="440"></li>
+<li><label for="is">Source current magnitude with S closed and the smaller capacitance (A RMS)</label><input id="is" type="number" step="any" required data-answer="20"></li></ol><p><button type="submit">Check answers</button> <button type="reset">Clear answers</button></p><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文逐步解析</summary>
+<p><strong>1．未补偿时要计入线路。</strong> S 开路，Zin = Zf + ZL = 5 + j5.50 Ω。电抗为正，源电流滞后源电压。功率因数幅值 PF = 5/√(5² + 5.5²) ≈ <strong>0.673，lagging（滞后）</strong>。</p>
+<p><strong>2．区分负载功率与线路损耗。</strong> |Iₛ|² = 120²/(5² + 5.5²) = 14400/55.25 A²。负载有功功率为 |Iₛ|² × 4 ≈ <strong>1.04e+3 W</strong>。线路电阻另消耗 |Iₛ|² × 1 W，不能把两者都算进本题 (b) 的负载功率。</p>
+<p><strong>3．闭合 S 后先转成并联导纳。</strong> 负载导纳 1/(4 + j3) = 0.160 − j0.120 S。电容导纳为 jωC，故负载与电容合计导纳为 0.160 + jB，其中 B = 1000C − 0.120 S，C 在此以法拉计。</p>
+<p class="math">Zin(C) = 1 + j2.50 + 1/(0.160 + jB) = 1 + 0.160/(0.0256 + B²) + j[2.50 − B/(0.0256 + B²)]。</p>
+<p><strong>4．补偿目标是整个输入阻抗的虚部为零。</strong> 令 2.50 − B/(0.0256 + B²) = 0，得到 2.50B² − B + 0.0640 = 0。判别式为 1 − 4 × 2.50 × 0.0640 = 0.360，故：</p>
+<p>B = (1 ± 0.600)/5.00 = 0.0800 S 或 0.320 S。因此 C = (B + 0.120)/1000，两个正解为 <strong>200 μF 和 440 μF</strong>。</p>
+<p>回代验证：较小电容时并联等效阻抗为 5 − j2.50 Ω，Zin = <strong>6.00 Ω</strong>；较大电容时并联等效阻抗为 1.25 − j2.50 Ω，Zin = <strong>2.25 Ω</strong>。两者都是正实数，均满足源端单位功率因数。本题必须保留两个解。</p>
+<p><strong>5．较小电容时的源电流与功率核验。</strong> Iₛ = 120/6 = <strong>20.0∠0° A RMS</strong>。负载端电压 V = Iₛ(5 − j2.50) = 100 − j50 V，|V|² = 12500 V²。负载功率 |V|² Re(1/ZL) = 12500 × 0.160 = 2000 W；线路电阻损耗 20² × 1 = 400 W。合计 2400 W，与源提供的 120 × 20 = 2400 W 一致。</p>
+<p><strong>为何不能只消掉负载自己的无功？</strong> 若仅令并联导纳虚部 B = 0，虽使负载加电容的组合呈纯电阻，线路仍有 +j2.50 Ω。源端单位功率因数要求并联组合呈适当容性，抵消这部分线路电抗。补偿后负载端电压改变，所以负载功率也会改变。</p>
+</details></article>
+<p lang="zh" class="note">本页恰好一道原创题及其连贯小问。参考 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%206%20AC%20Power%20Fundamentals.pdf">OSU ENGR 202 · Kyle Webb：Section 6 AC Power Fundamentals</a> 的 RMS 有功/无功功率与功率因数，结合阻抗和导纳分析。“含线路电感的并联电容补偿及全部正解”为原创拓展。本次未能读取 E. Rissberger 当前班 Canvas 课程与 Midterm 2，未核实下一场考试范围，不声称与某道教师真题逐一对应。</p>
+</main><script>
+const form=document.querySelector('#answers');
+form.addEventListener('submit',event=>{
+event.preventDefault();
+form.querySelector('output').textContent=Array.from(form.querySelectorAll('[data-answer]')).map((field,index)=>{
+const answer=Number(field.dataset.answer),value=field.valueAsNumber;
+const correct=Number.isFinite(value)&&Math.abs(value-answer)<=0.005*Math.abs(answer);
+return '('+'abcde'[index]+') '+(correct?'Correct':'Try again');
+}).join(' · ');
+});
+form.addEventListener('reset',()=>{form.querySelector('output').textContent='';});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
