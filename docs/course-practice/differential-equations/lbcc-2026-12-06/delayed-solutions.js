@@ -40,9 +40,9 @@ return {steps:complete,quizSteps,segments:[[0,time,()=>0],[time,time+Math.max(3,
 function single(o){const [c,time,G,g,formula,post,f,end,desc]=o;return {steps:[
 step("识别延迟量","把指数延迟与基础变换分开。",M("F(s)="+exp("-"+c+"s")+"G(s)"),M("G(s)="+G+S`,\quad c=`+c)),
 step("查表求基础函数","根据分母、分子选择对应的公式。",M(formula),M(S`g(t)=\mathcal L^{-1}\left\{`+G+S`\right\}=`+g)),
-step("使用 A3","全部 t 替换为 t−c，再乘单位阶跃函数。",M(A3),M("f(t)=u(t-"+c+")"+post)),
-step("开关之前","延迟前恒为零。",M(zero(c)),M(off(c))),
-step("开关之后与最终答案","开关打开后保留延迟函数。",M(after(c)),M(on(c,post)),M(split(c,post)))
+step("使用 A3：先平移，再乘阶跃函数","必须先得到完整的阶跃函数表达式，不能直接写分段结果。",M(A3),{flow:["g(t)="+g,"g(t-"+c+")="+post,"f(t)=u(t-"+c+")"+post],labels:["t → t − "+c,"乘以阶跃函数 u(t − "+c+")"]}),
+step("分别代入阶跃函数的 0 和 1","从上一步完整的 f(t) 出发，分别代入两种开关状态。",M(zero(c)),M("u(t-"+c+")=0"),M("f(t)=0\\cdot\\left["+post+"\\right]=0"),M(after(c)),M("u(t-"+c+")=1"),M("f(t)=1\\cdot\\left["+post+"\\right]="+post)),
+step("最终分段函数","将上一步的两种情况合并。",M(split(c,post)))
 ],segments:[[0,time,()=>0],[time,end,t=>f(t-time)]],cuts:[[time,c]],desc};}
 function ramp(){return {steps:[
 step("拆分两个延迟项","A1：两个指数对应两个切换点。",M(S`F(s)=\frac{e^{-s}}{s^2}-\frac{e^{-3s}}{s^2}`),M(S`c_1=1,\quad c_2=3`)),
