@@ -58,7 +58,17 @@ step("使用 A3","只有第二项乘阶跃函数。",M(A3),M(S`f(t)=\sin t-u(t-2
 step("开关之前","第二项为零，保留第一项。",M(S`0\le t<2\pi:\quad u(t-2\pi)=0`),M(S`f(t)=\sin t-0=\sin t`)),
 step("开关之后与最终答案","正弦周期为 2π，所以两项完全抵消。",M(S`t\ge2\pi:\quad u(t-2\pi)=1`),M(S`\begin{aligned}f(t)&=\sin t-\sin(t-2\pi)\\&=\sin t-\sin t=0\end{aligned}`),M(cases([[S`\sin t`,S`0\le t<2\pi`],["0",S`t\ge2\pi`]])))
 ],segments:[[0,2*P,t=>Math.sin(t)],[2*P,3*P,()=>0]],cuts:[[2*P,"2π"]],desc:"一个完整正弦周期之后，两项抵消为零。"};}
-function solution(q,practice){if(practice)return params[q.number-1]?quad(params[q.number-1]):null;if(q.group!==3)return null;if(q.number===2)return ramp();if(q.number===5)return sine();if(q.number===6)return quad([2,1,-2,1,S`\pi`,P]);return singles[q.number-1]?single(singles[q.number-1]):null;}
+function originalSix(){
+const d=quad([2,1,-2,1,S`\pi`,P]);
+d.steps=[
+step("分母配方","这道题比前面多了两个步骤：分母配方、分子凑项，最后再使用 A3 延迟定理。",M(S`\begin{aligned}s^2+4s+5&=s^2+4s+4+1\\&=(s+2)^2+1\end{aligned}`),"所以：",M(S`F(s)=e^{-\pi s}\frac{1-2s}{(s+2)^2+1}`)),
+step("分子凑成 s+2","因为分母中出现了 s+2，所以分子也要凑出 s+2。",M(S`\begin{aligned}1-2s&=1-2(s+2)+4\\&=\boxed{-2(s+2)+5}\end{aligned}`),"于是：",M(S`F(s)=e^{-\pi s}\left[\frac{-2(s+2)}{(s+2)^2+1}+\frac{5}{(s+2)^2+1}\right]`)),
+step("暂时忽略延迟项，查公式表","先不考虑延迟因子，只处理方括号里的有理式。",{table:[[S`\frac{s+2}{(s+2)^2+1}`,S`e^{-2t}\cos t`],[S`\frac{1}{(s+2)^2+1}`,S`e^{-2t}\sin t`]]},"因此：",M(S`\begin{aligned}g(t)&=-2e^{-2t}\cos t+5e^{-2t}\sin t\\&=\boxed{e^{-2t}(5\sin t-2\cos t)}\end{aligned}`)),
+step("使用 A3 延迟定理",M(S`e^{-as}G(s)\xrightarrow{\mathcal L^{-1}}u(t-a)g(t-a)`),"这里的延迟量为：",M(S`a=\pi`),"把上一步答案中的每一个 t 都替换成 t−π，然后乘以 u(t−π)。",{flow:[S`e^{-2t}(5\sin t-2\cos t)`,S`e^{-2(t-\pi)}[5\sin(t-\pi)-2\cos(t-\pi)]`,S`u(t-\pi)e^{-2(t-\pi)}[5\sin(t-\pi)-2\cos(t-\pi)]`],labels:["t → t − π","乘以阶跃函数"]}),
+step("写成分段函数","第一段：",M(S`0\le t<\pi`),M(S`u(t-\pi)=0\quad\Rightarrow\quad f(t)=0`),"第二段：",M(S`t\ge\pi`),M(S`u(t-\pi)=1`),"因此最终答案：",M(S`\boxed{f(t)=\begin{cases}0,&0\le t<\pi\\e^{-2(t-\pi)}[5\sin(t-\pi)-2\cos(t-\pi)],&t\ge\pi\end{cases}}`),"注意：指数中的 t 也必须替换成 t−π。图像在 t=π 时从 0 跳到 −2，随后指数衰减振荡。")
+];return d;
+}
+function solution(q,practice){if(practice)return params[q.number-1]?quad(params[q.number-1]):null;if(q.group!==3)return null;if(q.number===2)return ramp();if(q.number===5)return sine();if(q.number===6)return originalSix();return singles[q.number-1]?single(singles[q.number-1]):null;}
 function node(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x}
 function renderMath(latex){const x=node("div");x.className="delayed-equation";x.dataset.latex=latex;try{if(window.katex){window.katex.render(latex,x,{displayMode:true,throwOnError:false,strict:false});return x;}}catch{}x.textContent="\\["+latex+"\\]";return x}
 function renderStep(s,i){
