@@ -10,6 +10,14 @@ Notes on physics, mathematics, semiconductors, and computational research.
 
 Several articles began as personal technical notes or Chinese answers on Zhihu and were later translated and edited into English.
 
+## MTH 231 · Discrete Mathematics Final Review
+
+[**Final · Detailed Solutions（Q8–16：9 道题 / 59 步详细解析）**](course-practice/logic/final-review-solutions/index.html)
+
+直接阅读每一步正确答案、中英文解析、图论示意图与完整解答，无需提交答案。
+
+[分步选择题与错题重练（Q8–16）](course-practice/logic/final-review-steps/index.html) · [16 题期末复习同型题](course-practice/logic/final-review-structure/index.html)
+
 ## ENGR 103 · HW 5–9 题意与代码
 
 [**HW 5–9 · 老师每条题目要求对应哪段代码**](course-practice/engr103/hw-requirements-5-9/)
