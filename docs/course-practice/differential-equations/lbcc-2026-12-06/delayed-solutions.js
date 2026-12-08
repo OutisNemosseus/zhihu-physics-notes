@@ -14,18 +14,28 @@ null,
 const params=[[1,1,2,3,"1",1],[2,2,1,5,"2",2],[3,1,-1,4,"3",3],[1,2,3,-2,S`\pi`,P],[2,3,-2,5,"1",1],[3,2,2,1,"2",2],[4,1,-3,2,S`\pi/2`,P/2],[2,2,3,1,S`2\pi`,2*P],[1,3,-1,-4,"3",3],[3,3,-2,-1,S`\pi`,P]];
 const sign=n=>n<0?"-":"+",add=(x,n)=>n===0?x:x+sign(n)+Math.abs(n),coef=(n,x)=>n===1?x:n===-1?"-"+x:String(n)+x,frac=(n,d)=>S`\frac{`+n+"}{"+d+"}",exp=x=>"e^{"+x+"}",trig=(name,w,x)=>"\\"+name+"("+coef(w,x)+")";
 function quad(p){
-const [a,w,m,n,c,time]=p,B=n-m*a,N=add(coef(m,"s"),n),D="(s+"+a+")^2+"+w*w,poly="s^2+"+2*a+"s+"+(a*a+w*w),sc=Math.abs(B)===w?"":Math.abs(B)%w===0?String(Math.abs(B)/w):frac(Math.abs(B),w);
-const g=x=>exp(coef(-a,x))+S`\left[`+coef(m,trig("cos",w,x))+sign(B)+sc+trig("sin",w,x)+S`\right]`;
+const [a,w,m,n,c,time]=p,B=n-m*a,N=add(coef(m,"s"),n),D="(s+"+a+")^2+"+w*w,poly="s^2+"+2*a+"s+"+(a*a+w*w);
+const ratio=(num,den)=>num%den===0?String(num/den):frac(num,den);
+const sc=Math.abs(B)===w?"":ratio(Math.abs(B),w),signedSin=x=>coef(B<0?-1:1,sc+trig("sin",w,x)),inside=x=>signedSin(x)+sign(m)+coef(Math.abs(m),trig("cos",w,x));
+const g=x=>exp(coef(-a,x))+S`\left[`+inside(x)+S`\right]`;
 const base=g("t"),post=g("(t-"+c+")"),U="u(t-"+c+")",delay=exp("-"+(c===S`\pi/2`?S`\frac{\pi}{2}`:c)+"s");
-return {steps:[
-step("识别延迟量","先将延迟因子单独提出。",M("F(s)="+delay+"G(s)"),M("G(s)="+frac(N,poly)+S`,\qquad c=`+c)),
-step("分母配方","补上并减去一次项系数一半的平方。",M(S`\begin{aligned}`+poly+"&=s^2+"+2*a+"s+"+a*a+"+"+w*w+S`\\&=`+D+S`\end{aligned}`),M("a="+a+S`,\quad\omega=`+w)),
-step("分子凑项","分母出现 s+"+a+"，分子也要凑出同样的因子。令 B=n−ma。",M("B="+n+"-("+m+")("+a+")="+B),M(N+"="+coef(m,"(s+"+a+")")+sign(B)+Math.abs(B))),
-step("拆分为正弦项和余弦项","A1 线性性：分母不变，分别处理两项。正弦公式的分子需要频率 ω。",M("G(s)="+frac(coef(m,"(s+"+a+")"),D)+sign(B)+frac(Math.abs(B),D)),M(frac(B,D)+"="+frac(B,w)+S`\cdot`+frac(w,D))),
-step("查表：未延迟的基础函数","指数衰减来自分母中的 s+a，而不是时间延迟。",M(S`\mathcal L^{-1}\left\{`+frac("s+"+a,D)+S`\right\}=`+exp("-"+a+"t")+trig("cos",w,"t")),M(S`\mathcal L^{-1}\left\{`+frac(w,D)+S`\right\}=`+exp("-"+a+"t")+trig("sin",w,"t")),M(S`\boxed{g(t)=`+base+"}")),
-step("使用 A3 延迟定理","指数、sin 和 cos 中的每个 t 都替换为 t−c，再乘阶跃函数。",M(A3),M("g(t-"+c+")="+post),M("f(t)="+U+post)),
-step("写成分段函数","第一段：开关尚未打开。",M(zero(c)),M(off(c)),"第二段：开关打开，保留延迟后的函数。",M(after(c)),M(on(c,post)),M(split(c,post)),"切换瞬间函数值为 "+m+"。")
-],segments:[[0,time,()=>0],[time,time+Math.max(3,2*P/w),t=>Math.exp(-a*(t-time))*(m*Math.cos(w*(t-time))+B/w*Math.sin(w*(t-time)))]],cuts:[[time,c.replace(/\\pi/g,"π")]],desc:"开关打开前为零；空心点为左极限，实心点为切换后的函数值，随后指数衰减振荡。"};
+const decomp=frac(coef(m,"(s+"+a+")"),D)+sign(B)+frac(Math.abs(B),D),original="F(s)="+delay+frac(N,poly);
+const cosS=frac("s+"+a,D),sinS=frac(w,D),cosT=exp("-"+a+"t")+trig("cos",w,"t"),sinT=exp("-"+a+"t")+trig("sin",w,"t");
+const before=step("写成分段函数","第一段：当 "+c.replace(/\\pi/g,"π")+" 之前，单位阶跃函数等于零。",M(zero(c)),M(off(c)),"第二段：开关打开之后，保留延迟后的函数。",M(after(c)),M("u(t-"+c+")=1"),"因此最终答案：",M(split(c,post)),"在切换瞬间，指数等于 1、正弦等于 0、余弦等于 1，故 f(c)="+m+"。");
+const complete=[
+step("分母配方","这道题先处理分母的二次多项式。一次项系数的一半为 "+a+"，因此补成完全平方。",M(S`\begin{aligned}`+poly+"&=s^2+"+2*a+"s+"+a*a+"+"+w*w+S`\\&=`+D+S`\end{aligned}`),"所以：",M("F(s)="+delay+frac(N,D))),
+step("分子凑成 s+"+a,"因为分母中出现了 s+"+a+"，所以分子也要凑出 s+"+a+"。在原来的 "+coef(m,"s")+" 中加入再减去 "+m+"×"+a+"，保持等式不变。",M(S`\begin{aligned}`+N+"&="+(n===0?"":String(n))+ (m<0?"-":n===0?"":"+")+coef(Math.abs(m),"(s+"+a+")")+sign(-m*a)+Math.abs(m*a)+S`\\&=\boxed{`+coef(m,"(s+"+a+")")+sign(B)+Math.abs(B)+"}"+S`\end{aligned}`),"于是：",M("F(s)="+delay+S`\left[`+decomp+S`\right]`)),
+step("暂时忽略延迟项，查公式表","先不考虑延迟指数，只求有理式的逆变换。",{table:[[cosS,cosT],[sinS,sinT]]},"第一项系数为 "+m+"。第二项的分子必须凑成频率 "+w+"，所以正弦系数为 "+B+"/"+w+"。",M(frac(B,D)+"="+ratio(B,w)+S`\cdot`+sinS),"因此：",M(S`\begin{aligned}g(t)&=`+coef(m,cosT)+sign(B)+sc+sinT+S`\\&=\boxed{`+base+"}"+S`\end{aligned}`)),
+step("使用 A3 延迟定理",M(S`e^{-as}G(s)\xrightarrow{\mathcal L^{-1}}u(t-a)g(t-a)`),M("a="+c),"把上一步答案中的每一个 t 都替换成 t−c（包括指数、正弦和余弦中的 t），然后乘以单位阶跃函数。",{flow:[base,post,U+post],labels:["t → t − "+c.replace(/\\pi/g,"π"),"乘以阶跃函数"]}),
+before
+];
+const quizSteps=[
+step("识别延迟量","将延迟指数提出。",M(original),M("G(s)="+frac(N,poly)+S`,\qquad c=`+c)),
+complete[0],complete[1],
+step("拆分为正弦项和余弦项","A1：利用线性性，两个分式共用同一个分母。",M("G(s)="+decomp),M(frac(B,D)+"="+ratio(B,w)+S`\cdot`+sinS)),
+complete[2],complete[3],before
+];
+return {steps:complete,quizSteps,segments:[[0,time,()=>0],[time,time+Math.max(3,2*P/w),t=>Math.exp(-a*(t-time))*(m*Math.cos(w*(t-time))+B/w*Math.sin(w*(t-time)))]],cuts:[[time,c.replace(/\\pi/g,"π")]],desc:"开关打开前为零；空心点为左极限，实心点为切换后的函数值，随后指数衰减振荡。"};
 }
 function single(o){const [c,time,G,g,formula,post,f,end,desc]=o;return {steps:[
 step("识别延迟量","把指数延迟与基础变换分开。",M("F(s)="+exp("-"+c+"s")+"G(s)"),M("G(s)="+G+S`,\quad c=`+c)),
@@ -51,7 +61,15 @@ step("开关之后与最终答案","正弦周期为 2π，所以两项完全抵�
 function solution(q,practice){if(practice)return params[q.number-1]?quad(params[q.number-1]):null;if(q.group!==3)return null;if(q.number===2)return ramp();if(q.number===5)return sine();if(q.number===6)return quad([2,1,-2,1,S`\pi`,P]);return singles[q.number-1]?single(singles[q.number-1]):null;}
 function node(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x}
 function renderMath(latex){const x=node("div");x.className="delayed-equation";x.dataset.latex=latex;try{if(window.katex){window.katex.render(latex,x,{displayMode:true,throwOnError:false,strict:false});return x;}}catch{}x.textContent="\\["+latex+"\\]";return x}
-function renderStep(s,i){const x=node("section");x.className="proof-step delayed-step";x.append(node("h3","Step "+(i+1)+" · "+s.title));s.lines.forEach(l=>x.append(typeof l==="string"?node("p",l):renderMath(l.latex)));return x}
+function renderStep(s,i){
+ const x=node("section");x.className="proof-step delayed-step";x.append(node("h3","Step "+(i+1)+" · "+s.title));
+ s.lines.forEach(l=>{
+ if(typeof l==="string"){x.append(node("p",l));return}
+ if(l.table){const table=node("table");table.className="delayed-formula-table";const head=node("thead"),h=node("tr");h.append(node("th","Laplace 域"),node("th","时间域"));head.append(h);table.append(head);const body=node("tbody");l.table.forEach(pair=>{const row=node("tr");pair.forEach(v=>{const td=node("td");td.append(renderMath(v));row.append(td)});body.append(row)});table.append(body);x.append(table);return}
+ if(l.flow){const box=node("div");box.className="delayed-flow";l.flow.forEach((v,j)=>{if(j){const arrow=node("div","↓  "+l.labels[j-1]);arrow.className="delayed-arrow";box.append(arrow)}box.append(renderMath(v))});x.append(box);return}
+ x.append(renderMath(l.latex));
+ });return x;
+}
 function plot(p){
 const fig=node("figure"),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),W=680,H=310,L=58,R=25,T=30,B=45;
 svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");svg.setAttribute("aria-label",p.desc);
@@ -70,6 +88,6 @@ p.segments.slice(1).forEach(([t,b,f],i)=>{const l=p.segments[i][2](t),r=f(t);if(
 fig.className="delayed-plot";fig.append(node("figcaption","最终分段函数图像"),svg,node("p",p.desc));return fig;
 }
 function render(q,practice=false){const d=solution(q,practice);if(!d)return null;const x=node("div");x.className="delayed-solution";d.steps.forEach((s,i)=>x.append(renderStep(s,i)));x.append(plot(d));return x}
-function feedback(q,i){const d=solution(q,true);if(!d)return null;const x=node("div");x.append(renderStep(d.steps[i],i));if(i===d.steps.length-1)x.append(plot(d));return x}
+function feedback(q,i){const d=solution(q,true);if(!d)return null;const x=node("div");x.append(renderStep((d.quizSteps||d.steps)[i],i));if(i===(d.quizSteps||d.steps).length-1)x.append(plot(d));return x}
 window.DelayedSolutions={render,feedback};
 })();
