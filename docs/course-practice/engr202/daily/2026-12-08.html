@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENGR 202 Daily Practice · Critical Damping with a Resistive Output Load</title><style>
+:root{color-scheme:light;--ink:#142d31;--accent:#075a55;--border:#c9dbd3}*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:770px;margin:auto;padding:32px 18px 100px}a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.2em 0}
+.worksheet{background:white;border:1px solid var(--border);padding:clamp(15px,4vw,30px);border-radius:14px;margin:20px 0}
+figure{margin:14px 0;background:#f6faf8;border-radius:10px;padding:8px}
+svg{display:block;width:100%;color:var(--accent)}.wire{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+svg text,svg .node{fill:currentColor;font:21px system-ui,sans-serif}
+label{display:block}li{padding:.35rem 0}input,button{font:inherit;border:1px solid #648780;border-radius:6px;padding:.35rem .55rem}
+input{width:8em;max-width:100%}button{background:var(--accent);color:white;cursor:pointer}output{display:block;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}details{margin-top:1rem}.math{overflow-wrap:anywhere}
+
+textarea{display:block;width:100%;min-height:130px;font:inherit;border:1px solid #648780;border-radius:6px;padding:10px}small{font-size:.9rem}figcaption{font-size:.9rem} .note{border-left:4px solid var(--accent);padding-left:12px}
+
+figure svg text{font-size:20px}.note{border-left:4px solid var(--accent);padding-left:12px}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+
+svg text{font-size:20px!important}.note{border-left:4px solid var(--accent);padding-left:12px}figcaption{font-size:.9rem}
+</style></head><body><main><a href="../../../engr202/">ENGR 202</a><p><time datetime="2026-12-08">December 8, 2026</time> · Prepared for Tong Su</p><h1>Critical Damping with a Resistive Output Load</h1>
+<article class="worksheet">
+<p>The circuit is initially unenergized: <strong>v(0−) = 0 V</strong> and <strong>iL(0−) = 0 A</strong>. At t = 0, the ideal source changes from 0 V to 12.0 V and remains there, so <strong>vₛ(t) = 12.0u(t) V</strong>. Here u(t) is the unit step.</p>
+<p>The ideal inductor is <strong>L = 100 mH</strong>, the ideal capacitor is <strong>C = 10.0 μF</strong>, and the output-load resistor is <strong>Rp = 100 Ω</strong>. Select the total series resistance <strong>R ≥ 0</strong>. The output v(t) is measured across both parallel elements. Define capacitor current iC(t) downward, entering its positive-voltage terminal.</p>
+<figure><svg viewBox="0 0 760 390" role="img" aria-labelledby="ct cd">
+<title id="ct">Series resistor and inductor feeding a parallel capacitor and load resistor</title><desc id="cd">An ideal step voltage source feeds unknown series resistor R and inductor L in series. The output node connects to both a 100 ohm resistor Rp and a 10 microfarad capacitor in parallel to the return. Output voltage is positive at this node. Inductor current points toward the output; capacitor current points downward to the return.</desc>
+<g class="wire"><circle cx="70" cy="200" r="29"/><path d="M70 171V90h90m75 0h65a11 13 0 0 1 22 0a11 13 0 0 1 22 0a11 13 0 0 1 22 0a11 13 0 0 1 22 0h262v95m-22 0h44m-44 16h44m-22 0v139H70V229M160 77h75v26h-75zM480 90v65m-16 0h32v95h-32zM480 250v90M411 58h41m-9-6 9 6-9 6M696 139v39m-6-9 6 9 6-9"/></g>
+<g class="node"><circle cx="480" cy="90" r="4"/><circle cx="650" cy="90" r="4"/><circle cx="480" cy="340" r="4"/></g>
+<g text-anchor="middle"><text x="70" y="195">+</text><text x="70" y="218">−</text><text x="197" y="50">R = ?</text><text x="344" y="39">L = 100 mH</text><text x="432" y="40">iL</text><text x="405" y="194">Rp</text><text x="405" y="221">100 Ω</text><text x="650" y="163">+</text><text x="707" y="211">iC</text><text x="650" y="243">v(t)</text><text x="650" y="305">−</text><text x="582" y="280">C = 10.0 μF</text><text x="190" y="375">vₛ(t) = 12.0u(t) V</text></g>
+</svg><figcaption>Rp remains connected throughout. The inductor current divides between Rp and C.</figcaption></figure>
+<p><strong>Show your work on paper.</strong> Use KCL at the output and KVL through the source, R, and L to derive the differential equation for v(t). Determine R from a repeated negative characteristic root, and explain why any other algebraic root for R is rejected. With the selected R, use both initial conditions to obtain the full step response. Differentiate to find iC(t), and then find its first positive maximum. Enter three significant figures.</p>
+<form id="answers"><ol type="a"><li><label for="r">Required nonnegative series resistance R for critical damping (Ω)</label><input id="r" type="number" step="any" required data-answer="300"></li>
+<li><label for="vf">Final output voltage v(∞) with that R (V)</label><input id="vf" type="number" step="any" required data-answer="3"></li>
+<li><label for="v1">Output voltage at t = 1.00 ms with that R (V)</label><input id="v1" type="number" step="any" required data-answer="1.7819824508704856"></li>
+<li><label for="tp">Time of the maximum positive capacitor current after t = 0 (ms)</label><input id="tp" type="number" step="any" required data-answer="0.5"></li>
+<li><label for="ip">Maximum positive capacitor current (mA)</label><input id="ip" type="number" step="any" required data-answer="22.072766470286542"></li></ol><p><button type="submit">Check answers</button> <button type="reset">Clear answers</button></p><output aria-live="polite"></output></form>
+<details lang="zh"><summary>展开中文逐步解析</summary>
+<p><strong>1．从 KCL 开始，计入并联负载。</strong> 输出节点满足 iL = C v′ + v/Rp。源回路 KVL 为 vₛ = RiL + L iL′ + v。代入并整理：</p>
+<p class="math">LC v″ + (RC + L/Rp)v′ + (1 + R/Rp)v = vₛ。</p>
+<p>除以 LC，得到 v″ + [R/L + 1/(RpC)]v′ + [(1 + R/Rp)/(LC)]v = vₛ/(LC)。并联电阻会同时影响一次导数项与电压项。</p>
+<p><strong>2．临界阻尼要求重复的负实根。</strong> 特征多项式为 s² + (10R + 1000)s + (10<sup>6</sup> + 10000R)。这里 R 的数值单位为 Ω，s 的单位为 s<sup>−1</sup>。判别式为零：</p>
+<p>(10R + 1000)² − 4(10<sup>6</sup> + 10000R) = 0，化简为 R² − 200R − 30000 = (R − 300)(R + 100) = 0。</p>
+<p>R = −100 Ω 不满足 R ≥ 0；此时多项式还会退化为 s²，并非重复负根。故选择 <strong>R = 300 Ω</strong>。此时多项式为 (s + 2000)²，重复根是 −2000 s<sup>−1</sup>。</p>
+<p><strong>3．求最终值与初始导数。</strong> 直流稳态时电感短路、电容开路，输出由 R 和 Rp 分压：v(∞) = 12 × 100/(300 + 100) = <strong>3.00 V</strong>。电容电压和电感电流连续，v(0+) = 0、iL(0+) = 0。由 KCL 得 v′(0+) = [iL(0+) − v(0+)/Rp]/C = 0。</p>
+<p><strong>4．写完整的临界阻尼响应。</strong> 设 v(t) = 3 + (A + Bt)e<sup>−2000t</sup>。由 v(0) = 0 得 A = −3；由 v′(0) = 0 得 B − 2000A = 0，因此 B = −6000：</p>
+<p class="math"><strong>v(t) = 3[1 − (1 + 2000t)e<sup>−2000t</sup>] V，t ≥ 0。</strong> t 在此以秒计。</p>
+<p>在 t = 0.00100 s，v = 3(1 − 3e<sup>−2</sup>) ≈ <strong>1.78 V</strong>。</p>
+<p><strong>5．求电容电流峰值。</strong> v′(t) = 12 × 10<sup>6</sup> t e<sup>−2000t</sup> V/s，所以 iC(t) = C v′(t) = <strong>120t e<sup>−2000t</sup> A</strong>。对它再微分：</p>
+<p>iC′(t) = 120e<sup>−2000t</sup>(1 − 2000t)。它在 t = 1/2000 s 前为正、之后为负，所以电流最大值发生在 <strong>0.500 ms</strong>，峰值为 (0.0600/e) A ≈ <strong>22.1 mA</strong>。</p>
+<p><strong>核验与常见混淆。</strong> iL(t) = iC(t) + v(t)/Rp，电容电流不等于源电流。最终 iC → 0，但 iL → 3/100 = 30.0 mA。v′(t) 在 t &gt; 0 时为正，所以输出单调升至 3 V，没有超过最终值的电压峰；本题最后两问求的是电容电流峰。</p>
+</details></article>
+<p lang="zh" class="note">本页恰好一道原创题及其连贯小问。参考 <a href="https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%204%20Second%20Order%20Transient%20Response.pdf">OSU ENGR 202 · Kyle Webb：Section 4 Second-Order Transient Response</a> 的 KVL 建模、临界阻尼及初始条件方法；加入并联输出负载并设计 R 为原创拓展。本次未能读取 E. Rissberger 当前班 Canvas 课程与 Midterm 2，未核实下一场考试范围，不声称与某道教师真题逐一对应。</p>
+</main><script>
+const form=document.querySelector('#answers');
+form.addEventListener('submit',event=>{
+event.preventDefault();
+form.querySelector('output').textContent=Array.from(form.querySelectorAll('[data-answer]')).map((field,index)=>{
+const answer=Number(field.dataset.answer),value=field.valueAsNumber;
+const correct=Number.isFinite(value)&&Math.abs(value-answer)<=0.005*Math.abs(answer);
+return '('+'abcde'[index]+') '+(correct?'Correct':'Try again');
+}).join(' · ');
+});
+form.addEventListener('reset',()=>{form.querySelector('output').textContent='';});
+</script><script src="../../assets/practice-timers.js" defer></script></body></html>
