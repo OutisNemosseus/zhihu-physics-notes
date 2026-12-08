@@ -40,6 +40,8 @@ title: 近期练习链接
 
 ## ENGR 103 · Python
 
+- [轮换 13 · 读 CSV 做三次拟合 · 5 道原创复习题（2026-12-08）](../engr103/rotation-13-cubic-fit/)
+
 - [轮换 11 · 前向差分求电流 · 5 道原创同型复习（2026-12-04）](../engr103/rotation-11-forward-difference/)
 
 - [ICA9 · 弹簧、前向差分、梯形法与三次拟合 · 4 道原创同型复习（2026-12-03）](../engr103/ica9-original-review/)
