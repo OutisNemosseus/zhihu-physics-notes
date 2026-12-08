@@ -10,13 +10,19 @@ Notes on physics, mathematics, semiconductors, and computational research.
 
 Several articles began as personal technical notes or Chinese answers on Zhihu and were later translated and edited into English.
 
-## MTH 231 · Discrete Mathematics Final Review
+## MTH 231 · 期末模拟考试与图解（Final Review）
 
-[**Final · Detailed Solutions（Q8–16：9 道题 / 59 步详细解析）**](course-practice/logic/final-review-solutions/index.html)
+[**▶ 开始 MTH 231 期末模拟考试 · 16 道同型题（含图论题图形）**](course-practice/logic/final-review-structure/index.html)
 
-直接阅读每一步正确答案、中英文解析、图论示意图与完整解答，无需提交答案。
+覆盖期末复习题型，包含图论、计数等练习。此入口为期末同型练习，而非老师发布的正式试卷。
 
-[分步选择题与错题重练（Q8–16）](course-practice/logic/final-review-steps/index.html) · [16 题期末复习同型题](course-practice/logic/final-review-structure/index.html)
+[**▶ Q8–16 · 分步选择题、自动判分与错题重练**](course-practice/logic/final-review-steps/index.html)
+
+逐步选择答案，练习图论题的解题过程。
+
+[**▶ Q8–16 · 完整详细解析与 23 张 SVG 图解**](course-practice/logic/final-review-solutions/index.html)
+
+9 道题、59 步详细解析，直接阅读每一步正确答案、中英文解释与图形，无需提交。
 
 ## ENGR 103 · HW 5–9 题意与代码
 
