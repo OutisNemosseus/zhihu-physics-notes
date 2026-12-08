@@ -1,0 +1,75 @@
+(function(){
+"use strict";
+const P=Math.PI,S=String.raw,M=latex=>({latex}),step=(title,...lines)=>({title,lines});
+const A3=S`\mathcal L^{-1}\{e^{-cs}G(s)\}=u(t-c)g(t-c)`;
+const cases=rows=>S`\boxed{f(t)=\begin{cases}`+rows.map(([v,c])=>v+"&"+c).join(S`\\`)+S`\end{cases}}`;
+const zero=c=>S`0\le t<`+c,after=c=>S`t\ge `+c,split=(c,g)=>cases([["0",zero(c)],[g,after(c)]]);
+const off=c=>S`u(t-`+c+S`)=0\quad\Rightarrow\quad f(t)=0`,on=(c,g)=>S`u(t-`+c+S`)=1\quad\Rightarrow\quad f(t)=`+g;
+const singles=[
+["3",3,S`\frac1{s^2}`,"t",S`\mathcal L\{t\}=\frac1{s^2}`,"t-3",z=>z,7,"切换前为零，之后以斜率 1 线性增长。"],
+null,
+["1",1,S`\frac1{s+2}`,S`e^{-2t}`,S`\mathcal L\{e^{at}\}=\frac1{s-a}`,S`e^{-2(t-1)}`,z=>Math.exp(-2*z),5,"t=1 时从 0 跳到 1，随后指数衰减。"],
+["1",1,S`\frac{s}{s^2+\pi^2}`,S`\cos(\pi t)`,S`\mathcal L\{\cos(\omega t)\}=\frac{s}{s^2+\omega^2}`,S`\cos(\pi(t-1))`,z=>Math.cos(P*z),6,"t=1 时从 0 跳到 1，随后以周期 2 振荡。"]
+];
+const params=[[1,1,2,3,"1",1],[2,2,1,5,"2",2],[3,1,-1,4,"3",3],[1,2,3,-2,S`\pi`,P],[2,3,-2,5,"1",1],[3,2,2,1,"2",2],[4,1,-3,2,S`\pi/2`,P/2],[2,2,3,1,S`2\pi`,2*P],[1,3,-1,-4,"3",3],[3,3,-2,-1,S`\pi`,P]];
+const sign=n=>n<0?"-":"+",add=(x,n)=>n===0?x:x+sign(n)+Math.abs(n),coef=(n,x)=>n===1?x:n===-1?"-"+x:String(n)+x,frac=(n,d)=>S`\frac{`+n+"}{"+d+"}",exp=x=>"e^{"+x+"}",trig=(name,w,x)=>"\\"+name+"("+coef(w,x)+")";
+function quad(p){
+const [a,w,m,n,c,time]=p,B=n-m*a,N=add(coef(m,"s"),n),D="(s+"+a+")^2+"+w*w,poly="s^2+"+2*a+"s+"+(a*a+w*w),sc=Math.abs(B)===w?"":Math.abs(B)%w===0?String(Math.abs(B)/w):frac(Math.abs(B),w);
+const g=x=>exp(coef(-a,x))+S`\left[`+coef(m,trig("cos",w,x))+sign(B)+sc+trig("sin",w,x)+S`\right]`;
+const base=g("t"),post=g("(t-"+c+")"),U="u(t-"+c+")",delay=exp("-"+(c===S`\pi/2`?S`\frac{\pi}{2}`:c)+"s");
+return {steps:[
+step("识别延迟量","先将延迟因子单独提出。",M("F(s)="+delay+"G(s)"),M("G(s)="+frac(N,poly)+S`,\qquad c=`+c)),
+step("分母配方","补上并减去一次项系数一半的平方。",M(S`\begin{aligned}`+poly+"&=s^2+"+2*a+"s+"+a*a+"+"+w*w+S`\\&=`+D+S`\end{aligned}`),M("a="+a+S`,\quad\omega=`+w)),
+step("分子凑项","分母出现 s+"+a+"，分子也要凑出同样的因子。令 B=n−ma。",M("B="+n+"-("+m+")("+a+")="+B),M(N+"="+coef(m,"(s+"+a+")")+sign(B)+Math.abs(B))),
+step("拆分为正弦项和余弦项","A1 线性性：分母不变，分别处理两项。正弦公式的分子需要频率 ω。",M("G(s)="+frac(coef(m,"(s+"+a+")"),D)+sign(B)+frac(Math.abs(B),D)),M(frac(B,D)+"="+frac(B,w)+S`\cdot`+frac(w,D))),
+step("查表：未延迟的基础函数","指数衰减来自分母中的 s+a，而不是时间延迟。",M(S`\mathcal L^{-1}\left\{`+frac("s+"+a,D)+S`\right\}=`+exp("-"+a+"t")+trig("cos",w,"t")),M(S`\mathcal L^{-1}\left\{`+frac(w,D)+S`\right\}=`+exp("-"+a+"t")+trig("sin",w,"t")),M(S`\boxed{g(t)=`+base+"}")),
+step("使用 A3 延迟定理","指数、sin 和 cos 中的每个 t 都替换为 t−c，再乘阶跃函数。",M(A3),M("g(t-"+c+")="+post),M("f(t)="+U+post)),
+step("写成分段函数","第一段：开关尚未打开。",M(zero(c)),M(off(c)),"第二段：开关打开，保留延迟后的函数。",M(after(c)),M(on(c,post)),M(split(c,post)),"切换瞬间函数值为 "+m+"。")
+],segments:[[0,time,()=>0],[time,time+Math.max(3,2*P/w),t=>Math.exp(-a*(t-time))*(m*Math.cos(w*(t-time))+B/w*Math.sin(w*(t-time)))]],cuts:[[time,c.replace(/\\pi/g,"π")]],desc:"开关打开前为零；空心点为左极限，实心点为切换后的函数值，随后指数衰减振荡。"};
+}
+function single(o){const [c,time,G,g,formula,post,f,end,desc]=o;return {steps:[
+step("识别延迟量","把指数延迟与基础变换分开。",M("F(s)="+exp("-"+c+"s")+"G(s)"),M("G(s)="+G+S`,\quad c=`+c)),
+step("查表求基础函数","根据分母、分子选择对应的公式。",M(formula),M(S`g(t)=\mathcal L^{-1}\left\{`+G+S`\right\}=`+g)),
+step("使用 A3","全部 t 替换为 t−c，再乘单位阶跃函数。",M(A3),M("f(t)=u(t-"+c+")"+post)),
+step("开关之前","延迟前恒为零。",M(zero(c)),M(off(c))),
+step("开关之后与最终答案","开关打开后保留延迟函数。",M(after(c)),M(on(c,post)),M(split(c,post)))
+],segments:[[0,time,()=>0],[time,end,t=>f(t-time)]],cuts:[[time,c]],desc};}
+function ramp(){return {steps:[
+step("拆分两个延迟项","A1：两个指数对应两个切换点。",M(S`F(s)=\frac{e^{-s}}{s^2}-\frac{e^{-3s}}{s^2}`),M(S`c_1=1,\quad c_2=3`)),
+step("查表求基础函数","两项共享基础函数。",M(S`\mathcal L\{t\}=\frac1{s^2}`),M(S`g(t)=\mathcal L^{-1}\left\{\frac1{s^2}\right\}=t`)),
+step("分别使用 A3","保留两个开关及第二项前的减号。",M(A3),M(S`f(t)=u(t-1)(t-1)-u(t-3)(t-3)`)),
+step("前两个区间","两个开关均关闭时为零；第一个打开后开始增长。",M(S`0\le t<1:\quad f(t)=0(t-1)-0(t-3)=0`),M(S`1\le t<3:\quad f(t)=1(t-1)-0(t-3)=t-1`)),
+step("最后区间与完整答案","两个开关均打开时 t 抵消。",M(S`t\ge3:\quad f(t)=(t-1)-(t-3)=2`),M(cases([["0",S`0\le t<1`],["t-1",S`1\le t<3`],["2",S`t\ge3`]])))
+],segments:[[0,1,()=>0],[1,3,t=>t-1],[3,6,()=>2]],cuts:[[1,"1"],[3,"3"]],desc:"t=1 开始增长，t=3 后两条斜坡相减恒为 2。"};}
+function sine(){return {steps:[
+step("拆分两项","第一项不延迟，第二项延迟一个周期。",M(S`F(s)=\frac1{s^2+1}-\frac{e^{-2\pi s}}{s^2+1}`),M(S`c=2\pi`)),
+step("查表求基础函数","正弦公式取频率为 1。",M(S`\mathcal L\{\sin(\omega t)\}=\frac{\omega}{s^2+\omega^2}`),M(S`g(t)=\mathcal L^{-1}\left\{\frac1{s^2+1}\right\}=\sin t`)),
+step("使用 A3","只有第二项乘阶跃函数。",M(A3),M(S`f(t)=\sin t-u(t-2\pi)\sin(t-2\pi)`)),
+step("开关之前","第二项为零，保留第一项。",M(S`0\le t<2\pi:\quad u(t-2\pi)=0`),M(S`f(t)=\sin t-0=\sin t`)),
+step("开关之后与最终答案","正弦周期为 2π，所以两项完全抵消。",M(S`t\ge2\pi:\quad u(t-2\pi)=1`),M(S`\begin{aligned}f(t)&=\sin t-\sin(t-2\pi)\\&=\sin t-\sin t=0\end{aligned}`),M(cases([[S`\sin t`,S`0\le t<2\pi`],["0",S`t\ge2\pi`]])))
+],segments:[[0,2*P,t=>Math.sin(t)],[2*P,3*P,()=>0]],cuts:[[2*P,"2π"]],desc:"一个完整正弦周期之后，两项抵消为零。"};}
+function solution(q,practice){if(practice)return params[q.number-1]?quad(params[q.number-1]):null;if(q.group!==3)return null;if(q.number===2)return ramp();if(q.number===5)return sine();if(q.number===6)return quad([2,1,-2,1,S`\pi`,P]);return singles[q.number-1]?single(singles[q.number-1]):null;}
+function node(tag,text){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x}
+function renderMath(latex){const x=node("div");x.className="delayed-equation";x.dataset.latex=latex;try{if(window.katex){window.katex.render(latex,x,{displayMode:true,throwOnError:false,strict:false});return x;}}catch{}x.textContent="\\["+latex+"\\]";return x}
+function renderStep(s,i){const x=node("section");x.className="proof-step delayed-step";x.append(node("h3","Step "+(i+1)+" · "+s.title));s.lines.forEach(l=>x.append(typeof l==="string"?node("p",l):renderMath(l.latex)));return x}
+function plot(p){
+const fig=node("figure"),ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),W=680,H=310,L=58,R=25,T=30,B=45;
+svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");svg.setAttribute("aria-label",p.desc);
+const end=p.segments.at(-1)[1],vals=p.segments.flatMap(([a,b,f])=>Array.from({length:301},(_,i)=>f(a+(b-a)*i/300)));
+let ymin=Math.min(0,...vals),ymax=Math.max(0,...vals),span=Math.max(ymax-ymin,1);ymin-=.16*span;ymax+=.18*span;
+const X=t=>L+t/end*(W-L-R),Y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+function el(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;svg.append(e);return e}
+const unit=Math.pow(10,Math.floor(Math.log10(span/4))),tick=unit*([1,2,5,10].find(x=>x*unit>=span/5)||10);
+for(let v=Math.ceil(ymin/tick)*tick;v<=ymax+1e-9;v+=tick){const vv=Math.abs(v)<1e-9?0:v;el("line",{x1:L,x2:W-R,y1:Y(vv),y2:Y(vv),stroke:"#dce6e2"});el("text",{x:L-8,y:Y(vv)+4,"text-anchor":"end","font-size":12,fill:"#405b53"},String(+vv.toFixed(3)))}
+for(let t=0;t<=end;t+=end>8?2:1){if(p.cuts.some(c=>Math.abs(c[0]-t)<end*.055))continue;el("line",{x1:X(t),x2:X(t),y1:T,y2:H-B,stroke:"#e8eeeb"});el("text",{x:X(t),y:H-B+20,"text-anchor":"middle","font-size":12,fill:"#405b53"},String(t))}
+el("line",{x1:L,x2:W-R,y1:Y(0),y2:Y(0),stroke:"#536c64","stroke-width":1.3});el("line",{x1:L,x2:L,y1:T,y2:H-B,stroke:"#536c64","stroke-width":1.3});
+el("text",{x:20,y:18,"font-size":14,fill:"#18332f"},"f(t)");el("text",{x:W-15,y:H-12,"font-size":14,fill:"#18332f"},"t");
+p.cuts.forEach(([t,label])=>{el("line",{x1:X(t),x2:X(t),y1:T,y2:H-B,stroke:"#ba7a26","stroke-dasharray":"5 5"});el("text",{x:X(t),y:H-B+21,"text-anchor":"middle","font-size":13,fill:"#9a6119"},label);el("text",{x:X(t),y:19,"text-anchor":"middle","font-size":12,fill:"#9a6119"},"切换点")});
+p.segments.forEach(([a,b,f])=>{let d="";for(let i=0;i<=350;i++){const t=a+(b-a)*i/350;d+=(i?"L":"M")+X(t).toFixed(2)+" "+Y(f(t)).toFixed(2)}el("path",{d,fill:"none",stroke:"#147d72","stroke-width":3,"stroke-linejoin":"round"})});
+p.segments.slice(1).forEach(([t,b,f],i)=>{const l=p.segments[i][2](t),r=f(t);if(Math.abs(l-r)>1e-8)el("circle",{cx:X(t),cy:Y(l),r:4.8,fill:"#fff",stroke:"#147d72","stroke-width":2});el("circle",{cx:X(t),cy:Y(r),r:4.5,fill:"#147d72"})});
+fig.className="delayed-plot";fig.append(node("figcaption","最终分段函数图像"),svg,node("p",p.desc));return fig;
+}
+function render(q,practice=false){const d=solution(q,practice);if(!d)return null;const x=node("div");x.className="delayed-solution";d.steps.forEach((s,i)=>x.append(renderStep(s,i)));x.append(plot(d));return x}
+function feedback(q,i){const d=solution(q,true);if(!d)return null;const x=node("div");x.append(renderStep(d.steps[i],i));if(i===d.steps.length-1)x.append(plot(d));return x}
+window.DelayedSolutions={render,feedback};
+})();
