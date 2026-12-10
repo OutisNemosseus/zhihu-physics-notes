@@ -58,6 +58,8 @@ title: 近期练习链接
 
 ## MTH 256 · 微分方程
 
+- [轮换 14 · 分段斜坡的拉普拉斯变换 · 5 道原创带图复习（2026-12-10）](../differential-equations/rotation-14-ramp-to-plateau/)
+
 - [12月6日六份作业 · 全部52题 / 243步选择与解析](../differential-equations/lbcc-2026-12-06/)
 
 - [Laplace 公式表版步骤选择题 · 28 题 / 96 步 · 提交后判分](../differential-equations/laplace-table-step-quiz/)

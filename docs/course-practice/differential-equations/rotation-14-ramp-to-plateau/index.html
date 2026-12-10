@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MTH 256 · 分段斜坡的拉普拉斯变换</title><style>:root{color-scheme:light dark;--bg:#f1f5f9;--card:#fff;--fg:#172339;--sub:#405572;--border:#c4d1e0;--accent:#1458ad;--active:#e2efff} @media(prefers-color-scheme:dark){:root{--bg:#0e1725;--card:#172337;--fg:#edf3ff;--sub:#acd0ef;--border:#4c6079;--accent:#9bcaff;--active:#213e66}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.58 system-ui,sans-serif} main{width:min(100% - 24px,740px);margin:26px auto}a{color:var(--accent)}header p{color:var(--sub)}h1{font-size:clamp(1.42rem,5vw,2.2rem);line-height:1.25;margin:.65em 0 .45em}h2{font-size:1.25rem;margin:0 0 .3em}nav,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}.controls{justify-content:space-between;flex-wrap:nowrap}button{font:inherit;min-width:44px;min-height:44px;padding:5px 10px;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:9px;cursor:pointer}button[aria-current=step]{outline:2px solid var(--accent);outline-offset:-2px;background:var(--active);color:var(--accent);font-weight:700}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}article{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(13px,4vw,25px)}article[hidden]{display:none}.graph{width:min(100%,430px);display:block;margin:2px auto 10px}.axis,.guide{stroke:var(--sub);fill:none}.guide{stroke-dasharray:4 4}.curve{fill:none;stroke:var(--accent);stroke-width:3}.graph text{fill:var(--fg);font-size:14px}.graph circle{fill:var(--accent)}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border)}details{margin-top:16px;border-top:1px solid var(--border)}summary{color:var(--accent);cursor:pointer;padding:12px 0}.eq,.math{font-family:system-ui,sans-serif;font-weight:600}.math{margin:6px 0;overflow-wrap:anywhere}li+li{margin-top:.55em}footer{color:var(--sub);margin:16px 0;font-size:.88rem}</style></head>
+<body><main><a href="../../recent-practice/">← 返回近期练习</a><header><h1>分段斜坡的拉普拉斯变换</h1><p>轮换 14 · MTH 256 · 5 道原创带图复习。一段斜坡为什么要用两个开关？</p></header><nav aria-label="跳到题号"><button type="button" aria-label="第 1 题" aria-current="step">1</button><button type="button" aria-label="第 2 题">2</button><button type="button" aria-label="第 3 题">3</button><button type="button" aria-label="第 4 题">4</button><button type="button" aria-label="第 5 题">5</button></nav><div class="controls"><button type="button" id="prev" disabled>上一题</button><span id="pos" aria-live="polite">第 1 / 5 题</span><button type="button" id="next">下一题</button></div>
+<article id="card1"><h2>第 1 题 · 斜坡接平台</h2>
+<p>按图和下表给定的函数 <i>f</i>(<i>t</i>)，求其拉普拉斯变换 F(s)，其中 s &gt; 0。</p>
+<svg viewBox="0 0 370 136" role="img" aria-labelledby="title1" class="graph"><title id="title1">函数先为零，从 t=1 开始直线上升，到 t=5 时达到 16 并保持不变</title>
+<path class="axis" d="M31 102H352m-7 -4l7 4l-7 4 M40 114V13m-4 7l4 -7l4 7"/><path class="guide" d="M40 34H247.14285714285714V102"/><path class="curve" d="M40 102H81.42857142857143L247.14285714285714 34H345"/>
+<g><text x="16" y="38">16</text><text x="13" y="20">f(t)</text><text x="27" y="123">0</text><text x="81.42857142857143" y="123" text-anchor="middle">1</text><text x="247.14285714285714" y="123" text-anchor="middle">5</text><text x="352" y="123">t</text></g>
+<circle cx="81.42857142857143" cy="102" r="4"/><circle cx="247.14285714285714" cy="34" r="4"/></svg>
+<table><thead><tr><th scope="col">区间</th><th scope="col">f(t)</th></tr></thead><tbody><tr><td>0 ≤ t &lt; 1</td><td>0</td></tr><tr><td>1 ≤ t &lt; 5</td><td>4(t − 1)</td></tr><tr><td>t ≥ 5</td><td>16</td></tr></tbody></table>
+<details><summary>查看完整解析</summary><ol>
+<li>先取未延迟的斜坡 <span class="eq">g(t) = 4t</span>，因此 <span class="eq">ℒ{g(t)} = 4/s²</span>。</li>
+<li>分别延迟到 <var>1</var> 和 <var>5</var>：<span class="eq">g(t − 1) = 4(t − 1)</span>，<span class="eq">g(t − 5) = 4(t − 5)</span>。各乘上自己的开关，把第二条斜坡减掉：<div class="math">4(t − 1)u(t − 1) − 4(t − 5)u(t − 5)</div></li>
+<li>验算三个区间：两个开关关时是 0；只有第一个开时是 4(t − 1)；两个开时，带 t 的项相消，只留下 4(5 − 1) = 16。</li>
+<li>用延迟定理分别乘上指数，再相减：<div class="math">F(s) = 4(e<sup>−1s</sup> − e<sup>−5s</sup>)/s²</div></li>
+</ol></details></article>
+<article hidden id="card2"><h2>第 2 题 · 斜坡接平台</h2>
+<p>按图和下表给定的函数 <i>f</i>(<i>t</i>)，求其拉普拉斯变换 F(s)，其中 s &gt; 0。</p>
+<svg viewBox="0 0 370 136" role="img" aria-labelledby="title2" class="graph"><title id="title2">函数先为零，从 t=2 开始直线上升，到 t=6 时达到 20 并保持不变</title>
+<path class="axis" d="M31 102H352m-7 -4l7 4l-7 4 M40 114V13m-4 7l4 -7l4 7"/><path class="guide" d="M40 34H257.5V102"/><path class="curve" d="M40 102H112.5L257.5 34H345"/>
+<g><text x="16" y="38">20</text><text x="13" y="20">f(t)</text><text x="27" y="123">0</text><text x="112.5" y="123" text-anchor="middle">2</text><text x="257.5" y="123" text-anchor="middle">6</text><text x="352" y="123">t</text></g>
+<circle cx="112.5" cy="102" r="4"/><circle cx="257.5" cy="34" r="4"/></svg>
+<table><thead><tr><th scope="col">区间</th><th scope="col">f(t)</th></tr></thead><tbody><tr><td>0 ≤ t &lt; 2</td><td>0</td></tr><tr><td>2 ≤ t &lt; 6</td><td>5(t − 2)</td></tr><tr><td>t ≥ 6</td><td>20</td></tr></tbody></table>
+<details><summary>查看完整解析</summary><ol>
+<li>先取未延迟的斜坡 <span class="eq">g(t) = 5t</span>，因此 <span class="eq">ℒ{g(t)} = 5/s²</span>。</li>
+<li>分别延迟到 <var>2</var> 和 <var>6</var>：<span class="eq">g(t − 2) = 5(t − 2)</span>，<span class="eq">g(t − 6) = 5(t − 6)</span>。各乘上自己的开关，把第二条斜坡减掉：<div class="math">5(t − 2)u(t − 2) − 5(t − 6)u(t − 6)</div></li>
+<li>验算三个区间：两个开关关时是 0；只有第一个开时是 5(t − 2)；两个开时，带 t 的项相消，只留下 5(6 − 2) = 20。</li>
+<li>用延迟定理分别乘上指数，再相减：<div class="math">F(s) = 5(e<sup>−2s</sup> − e<sup>−6s</sup>)/s²</div></li>
+</ol></details></article>
+<article hidden id="card3"><h2>第 3 题 · 斜坡接平台</h2>
+<p>按图和下表给定的函数 <i>f</i>(<i>t</i>)，求其拉普拉斯变换 F(s)，其中 s &gt; 0。</p>
+<svg viewBox="0 0 370 136" role="img" aria-labelledby="title3" class="graph"><title id="title3">函数先为零，从 t=3 开始直线上升，到 t=8 时达到 15 并保持不变</title>
+<path class="axis" d="M31 102H352m-7 -4l7 4l-7 4 M40 114V13m-4 7l4 -7l4 7"/><path class="guide" d="M40 34H272V102"/><path class="curve" d="M40 102H127L272 34H345"/>
+<g><text x="16" y="38">15</text><text x="13" y="20">f(t)</text><text x="27" y="123">0</text><text x="127" y="123" text-anchor="middle">3</text><text x="272" y="123" text-anchor="middle">8</text><text x="352" y="123">t</text></g>
+<circle cx="127" cy="102" r="4"/><circle cx="272" cy="34" r="4"/></svg>
+<table><thead><tr><th scope="col">区间</th><th scope="col">f(t)</th></tr></thead><tbody><tr><td>0 ≤ t &lt; 3</td><td>0</td></tr><tr><td>3 ≤ t &lt; 8</td><td>3(t − 3)</td></tr><tr><td>t ≥ 8</td><td>15</td></tr></tbody></table>
+<details><summary>查看完整解析</summary><ol>
+<li>先取未延迟的斜坡 <span class="eq">g(t) = 3t</span>，因此 <span class="eq">ℒ{g(t)} = 3/s²</span>。</li>
+<li>分别延迟到 <var>3</var> 和 <var>8</var>：<span class="eq">g(t − 3) = 3(t − 3)</span>，<span class="eq">g(t − 8) = 3(t − 8)</span>。各乘上自己的开关，把第二条斜坡减掉：<div class="math">3(t − 3)u(t − 3) − 3(t − 8)u(t − 8)</div></li>
+<li>验算三个区间：两个开关关时是 0；只有第一个开时是 3(t − 3)；两个开时，带 t 的项相消，只留下 3(8 − 3) = 15。</li>
+<li>用延迟定理分别乘上指数，再相减：<div class="math">F(s) = 3(e<sup>−3s</sup> − e<sup>−8s</sup>)/s²</div></li>
+</ol></details></article>
+<article hidden id="card4"><h2>第 4 题 · 斜坡接平台</h2>
+<p>按图和下表给定的函数 <i>f</i>(<i>t</i>)，求其拉普拉斯变换 F(s)，其中 s &gt; 0。</p>
+<svg viewBox="0 0 370 136" role="img" aria-labelledby="title4" class="graph"><title id="title4">函数先为零，从 t=4 开始直线上升，到 t=7 时达到 18 并保持不变</title>
+<path class="axis" d="M31 102H352m-7 -4l7 4l-7 4 M40 114V13m-4 7l4 -7l4 7"/><path class="guide" d="M40 34H265.55555555555554V102"/><path class="curve" d="M40 102H168.88888888888889L265.55555555555554 34H345"/>
+<g><text x="16" y="38">18</text><text x="13" y="20">f(t)</text><text x="27" y="123">0</text><text x="168.88888888888889" y="123" text-anchor="middle">4</text><text x="265.55555555555554" y="123" text-anchor="middle">7</text><text x="352" y="123">t</text></g>
+<circle cx="168.88888888888889" cy="102" r="4"/><circle cx="265.55555555555554" cy="34" r="4"/></svg>
+<table><thead><tr><th scope="col">区间</th><th scope="col">f(t)</th></tr></thead><tbody><tr><td>0 ≤ t &lt; 4</td><td>0</td></tr><tr><td>4 ≤ t &lt; 7</td><td>6(t − 4)</td></tr><tr><td>t ≥ 7</td><td>18</td></tr></tbody></table>
+<details><summary>查看完整解析</summary><ol>
+<li>先取未延迟的斜坡 <span class="eq">g(t) = 6t</span>，因此 <span class="eq">ℒ{g(t)} = 6/s²</span>。</li>
+<li>分别延迟到 <var>4</var> 和 <var>7</var>：<span class="eq">g(t − 4) = 6(t − 4)</span>，<span class="eq">g(t − 7) = 6(t − 7)</span>。各乘上自己的开关，把第二条斜坡减掉：<div class="math">6(t − 4)u(t − 4) − 6(t − 7)u(t − 7)</div></li>
+<li>验算三个区间：两个开关关时是 0；只有第一个开时是 6(t − 4)；两个开时，带 t 的项相消，只留下 6(7 − 4) = 18。</li>
+<li>用延迟定理分别乘上指数，再相减：<div class="math">F(s) = 6(e<sup>−4s</sup> − e<sup>−7s</sup>)/s²</div></li>
+</ol></details></article>
+<article hidden id="card5"><h2>第 5 题 · 斜坡接平台</h2>
+<p>按图和下表给定的函数 <i>f</i>(<i>t</i>)，求其拉普拉斯变换 F(s)，其中 s &gt; 0。</p>
+<svg viewBox="0 0 370 136" role="img" aria-labelledby="title5" class="graph"><title id="title5">函数先为零，从 t=5 开始直线上升，到 t=9 时达到 8 并保持不变</title>
+<path class="axis" d="M31 102H352m-7 -4l7 4l-7 4 M40 114V13m-4 7l4 -7l4 7"/><path class="guide" d="M40 34H277.27272727272725V102"/><path class="curve" d="M40 102H171.8181818181818L277.27272727272725 34H345"/>
+<g><text x="16" y="38">8</text><text x="13" y="20">f(t)</text><text x="27" y="123">0</text><text x="171.8181818181818" y="123" text-anchor="middle">5</text><text x="277.27272727272725" y="123" text-anchor="middle">9</text><text x="352" y="123">t</text></g>
+<circle cx="171.8181818181818" cy="102" r="4"/><circle cx="277.27272727272725" cy="34" r="4"/></svg>
+<table><thead><tr><th scope="col">区间</th><th scope="col">f(t)</th></tr></thead><tbody><tr><td>0 ≤ t &lt; 5</td><td>0</td></tr><tr><td>5 ≤ t &lt; 9</td><td>2(t − 5)</td></tr><tr><td>t ≥ 9</td><td>8</td></tr></tbody></table>
+<details><summary>查看完整解析</summary><ol>
+<li>先取未延迟的斜坡 <span class="eq">g(t) = 2t</span>，因此 <span class="eq">ℒ{g(t)} = 2/s²</span>。</li>
+<li>分别延迟到 <var>5</var> 和 <var>9</var>：<span class="eq">g(t − 5) = 2(t − 5)</span>，<span class="eq">g(t − 9) = 2(t − 9)</span>。各乘上自己的开关，把第二条斜坡减掉：<div class="math">2(t − 5)u(t − 5) − 2(t − 9)u(t − 9)</div></li>
+<li>验算三个区间：两个开关关时是 0；只有第一个开时是 2(t − 5)；两个开时，带 t 的项相消，只留下 2(9 − 5) = 8。</li>
+<li>用延迟定理分别乘上指数，再相减：<div class="math">F(s) = 2(e<sup>−5s</sup> − e<sup>−9s</sup>)/s²</div></li>
+</ol></details></article>
+<footer>依据<a href="../laplace-heaviside-homework-review/#q4">此前已核对的 Laplace 与阶跃函数复习</a>所保留的分段斜坡结构：零值 → 线性上升 → 平台。数字和图均为新编；不是教师原题，也不代表最新作业。</footer></main><script>const cards=[...document.querySelectorAll('article')],nums=[...document.querySelectorAll('nav button')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),position=document.querySelector('#pos');let n=-1;function parse(){const v=/^#q([1-5])$/.exec(location.hash);return v?Number(v[1])-1:0}function show(i,write){if(i<0||i>=cards.length)return;if(i!==n){n=i;cards.forEach((el,j)=>{el.hidden=j!==n;el.querySelector('details').open=false});nums.forEach((el,j)=>j===n?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));prev.disabled=n===0;next.disabled=n===cards.length-1;position.textContent='第 '+(n+1)+' / '+cards.length+' 题';}if(write&&location.hash!=='#q'+(n+1))history.replaceState(null,'','#q'+(n+1));}nums.forEach((el,j)=>el.onclick=()=>show(j,true));prev.onclick=()=>show(n-1,true);next.onclick=()=>show(n+1,true);window.addEventListener('hashchange',()=>show(parse(),false));show(parse(),false);</script></body></html>
