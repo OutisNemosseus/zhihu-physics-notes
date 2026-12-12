@@ -8,6 +8,8 @@ title: 近期练习链接
 
 ## MTH 231 · 离散数学
 
+- [轮换 15 · 四点最短 Hamilton 回路 · 5 道原创带图复习（2026-12-12）](../logic/rotation-15-hamilton-tsp/)
+
 - [轮换 12 · 后缀表达式求值 · 5 组原创复习（2026-12-06）](../logic/rotation-12-postfix/)
 
 - [Written Homework 9 · 树、遍历与最小生成树 · 10 道原创同型练习（2026-12-02）](../logic/whw9-original-review/)
