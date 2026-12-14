@@ -31,6 +31,8 @@ title: 近期练习链接
 
 ## ENGR 202 · 电路
 
+- [轮换 16 · 理想变压器的反射阻抗 · 5 道原创电路图题（2026-12-14）](../engr202/rotation-16-reflected-impedance/)
+
 - [轮换 10 · 理想变压器两侧波形 · 5 道原创带图练习（2026-12-02）](../engr202/rotation-10-ideal-transformer/)
 
 - [轮换 08 · 平衡三相 Δ 负载 · 5 道带图原创练习（2026-11-28）](../engr202/rotation-08-balanced-delta/)
