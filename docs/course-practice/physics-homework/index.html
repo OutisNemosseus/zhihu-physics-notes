@@ -1,0 +1,358 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物理分步练习 · Zhihu Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" onerror="this.src='https://unpkg.com/katex@0.16.22/dist/katex.min.js'"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163937;background:#f3f6f4;font:16px/1.65 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:20px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:1px}a,summary{color:#00695f;text-underline-offset:4px;cursor:pointer}h1{font-size:clamp(25px,4vw,36px);margin:22px 0 12px}h2,h3,p{margin:8px 0 14px}h2{font-size:22px}small,.muted,footer{color:#526c69;font-size:14px}button,select,input{font:inherit;padding:9px 14px;cursor:pointer;background:white;color:inherit;border:1px solid #bfd2cc;border-radius:9px;max-width:100%}button:hover,select:hover{border-color:#007568}button:disabled{opacity:.45;cursor:default}button.active,.go{color:white;background:#08685d;border-color:#08685d}.panel,article{background:white;border:1px solid #d8e4df;border-radius:16px;padding:20px;min-width:0}section{display:grid;grid-template-columns:255px minmax(0,1fr);gap:16px;margin:16px 0}.panel button{width:100%;text-align:left;margin:3px 0;font-size:15px}select{width:100%;font-weight:bold;margin-bottom:10px}.choice{display:flex;text-align:left;align-items:center;gap:14px;width:100%;padding:14px;margin:9px 0}.choice b{color:#4a706c;font:600 14px system-ui}.choice.sel{background:#e1f5eb;box-shadow:inset 0 0 0 1px #08685d;border-color:#08685d}.choice span{min-width:0}.scroll{display:block;overflow:auto;padding:2px;max-width:100%}.katex{font-size:1.1em}.math{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding:3px 1px}.brief{background:#f2f6f5;padding:15px;border-radius:10px;margin:12px 0 20px}.good,.bad{padding:13px 16px;background:#e5f5ef;border-radius:10px;margin:10px 0}.bad{background:#fff0e5;color:#813914}progress{accent-color:#07806c;width:100%;height:8px}footer,details{padding:12px 0}svg{display:block;width:100%;max-width:540px;margin:auto}input{width:105px}hr{border:0;border-top:1px solid #d9e6de;margin:18px 0}#resources a{display:inline-block;margin:4px 12px 4px 0}summary{font-weight:600}button:focus-visible,a:focus-visible{outline:3px solid #ca721a}
+@media(max-width:720px){main{padding:12px}section{display:block}.panel,article{padding:14px}.panel{margin-bottom:10px}.panel button{width:auto;margin-right:4px;font-size:13px;padding:6px 9px}nav button{flex:1;font-size:14px;padding:9px 4px}h2{font-size:19px}header{letter-spacing:0}.choice{padding:11px;gap:8px}}
+</style>
+<main><header><a href="../">← COURSE PRACTICE</a><span>ZHIHU PHYSICS　/　OSU</span></header><h1>物理作业 · 分步选择</h1>
+<nav id="tabs"></nav><div id="resources"></div><section><aside class="panel" id="side"></aside><article id="quiz"></article></section>
+<details><summary>全部作业 PDF 与课程大纲</summary><div id="list"></div></details>
+<footer>个人学习笔记 · 题目按 OSU 公开作业改编，解答为独立推导。图题请对照原卷。进度仅保存在本浏览器。<br>PH 424 Winter 2026 及 PH 423 Winter 2026 的公开课表当前不可用。PH 425 只收录明确标为 HW 的作业。</footer></main>
+<script type="text/plain" id="bank">
+#423 1
+1 等温测量|如何测封闭气体的 $(\partial V/\partial S)_T$？用带刻度的活塞、恒温浴、温度计和热量计。
+实验中如何移动活塞|~缓慢移动并保持热平衡|~绝热快速压缩|~固定体积加热|准静态、低摩擦，记录两个相邻平衡位置及气体吸热。
+怎样由测量量求斜率|T\Delta V/Q_{\rm rev}|Q_{\rm rev}/(T\Delta V)|\Delta V/(TQ_{\rm rev})|可逆等温时 $\Delta S=Q_{\rm rev}/T$，缩小间隔取极限。
+2 尺度检验|把系统复制成两份，$N,V,V_0$ 同时加倍，$T$ 不变。检查 PDF 中六个式子。
+压力候选式哪一个保持不变|Nk_BT/V|N^2k_BT/V|~两者都不变|量纲都对，但第二式会翻倍。
+哪个内能随系统翻倍|-Nk_BT\ln(V/V_0)|3k_BT/2|~二者都翻倍|对数的自变量不变，总能量需带粒子数因子。
+熵的两种写法如何判断|~两式都不合格|~只有第一式合格|~只有第二式合格|$-k_B\ln(V/V_0)$ 不随尺度变，$-k_B\ln(V/N)$ 还对有量纲的量取了对数。六式中仅 (b)、(d) 通过这两项检验。
+#423 2
+1 甲醇的熵斜率|取 $1\,\mathrm g$ 液态甲醇，$298.15\,\mathrm K$、$1\,\mathrm{atm}$。NIST 摩尔热容按定压、定容顺序为 $81.2119,67.5269\,\mathrm{J/(mol\,K)}$，摩尔质量 $32.04\,\mathrm{g/mol}$。
+固定物质量、单相简单流体，如何确定状态|~两个独立强度量|~只需温度|~必须三个独立量|状态方程联系压强、体积和温度。isobaric、isothermal、isochoric 分别固定 $p,T,V$。
+沿两种路径求熵对温度的导数|C_p/T,\ C_V/T|TC_p,\ TC_V|C_V/T,\ C_p/T|同一状态的两条路径膨胀功不同。也可沿各路径做中心差分，步长过小会受舍入影响，过大则偏离局部斜率。
+换算到这份样品，单位为 $\mathrm{J/K^2}$|0.00850,\ 0.00707|0.272,\ 0.226|0.00707,\ 0.00850|摩尔热容乘 $1/32.04$ 再除以温度。
+2 顺磁性|令 $x=\mu B/(k_BT)$，$M=N\mu\tanh x$，熵仅依赖 $x$。
+定温磁化率|N\mu^2\operatorname{sech}^2x/(k_BT)|N\mu\tanh x|N\mu^2\cosh^2x/(k_BT)|先对双曲正切求导，再乘 $x_B$。
+用 $dS=S_BdB+S_TdT$ 消掉温度微分，$dM$ 是什么| (M_B-M_TS_B/S_T)dB+(M_T/S_T)dS |M_BdB+M_TdS|(M_B+M_TS_B/S_T)dB|下标表示另一个自变量不变。在 $S_T\ne0$ 处解出 $dT$ 再代回。
+定熵且沿同一可逆分支，磁化强度对场的导数|0|N\mu|M/B|固定熵局部固定了 $x$，所以 $M$ 也不变。
+3 等值线换轴|打开 PDF 第 3 页。把等压线图转成 $p$ 对 $V$ 的等温线，保留 A 点。
+如何采样|~水平切过各等压线，记录体积和线标|~沿单条等压线取所有点|~交换坐标轴名称|每次固定一个温度，取交点，限于 $400$ 至 $1000\,\mathrm{Pa}$。
+A 点的近似读数 $(V,T,p)$，单位为 $\mathrm{m^3,K,Pa}$|3.5,\ 350,\ 850|3.5,\ 350,\ 1000|3.5,\ 325,\ 700|在相邻两条等压线之间插值。读图精度有限。
+通过 A 的等温线形状|~向右下降，逐渐变平|~向右上升|~水平线|沿 $350\,\mathrm K$ 横线读取，等压差对应的体积间隔越来越大。若这些间隔相等，转绘后才是直线。
+#423 3
+1 温度与熵|给定 $\Omega=CU^{3N/2}$，固定粒子数。
+熵的一阶导数|3Nk_B/(2U)|3Nk_BU/2|2U/(3Nk_B)|$S=k_B\ln C+(3Nk_B/2)\ln U$。
+由温度定义求内能及熵的曲率|U=3Nk_BT/2,\ S''=-3Nk_B/(2U^2)|U=3Nk_BT,\ S''=0|U=3Nk_BT/2,\ S''>0|$S'=1/T$，再对能量求导得到负曲率。
+2 广延内能|$U=\gamma V^\alpha S^\beta$，材料常数固定。
+同时把体积和熵乘 $r$，能量乘几倍|r^{\alpha+\beta}|r^{\alpha\beta}|r^2|两个幂的尺度因子相乘。
+广延性施加什么条件|\alpha+\beta=1|\alpha=\beta=1|\alpha+\beta=0|复制系统时能量线性增长。
+3 橡胶薄片|势能为 $U(x,y)$，水平自由，向下拉长 $\Delta y$，求宽度响应。
+哪个约束要保持|dU_x=0|dU=0|dU_y=0|横向外力持续为零，$U_x=0$。
+宽度的一阶变化| -U_{xy}\Delta y/U_{xx}|U_{xx}\Delta y/U_{xy}|-U_y\Delta y|展开 $U_{xx}dx+U_{xy}dy=0$，要求横向稳定。
+4 真空自由膨胀|绝热刚性外瓶中，氦气由占总容积十分之一的小瓶漏向真空。
+总内能如何变化|\Delta U=0|\Delta U=-p_i\Delta V|\Delta U=Q>0|外壁不移动，没有对外做功或换热。
+最后温度变化及小瓶内粒子比例|0,\ 1/10|0,\ 1/11|-0.9T_i,\ 1/10|理想氦气内能只依赖温度，平衡时密度均匀。外瓶容积已包含小瓶空间。
+#423 4
+1 热泵|室内 $70^\circ\mathrm F$，室外从 $50$ 降至 $30^\circ\mathrm F$。求可逆制热性能系数。
+每单位电功获得多少热量|Q_h/W|W/Q_h|Q_c/Q_h|热端得到 $Q_h=W+Q_c$。
+用可逆熵平衡化简|T_h/(T_h-T_c)|T_c/T_h|1-T_c/T_h|$Q_h/T_h=Q_c/T_c$。冷端趋近绝对零度时系数趋近一，温差很小时搬运同样热量所需功很小。
+两种外温下的值|26.48,\ 13.24|3.5,\ 1.75|13.24,\ 26.48|用绝对温标，热端为 $529.67\,^{\circ}\mathrm R$，温差分别为 $20,40$ 度。
+2 河岸电站|热端 $500^\circ\mathrm C$，冷端从 $20$ 到 $15^\circ\mathrm C$。原理想输出 $1\,\mathrm{GW}$，固定输入热功率，河流流量 $100\,\mathrm{m^3/s}$。
+原效率与输入热功率|0.621,\ 1.611\,\mathrm{GW}|0.96,\ 1.042\,\mathrm{GW}|0.379,\ 2.64\,\mathrm{GW}|用 $\eta=1-T_c/T_h$，温度用开尔文。
+每千瓦时十美分，全年满负荷增加多少收入|9.13\times10^6\,\mathrm{USD}|9.13\times10^3\,\mathrm{USD}|8.76\times10^8\,\mathrm{USD}|新增功率 $1000(5/480)=10.42\,\mathrm{MW}$，乘 $8760$ 小时再计价。
+新废热功率和河水温升|600\,\mathrm{MW},\ 1.43\,\mathrm K|10.4\,\mathrm{MW},\ 0.025\,\mathrm K|600\,\mathrm{MW},\ 14.3\,\mathrm K|废热为输入乘 $288.15/773.15$，再除以质量流率和水的比热。
+若蒸发潜热为 $2.46\,\mathrm{MJ/kg}$，需蒸发多少|244\,\mathrm{kg/s},\ 0.244\%|2440\,\mathrm{kg/s},\ 2.44\%|24.4\,\mathrm{kg/s},\ 0.0244\%|蒸发速率为废热功率除以潜热，河水每秒流过 $10^5\,\mathrm{kg}$。
+3 膨胀熵增|氦气初态 $10^6\,\mathrm{Pa},10^{-3}\,\mathrm{m^3},300\,\mathrm K$，绝热自由膨胀至十倍体积。
+粒子数和末温|2.41\times10^{23},\ 300\,\mathrm K|2.41\times10^{23},\ 30\,\mathrm K|2.41\times10^{26},\ 300\,\mathrm K|由 $N=pV/(k_BT)$，自由膨胀内能不变。
+用连接两端的可逆等温路径算熵增|Nk_B\ln10=7.68\,\mathrm{J/K}|0|-Nk_B\ln10|积分 $p\,dV/T$。实际过程虽绝热，仍有不可逆熵产生。
+4 绝热关系|固定粒子数，理想气体 $U=C_VT$，准静态绝热膨胀。
+第一定律给出|C_VdT=-p\,dV|C_VdT=p\,dV|dT=0|膨胀功使气体失去能量。
+状态方程全微分|Nk_BdT=p\,dV+V\,dp|Nk_BdT=p\,dV-V\,dp|Nk_BdT=dp\,dV|对乘积求导。
+消元积分，令 $\gamma=1+Nk_B/C_V$|p_iV_i^\gamma=p_fV_f^\gamma|p_iV_i=p_fV_f|p_i/V_i^\gamma=p_f/V_f^\gamma|积分 $dp/p=-\gamma\,dV/V$。
+5 柴油机压缩|从 $20^\circ\mathrm C$ 可逆绝热压缩至原体积的 $1/15$，$C_V=5Nk_B/2$。
+温度与体积的关系|TV^{0.4}=\mathrm{const}|TV^{1.4}=\mathrm{const}|T/V=\mathrm{const}|将 $p=Nk_BT/V$ 代入绝热功公式积分。
+末温和压强倍数|866\,\mathrm K,\ 44.3|293\,\mathrm K,\ 15|4397\,\mathrm K,\ 225|$T_f=293.15(15)^{0.4}$，再用 $p_f/p_i=15T_f/T_i$。
+#423 5
+1 Gibbs 势|令 $L=\ln(aT^{5/2}/p)$，$G=-NkTL$。
+由 $-G_T$ 求熵|Nk(L+5/2)|NkL|-Nk(L+5/2)|对温度求导要保留乘积的两项。
+热容和体积|C_p=5Nk/2,\ V=NkT/p|C_p=3Nk/2,\ V=NkT/p|C_p=5Nk/2,\ V=-NkT/p|用 $C_p=T(\partial S/\partial T)_p$ 和 $V=G_p$。
+内能|3NkT/2|5NkT/2|NkTL|代入 $U=G+TS-pV$，对数项抵消。
+2 范德瓦耳斯气体|$F=-NkT[1+\ln((V-Nb)T^{3/2}/N)]-aN^2/V$。求等温线。
+由 $p=-F_V$ 得|NkT/(V-Nb)-aN^2/V^2|NkT/(V+Nb)+aN^2/V^2|NkT/V|移项后 $(p+aN^2/V^2)(V-Nb)=NkT$。
+令 $x=V/(Nb),t=kTb/a$，无量纲压强为|t/(x-1)-1/x^2|t/x-1|t/(x+1)+1/x^2|压强乘 $b^2/a$，只画 $1<x\le6$。
+什么温度让 $x=2$ 处有极小值|t=1/4|t=1/2|t=1|对 $x$ 求导，$-t/(x-1)^2+2/x^3=0$，此时二阶导为 $1/8$。$t>8/27$ 时曲线单调。
+3 理想气体内能|仅假定 $pV=Nk_BT$。证明固定温度时内能与体积无关。
+由 $F=U-TS$ 得定温导数|U_V=-p+TS_V|U_V=p+TS_V|U_V=-p-TS_V|比较 $F_V=-p$。
+交换自由能混合偏导|S_V=p_T|S_V=-p_T|S_V=p_V|由 $F_T=-S$ 和 $F_V=-p$ 得 Maxwell 关系。
+代入状态方程|U_V=-p+TNk_B/V=0|U_V=-2p|U_V=p|在固定粒子数下，内能只随温度变化。
+4 第二维里系数|$p=NkT(1+NB_2(T)/V)/V$，设 $B'_2>0$。
+计算 $Tp_T$|p+N^2kT^2B'_2/V^2|p|p-N^2kT^2B'_2/V^2|乘积求导时还要对维里系数求导。
+定温内能斜率|N^2kT^2B'_2/V^2>0|0|-N^2kT^2B'_2/V^2|$U_V=Tp_T-p$，剩余项为正。
+5 塑料棒 · 选做|张力 $\tau=aT^2(L-L_0)$，仅在自然长度处有 $C_L=bT$。
+内能的全微分|C_LdT+(\tau-T\tau_T)dL|C_LdT+\tau dL|C_LdT-T\tau_TdL|$dF=-S\,dT+\tau\,dL$，所以 $S_L=-\tau_T$。
+定温长度偏导|-aT^2(L-L_0)|aT^2(L-L_0)|0|代入张力及其温度导数。
+先在自然长度升温再等温拉伸，求 $\Delta U$|[b(T_f^2-T_0^2)-aT_f^2(L_f-L_0)^2]/2|b(T_f-T_0)|[b(T_f^2-T_0^2)+aT_f^2(L_f-L_0)^2]/2|分两段积分，第二段温度固定为 $T_f$。
+#423 6
+1 三能级|能量依次为 $-\epsilon,0,+\epsilon$，令 $\beta=1/(k_BT)$，$\epsilon>0$。
+归一化前的布居权重|(e^{\beta\epsilon},1,e^{-\beta\epsilon})|(1,0,1)|(e^{-\beta\epsilon},1,e^{\beta\epsilon})|各项除以权重之和。低正温时相对权重为 $1,e^{-\beta\epsilon},e^{-2\beta\epsilon}$。
+无限高温时的概率、内能与熵|(1/3,1/3,1/3),0,k_B\ln3|(1,0,0),-\epsilon,0|(1/2,0,1/2),0,k_B\ln2|三个权重都趋于一。
+正温趋零以及负温的结果|~零温只占基态，负温高能态最多|~两者均只占基态|~负温三态等概率|零温概率为 $(1,0,0)$，$U=-\epsilon,S=0$。负温使指数排序反转。
+2 氢分子转子|按题设只计磁量子数简并。令 $\Theta=\hbar^2/(2Ik_B)$，示例取 $\Theta=85.4\,\mathrm K$，室温 $300\,\mathrm K$。
+最低三个能级除以 $k_B\Theta$|0,2,6|0,1,2|1,3,5|能量正比于 $\ell(\ell+1)$，简并度才是 $2\ell+1$。
+基态与整个第一激发层的概率比|e^{2\Theta/T}/3\approx0.589|3e^{2\Theta/T}|e^{-2\Theta/T}/3|第一层有三个等能态。
+何时概率相等|2\Theta/\ln3\approx155.5\,\mathrm K|\Theta\ln3|2\Theta|令指数因子等于三。
+室温下基态与整个第二激发层之比|e^{6\Theta/T}/5\approx1.10|5e^{-6\Theta/T}|e^{2\Theta/T}/5|按 PDF 所列分式，基态放在分子，第二层有五个态。
+3 大气逃逸能量|把大气看作 $300\,\mathrm K$ 等温系统，比较无穷远和地表单个态的权重。
+引力势能差|GM_\oplus m/R_\oplus|mgR_\oplus/2|-GM_\oplus m/R_\oplus|积分随距离平方反比衰减的引力。
+对应概率比|e^{-GM_\oplus m/(R_\oplus k_BT)}|e^{GM_\oplus m/(R_\oplus k_BT)}|m/M_\oplus|只比较两个微观态，不对无限空间作归一化。
+氮、氧、氦的数量级依次约为|10^{-305},10^{-349},10^{-44}|10^{-44},10^{-305},10^{-349}|1,1,1|取地表单位质量逃逸能约 $6.26\times10^7\,\mathrm{J/kg}$。氦最轻，抑制最弱。
+4 晶体核自旋|每个独立晶格位点能量为 $0,\epsilon,\epsilon$，记 $x=\epsilon/(k_BT)$。
+单核配分函数与总自由能|z=1+2e^{-x},\ F=-Nk_BT\ln z|z=1+e^{-x},\ F=-Nk_BT\ln z|z=2+e^{-x},\ F=Nk_BT\ln z|激发态二重简并，总配分函数为 $z^N$。
+每核熵除以 $k_B$|\ln z+2xe^{-x}/z|\ln z-2xe^{-x}/z|2e^{-x}/z|用 $S=-F_T$，注意 $dx/dT=-x/T$。
+正温从零到无穷大，总熵两端|0,\ Nk_B\ln3|Nk_B\ln2,\ 0|0,\ Nk_B\ln2|基态唯一，高温三个态等概率。
+5 箱中粒子|$E_n=E_1n^2$，正整数 $n$，高温 $k_BT\gg E_1$。
+用积分近似求配分函数|\frac12\sqrt{\pi k_BT/E_1}|\sqrt{\pi k_BT/E_1}|k_BT/E_1|热占据宽度远大于一个量子数，正半轴高斯积分给出一半。
+平均能量及熵|U=k_BT/2,\ S=k_B(\ln Z+1/2)|U=k_BT,\ S=k_B\ln Z|U=0,\ S=0|$U=-\partial_\beta\ln Z$，故 $S=\frac{k_B}{2}[1+\ln(\pi k_BT/(4E_1))]$。
+定容热容|k_B/2|3k_B/2|k_B|对平均能量求温度导数，同样可由 $T S_T$ 验证。
+#425 3
+1 绕轴旋转|右手系下绕 $z$ 轴转 $\theta$。记 $c=\cos\theta,s=\sin\theta$。
+特征方程|(1-\lambda)[(c-\lambda)^2+s^2]=0|(1-\lambda)[(c-\lambda)^2-s^2]=0|(1+\lambda)(c-\lambda)^2=0|横向子块的两个非对角元符号相反。
+特征值和对应单位向量|1:\hat z,\ e^{\pm i\theta}:(\hat x\mp i\hat y)/\sqrt2|1:\hat x,\ e^{\pm i\theta}:\hat z|1:\hat z,\ \pm c:\hat x,\hat y|代回矩阵可见两个圆基矢分别获得相反相位。
+一般角度下怎样理解只被拉伸|~轴向实矢量不变，复本征矢量只变相位|~三个坐标轴均不变|~横向模长变大|所有本征值模长为一。整圈时任意向量不变，半圈时横向向量反向。
+2 Stern–Gerlach|一束未极化自旋二分之一粒子穿过非均匀磁场。解释屏幕上的分布。
+产生空间分束的关键|F_z\simeq\mu_z\partial_zB_z|F_z=\mu_z B_z|F_z=0|从势能 $-\boldsymbol\mu\cdot\mathbf B$ 取负梯度。均匀磁场本身不提供这种偏转力。
+经典随机取向与理想量子测量各给什么|~连续展宽与两个离散斑点|~两个斑点与连续展宽|~都只有一个点|经典投影连续，量子投影仅有 $S_z=\pm\hbar/2$，未极化时各半。
+3 自旋计数|Unknown #3 沿 $z$ 轴测五组，每组一万次。记上方计数为 $n_i$。完成后可输入自己的五组数据。
+每组概率估计|n_i/10000|n_i/50000|n_i/5|每组分母为本组总数。
+直方图横轴和箱宽|p_i,\ 0.002|n_i,\ 0.002|p_i,\ 0.2|纵轴是落入每个区间的组数，总和为五。
+合并估计如何标记|\hat p=\sum_i n_i/50000|\hat p=\max_i p_i|\hat p=\sum_i p_i|各组试验数相同，合并频率等于五个频率的算术平均。在该处画竖线。
+#481 0
+1 蝴蝶成像|物距 $0.50\,\mathrm m$，会聚透镜焦距 $0.30\,\mathrm m$。确定屏幕位置和成像方向。
+屏距的倒数|1/f-1/s_o|1/f+1/s_o|1/s_o-1/f|薄透镜公式 $1/f=1/s_o+1/s_i$。
+屏距和横向放大率|0.75\,\mathrm m,\ -1.5|0.1875\,\mathrm m,\ 0.375|0.75\,\mathrm m,\ 1.5|$m=-s_i/s_o$，负号表示倒立实像。
+从物顶发出的三条主光线如何走|~平行线过后焦点，过光心不偏，过前焦点后平行|~平行线过前焦点，过光心反射|~三条都过后焦点|三线在镜后 $0.75\,\mathrm m$ 交于光轴下方，像高为物高的 $1.5$ 倍。
+#481 1
+2.53 平面波|振幅 $A$，角频率 $\omega$，沿原点指向 $(4,2,1)$ 传播，波数 $k$。
+方向单位矢量|(4,2,1)/\sqrt{21}|(4,2,1)/7|(4,2,1)/21|矢量长度是三个分量平方和的平方根。
+零初相位的余弦波|A\cos[k(4x+2y+z)/\sqrt{21}-\omega t]|A\cos[k(4x+2y+z)+\omega t]|A\cos[k(x+y+z)-\omega t]|用 $\mathbf k\cdot\mathbf r-\omega t$，保持相位不变可验证方向。
+3.5 电磁波读式|SI 制下振幅矢量为 $10^4(-6,3\sqrt5,0)$，相位 $\pi10^7(\sqrt5x+2y)/3-9.42\times10^{15}t$。
+电场方向和振幅|(-2,\sqrt5,0)/3,\ 9\times10^4\,\mathrm{V/m}|(\sqrt5,2,0)/3,\ 9\times10^4\,\mathrm{V/m}|(-2,\sqrt5,0)/3,\ 3\times10^4\,\mathrm{V/m}|振幅取欧氏范数，再归一化。
+传播单位矢量和波长|(\sqrt5,2,0)/3,\ 200\,\mathrm{nm}|(-2,\sqrt5,0)/3,\ 200\,\mathrm{nm}|(\sqrt5,2,0)/3,\ 600\,\mathrm{nm}|空间梯度与电场垂直，$k=\pi10^7\,\mathrm{m^{-1}}$，$\lambda=2\pi/k$。
+频率与相速|1.50\times10^{15}\,\mathrm{Hz},\ 3.00\times10^8\,\mathrm{m/s}|9.42\times10^{15}\,\mathrm{Hz},\ 3.00\times10^8\,\mathrm{m/s}|1.50\times10^{15}\,\mathrm{Hz},\ 10^8\,\mathrm{m/s}|$\omega=9.42\times10^{15}\,\mathrm{rad/s}$，$f=\omega/(2\pi)$，$v=\omega/k$。
+3.32 手电筒|灯泡 $3.0\,\mathrm V,0.25\,\mathrm A$，光效率 $1\%$，波长 $550\,\mathrm{nm}$，光束面积 $10\,\mathrm{cm^2}$。
+光功率|7.5\,\mathrm{mW}|0.75\,\mathrm W|75\,\mathrm{mW}|电功率乘转换效率。
+每秒发射数及每米光子数|2.08\times10^{16},\ 6.92\times10^7|2.08\times10^{16},\ 2.08\times10^{16}|6.92\times10^7,\ 2.08\times10^{16}|单光子能量为 $hc/\lambda$，每米的数量为发射率除以光速。
+辐照度|7.5\,\mathrm{W/m^2}|750\,\mathrm{W/m^2}|0.75\,\mathrm{W/m^2}|面积是 $10^{-3}\,\mathrm{m^2}$，用光功率除以面积。
+3.55 插入玻璃|真空光程对应几何距离 $D$，波长 $500\,\mathrm{nm}$。插入厚 $1\,\mathrm{mm}$、折射率 $1.50$ 的平板。
+无板和有板的周期数|D/\lambda,\ D/\lambda+1000|D/\lambda,\ D/\lambda+3000|D/\lambda,\ 1.5D/\lambda|被替换的一段从两千周期变为三千周期。
+累积相位差的大小|2000\pi\,\mathrm{rad}|1000\pi\,\mathrm{rad}|2\pi\,\mathrm{rad}|多出一千整周期，模 $2\pi$ 后同相。
+#481 2
+4.22 椭圆光束|直径 $D$ 的光束由空气斜入射玻璃，角度相对法线。求入射面内的透射宽度。
+界面上光斑的长度|D/\cos i|D\cos i|D/\sin i|垂直投影回入射波前后才得到原直径。
+玻璃中的长轴|D\cos t/\cos i|D\cos i/\cos t|D|由 $\sin t=\sin i/n$ 求折射角，再投影回透射波前。
+4.24 油中硬币|从正上方观察深 $10\,\mathrm{cm}$ 的橄榄油底部，取 $n=1.47$。
+近轴光线满足|n\theta_{\rm oil}\simeq\theta_{\rm air}|\theta_{\rm oil}=n\theta_{\rm air}|\theta_{\rm oil}=\theta_{\rm air}|用小角近似展开 Snell 定律。
+视深|10/1.47\simeq6.80\,\mathrm{cm}|14.7\,\mathrm{cm}|10\,\mathrm{cm}|将出射线反向延长，横向距离相同，视深为真深除以折射率。
+4.36 费马原理|两端点距镜面分别 $a,b$，水平间距 $L$，反射点横坐标 $x$。
+要极小化的路程|\sqrt{a^2+x^2}+\sqrt{b^2+(L-x)^2}|a+b+x|x^2+(L-x)^2|同一介质里时间与总路程成正比。
+求导令零得到|\sin i=\sin r|\sin i=2\sin r|\sin i+\sin r=1|导数为 $x/\sqrt{a^2+x^2}-(L-x)/\sqrt{b^2+(L-x)^2}$，二阶导为正，故 $i=r$。
+4.38 平行玻璃板|厚度 $d$，两侧介质相同，入射角 $i$，板内角 $t$。
+出射角|i|t|i-t|两次折射均保持 $n\sin\theta$，出射光平行于入射光。
+垂直于光线量的侧移大小|d\lvert\sin(i-t)\rvert/\cos t|d\tan t|d\cos t|板内路程是 $d/\cos t$，乘方向夹角正弦。
+4.39 空气夹层|PDF 图中两束平行光，一束经过空气缺口，另一束直接穿过两层。所有遇到的平面平行。
+逐界面守恒的量|n\sin\theta|n\cos\theta|\theta/n|由折射定律，切向波矢不变。
+两束光回到同一外界后|~同向平行，可有侧移|~一定重合|~必有夹角|起点和终点折射率一致，因此两条路径的出射角都等于原入射角。
+#481 3
+4.63 垂直偏振边界|取 s 偏振各束电场同一正向，令 $a=n_i\cos i,b=n_t\cos t$。
+电场切向连续意味着|1+r_s=t_s|1-r_s=t_s|1+r_s^2=t_s^2|相加的是带符号场振幅。
+用 Fresnel 系数独立验证|2a/(a+b)-(a-b)/(a+b)=1|2b/(a+b)-(a-b)/(a+b)=1|r_s+t_s=0|$t_s=2a/(a+b)$，$r_s=(a-b)/(a+b)$，所以 $t_s-r_s=1$。
+4.73 能流守恒|无吸收界面，令 $A=i+t,B=i-t$。验证两种偏振的反射率加透射率。
+化简透射率分子 $\sin(2i)\sin(2t)$|\sin^2 A-\sin^2 B|\sin^2 A+\sin^2 B|\cos^2 A-\cos^2 B|用积化和差，除以 $\sin^2 A$ 得 $T_s=1-R_s$。
+对 p 偏振再除以 $\cos^2B$ 的结果|T_p=1-\tan^2 B/\tan^2 A|T_p=1+\tan^2 B/\tan^2 A|T_p=1-R_s|通分后分子仍为 $\sin^2A-\sin^2B$。因此两种偏振都满足 $R+T=1$。
+4.84 鱼眼看天空|水的折射率取 $1.333$。水下的鱼看到多大的天空光锥？
+半角由哪条光线确定|\theta_c=\arcsin(1/1.333)|\theta_c=\arctan(1/1.333)|\theta_c=\arccos(1/1.333)|空气中掠入射光对应水中临界角。
+完整顶角|97.2^\circ|48.6^\circ|82.8^\circ|半角约 $48.6^\circ$，锥外发生全反射，看到水下景物。
+4.91 散射光环|玻璃厚度 $d$，湿纸散射出的光在背面反射后返回，临界环半径为 $R$。
+往返几何关系|R=2d\tan\theta_c|R=d\tan\theta_c|R=2d\sin\theta_c|临界角以外全反射使返回光增强。
+由玻璃到空气的临界条件求折射率|\sqrt{1+(2d/R)^2}|\sqrt{1+(R/2d)^2}|R/(2d)|由 $n=1/\sin\theta_c$，结合直角三角形。
+4.92 热路面蜃景|观察者处 $n_1=1.00029$，极限入射角 $88.7^\circ$，用全反射近似。
+转向点对应的局部折射角|90^\circ|0^\circ|45^\circ|极限光线沿层面传播。
+近地面折射率|1.00029\sin88.7^\circ\approx1.000033|1.00029/\sin88.7^\circ|1.00029\cos88.7^\circ|由水平分层中 $n\sin\theta$ 不变，热空气折射率更低。
+#481 4
+7.4 等效真空路程|光在折射率 $n_j$ 的每层走过 $x_j$。
+总时间|\sum_j n_jx_j/c|\sum_j x_j/(n_jc)|\sum_j x_j/c|各段速率为 $c/n_j$。
+同样时间内真空路程|\sum_j n_jx_j|\sum_j x_j/n_j|\sum_j n_j/x_j|用总时间乘真空光速，得到光程。
+7.6 水槽干涉|A 穿过两面各 $0.5\,\mathrm{cm}$ 的玻璃和 $10\,\mathrm{cm}$ 水，B 全程走空气。折射率依次为 $1.52,1.33,1$。波长 $500\,\mathrm{nm}$。
+多出的光程|3.82\,\mathrm{cm}|14.82\,\mathrm{cm}|3.30\,\mathrm{cm}|按被替换的空气段计算 $0.52(1)+0.33(10)$。
+相差几个周期|76400|7640|76400.5|累计 $152800\pi$ 弧度，终点同相。
+7.7 正弦波叠加|令 $u=\omega t-kx,\delta=k\Delta x$。叠加 $E_0\sin(u-\delta)$ 与 $E_0\sin u$。
+两波的平均相位|u-\delta/2|u+\delta/2|2u-\delta|两个相位相加除二。
+合成场|2E_0\cos(\delta/2)\sin(u-\delta/2)|2E_0\cos\delta\sin u|E_0\sin(2u-\delta)|和差化积，振幅由半相位差的余弦控制。
+7.54 截断谐波|中心对称时窗宽 $\Delta t$，载频 $\nu_0$。分析正频主瓣，定义 $\mathrm{sinc}(u)=\sin u/u$。
+复载波的变换包络正比于|\Delta t\,\mathrm{sinc}[\pi(\nu-\nu_0)\Delta t]|\cos(\pi\nu\Delta t)|e^{-\nu^2\Delta t^2}|对有限时间内的复指数积分。实余弦另有负频镜像。
+振幅半高与功率半高的 $\Delta\nu\Delta t$ 依次约为|1.207,\ 0.886|0.886,\ 1.207|2,\ 4|$\mathrm{sinc}(\pi/2)=2/\pi>0.5$。半高根约为 $1.895,1.392$，全宽为根乘 $2/\pi$，都在一附近。
+7.63 相干长度|光谱中心 $500\,\mathrm{nm}$，宽 $1.2\,\mathrm{nm}$。
+窄带频宽|c\Delta\lambda/\lambda^2\approx1.44\times10^{12}\,\mathrm{Hz}|c/\Delta\lambda|c/\lambda|对频率与波长的倒数关系求导取绝对值。
+相干长度估计|0.208\,\mathrm{mm}|0.208\,\mathrm m|1.2\,\mathrm{nm}|用 $L_c\approx c/\Delta\nu$，具体系数取决于谱形。
+#481 5
+9.13 条纹重合|红光波长 $780\,\mathrm{nm}$，一级亮纹与紫光二级亮纹重合。
+同一角度要求|m_r\lambda_r=m_v\lambda_v|m_r/\lambda_r=m_v/\lambda_v|\lambda_r=\lambda_v|双缝光程差为 $d\sin\theta$。
+紫光波长|390\,\mathrm{nm}|1560\,\mathrm{nm}|520\,\mathrm{nm}|一级红光对应两个紫光波长。
+9.16 双缝暗纹|缝距 $d$，屏距 $L$，第一对暗纹编号为 $\pm1$，编号记为 $j$。
+第 $j$ 级暗纹的光程差绝对值|(\lvert j\rvert-1/2)\lambda|\lvert j\rvert\lambda|(\lvert j\rvert+1/2)\lambda|相消要求奇数倍半波长，第一条从半波长开始。
+远场小角近似下的有符号位置|\operatorname{sgn}(j)(\lvert j\rvert-1/2)\lambda L/d|j\lambda L/d|(\lvert j\rvert-1/2)d/L|远场两路近似平行，近轴时 $\sin\theta\simeq\tan\theta=y/L$。
+9.18 单缝盖片|缝距 $a$，屏距 $L$，在一缝前正入射插入厚 $d$、折射率 $n$ 的玻璃。
+额外光程|(n-1)d|nd|2nd|减去原有空气段。
+近轴亮纹的移动|~向盖片一侧移动 $(n-1)dL/a$|~向另一侧移动 $ndL/a$|~只移动中央条纹|往盖片方向走会缩短该路的几何路程。近轴下各级等量平移。
+9.33 多次反射|正入射空气中的玻璃片，$n=1.5$。用振幅绝对值计算前三束反射光。
+反射与两次透射的场系数大小|0.2,\ 0.8,\ 1.2|0.04,\ 0.96,\ 0.96|0.2,\ 1.2,\ 1.2|用 $r=(n_i-n_t)/(n_i+n_t)$ 和 $t=1+r$，进出方向互换。
+三束场强振幅与入射振幅的比|0.2,\ 0.192,\ 0.00768|0.2,\ 0.04,\ 0.008|0.04,\ 0.192,\ 0.192|第二束乘 $0.8(0.2)1.2$，第三束再乘两次内反射的 $0.2^2$，约 $0.008$。
+9.41 空气劈尖|反射观察空气薄膜，最大厚度 $7.618\times10^{-5}\,\mathrm m$，正入射波长 $500\,\mathrm{nm}$。
+亮纹条件|2t=(m+1/2)\lambda|2t=m\lambda|t=2m\lambda|两次反射中只有一次有半波损失，接触端暗。
+共有多少亮纹|305|304|152|$2t_{\max}/\lambda=304.72$，允许 $m=0$ 到 $304$。
+9.50 抽空气室|Michelson 一臂插入长 $10\,\mathrm{cm}$ 的气室，折射率从 $1.00029$ 降到一，波长 $600\,\mathrm{nm}$。
+往返光程改变的大小|58\,\mu\mathrm m|29\,\mu\mathrm m|580\,\mu\mathrm m|光两次通过气室，变化量为 $2L\Delta n$。
+条纹移动数|96.7|48.3|193.3|除以真空波长，约移动 $97$ 个条纹周期。
+#481 6
+10.2 斜入射衍射|缝宽 $b$，以法线为角度零点，同向取正。求远场积分中的半相位差。
+入射波带来的横向波数|k\sin\theta_i|k\cos\theta_i|k|在缝面投影波矢。若角度从缝面量起，先取余角。
+半相位差 $\beta$|kb(\sin\theta-\sin\theta_i)/2|kb(\sin\theta+\sin\theta_i)|kb\sin\theta/2|出射与入射横向波数相减，乘半缝宽。直通方向相差为零。
+10.8 水中暗纹|空气波长 $1152.2\,\mathrm{nm}$ 的第十暗纹在 $6.2^\circ$，空气和水折射率为 $1.00029,1.33$。
+单缝宽度|10\lambda/\sin6.2^\circ\approx106.7\,\mu\mathrm m|\lambda/\sin6.2^\circ|10\lambda\sin6.2^\circ|单缝暗纹满足 $b\sin\theta=m\lambda$。
+浸水后的第十暗纹角|4.66^\circ|8.26^\circ|6.2^\circ|频率不变，$\sin\theta_w=(n_a/n_w)\sin\theta_a$。
+10.15 双缝包络|缝宽 $0.10\,\mathrm{mm}$，中心距 $0.20\,\mathrm{mm}$，波长 $500\,\mathrm{nm}$，屏距 $2.5\,\mathrm m$。
+用总半宽 $0.15\,\mathrm{mm}$ 算 Fresnel 数|0.018|18|1.8|$F=a^2/(\lambda L)\ll1$，可以用 Fraunhofer 近似。
+中央包络内的干涉主亮纹数|3|5|4|要求 $\lvert m\rvert<d/b=2$，两端二级亮纹恰好缺级，仅剩 $-1,0,1$。
+#481 7
+10.22 微小孔元|把矩形孔的两边都缩小，讨论标量远场模型的归一化方向图。
+两个 $\mathrm{sinc}$ 因子的自变量如何变化|~同时趋零|~同时趋于无穷|~随孔径倒数增长|相位跨度正比于孔宽乘方向余弦。
+归一化辐照度的极限|I(\theta,\phi)/I(0)=1|I(\theta,\phi)/I(0)=0|I(\theta,\phi)/I(0)=\cos^2\theta|两个因子都趋一，忽略倾斜因子时方向图平坦。实际总透射功率仍随面积减小。
+10.40 月面光斑|衍射极限圆孔直径 $2.0\,\mathrm{mm}$，波长 $632.84\,\mathrm{nm}$，月距 $3.76\times10^8\,\mathrm m$。
+第一暗环角半径|1.22\lambda/D\approx3.86\times10^{-4}\,\mathrm{rad}|\lambda/(2D)|2.44\lambda/D|圆孔 Airy 图样用第一暗环定义边界。
+中央光斑直径|290\,\mathrm{km}|145\,\mathrm{km}|290\,\mathrm m|小角下半径约 $145\,\mathrm{km}$，直径再乘二。
+10.46 望远镜分辨率|口径 $5.08\,\mathrm m$，波长 $550\,\mathrm{nm}$，月距 $3.844\times10^8\,\mathrm m$。与瞳孔 $4\,\mathrm{mm}$ 比较。
+Rayleigh 极限，依次用弧度、度和角秒|1.32\times10^{-7},7.57\times10^{-6},0.0272|1.32\times10^{-7},0.0272,7.57\times10^{-6}|2.64\times10^{-7},1.51\times10^{-5},0.0545|用 $1.22\lambda/D$，弧度乘 $180/\pi$ 后再乘 $3600$ 换算。
+望远镜和眼睛可分辨的月面间距|50.8\,\mathrm m,\ 64.5\,\mathrm{km}|50.8\,\mathrm{km},\ 64.5\,\mathrm m|25.4\,\mathrm m,\ 32.2\,\mathrm{km}|角分辨率乘月距，间距与口径成反比。
+#481 8
+8.4 偏振分类|按原题顺序，前两组均为等幅反号分量。后两组以 $u=\omega t-kz$ 表示，为 $(\sin u,\sin(u-\pi/4))$ 与 $(\cos u,\cos(u+\pi/2))$。
+前两组的偏振方向|y=-x|y=x|~圆偏振|两分量比恒为负一，正弦换余弦不改变偏振直线。
+从正 $z$ 端看向原点，横轴向右，后两组分别怎样转|~逆时针椭圆、顺时针圆|~顺时针椭圆、逆时针圆|~都是直线|第三组长轴沿 $y=x$，短长轴比 $\tan(\pi/8)$。第四组为 $(\cos u,-\sin u)$，由右向下转。
+8.8 平面内线偏振|传播方向在 $xy$ 平面，与正 $x$ 轴成 $60^\circ$。电场也在该平面，原点初始场为零。
+选择垂直传播方向的单位矢量|(-\sqrt3,1,0)/2|(1,\sqrt3,0)/2|(0,0,1)|传播方向为 $(1,\sqrt3,0)/2$，点积应为零且电场在平面内。
+沿所选方向的标量场|E_0\sin[k(x+\sqrt3y)/2-\omega t]|E_0\cos[k(x+\sqrt3y)/2-\omega t]|E_0\sin(kz-\omega t)|用正弦满足初值，乘上一步的单位矢量就是完整电场。
+8.26 正交偏振片|第一片出射辐照度为 $I_1$，两正交片之间插入 $45^\circ$ 偏振片。
+中间片后强度|I_1/2|I_1/\sqrt2|0|Malus 定律把电场投影系数平方。
+最后出射强度|I_1/4|0|I_1/2|中间片重设了偏振轴，最后再乘 $\cos^2 45^\circ$。
+8.27 三片透射|自然光 $1000\,\mathrm{W/m^2}$ 通过 $0^\circ,50^\circ$ 的偏振片，再考虑中间加 $25^\circ$ 片。
+不加中间片，输出为多少 $\mathrm{W/m^2}$|500\cos^2 50^\circ\approx206.6|1000\cos^2 50^\circ|500|自然光先减半，再按相对角度投影。
+加入中间片后的输出|500\cos^4 25^\circ\approx337.3|500\cos^2 25^\circ|206.6|两次较小的方向变化合计保留更多光强。
+A 半个波带|半径 $a$ 的圆孔，轴上观察距离 $r_0=2a^2/\lambda$，使用近轴近似。
+波带数|a^2/(\lambda r_0)=1/2|1|2|边缘比中心多走 $a^2/(2r_0)=\lambda/4$。
+相量曲线和相对光强|~四分之一圆弧，$I/I_0=2$|~半圆弧，$I/I_0=4$|~整圆，$I/I_0=0$|相位跨度为 $\pi/2$，取起终点弦矢量，$\lvert1-e^{i\pi/2}\rvert^2=2$。
+B Cornu 螺线|长狭缝对称于观察轴，从中心到边缘包含 $N$ 个半波带。比较一个和两个波带。
+Cornu 螺线取哪两点作弦|u=\pm\sqrt{2N}|u=\pm N/2|u=0,1|由 $\pi u^2/2=N\pi$ 确定端点。弦长平方正比于光强。
+以无限开口为基准，一个与两个波带的强度比依次为|1.579,\ 0.713|0.713,\ 1.579|1,\ 2|代入 $2[C(u)^2+S(u)^2]$，第二波带部分抵消第一波带。
+#481 9
+8.38 Wollaston 棱镜|两块石英楔的光轴互相垂直。画出正入射光分束后的偏振和传播方向。
+穿过斜接面时的本征偏振角色|o\to e,\ e\to o|o\to o,\ e\to e|o\to e,\ e\to e|两片光轴交换，原先的寻常光在第二片变为非常光，另一束相反。
+正双折射石英 $n_e>n_o$，在接面如何画|~前者靠近法线，后者远离，出射正交线偏振|~两束都靠近法线|~两束都变圆偏振|在标准主截面图中标明斜面法线，分别用平面内箭头和垂直纸面的点标偏振，出射两束分开。
+8.55 半波片组|竖直和水平偏振片之间放十片半波片，第 $j$ 片快轴与竖直夹角 $j\pi/40$。假设入射为自然光。
+半波片如何改变方向角|p_j=2j\pi/40-p_{j-1}|p_j=p_{j-1}+2j\pi/40|p_j=j\pi/40|偏振方向关于快轴镜像，$p_0=0$。
+每两片净旋转多少|\pi/20|\pi/40|\pi/10|连续两次镜像转过两轴夹角的两倍，五对后达到 $\pi/4$。
+相对最初入射的输出|1/4|1/2|0|自然光过第一片减半，末片再透过一半。若以第一片后为基准，比值为 $1/2$。
+8.71 蔗糖旋光|比旋光度 $+66.45^\circ$，按分米及 $\mathrm{g/cm^3}$ 计。光程 $1.0\,\mathrm m$，溶液 $1000\,\mathrm{cm^3}$ 中含糖 $10\,\mathrm g$。
+长度和浓度数值|10,\ 0.01|1,\ 0.01|100,\ 0.1|长度换算为分米，质量除以溶液体积。
+相对竖直的旋转角|+6.645^\circ|+66.45^\circ|-6.645^\circ|比旋光度乘长度和浓度，按正旋定义为右旋。
+13.45 傅里叶面|光栅每厘米 $50$ 线，波长 $543.5\,\mathrm{nm}$，透镜焦距 $1\,\mathrm m$。
+光栅周期|2.0\times10^{-4}\,\mathrm m|2.0\times10^{-5}\,\mathrm m|5.0\times10^{-3}\,\mathrm m|每米五千线，取倒数。
+近轴相邻光点间距|2.72\,\mathrm{mm}|0.272\,\mathrm{mm}|5.44\,\mathrm{mm}|衍射角间隔约 $\lambda/d$，焦平面间距乘 $f$。
+13.46 空间滤波|振幅透射率 $[1+\cos(2\pi x/d)]/2$，$d=0.01\,\mathrm{mm}$，波长 $500\,\mathrm{nm}$，两镜焦距分别 $2,1\,\mathrm m$。
+傅里叶面光点位置|0,\ \pm0.10\,\mathrm m|0,\ \pm0.05\,\mathrm m|0,\ \pm0.01\,\mathrm m|直流振幅为 $1/2$，两侧各为 $1/4$，位置为 $\pm f_1\lambda/d$。
+仅通过正负一级时，像面强度周期|2.5\,\mu\mathrm m|5\,\mu\mathrm m|10\,\mu\mathrm m|在两个侧点开小孔并挡住中心。放大率大小为 $1/2$，余弦场平方使周期再次减半。
+怎样得到均匀像|~只在中心开孔，挡住两侧|~只挡中心|~三点全透过|只留直流分量，输出场为常数，理想归一化强度为 $1/4$。
+</script>
+<script>
+const $=id=>document.getElementById(id),base='https://courses.physics.oregonstate.edu/ph423/Winter-2027/',quant='https://paradigms.oregonstate.edu/sv/ph425/Winter-2026/',opt='https://sites.science.oregonstate.edu/~mcintyre/COURSES/ph481/'
+const courses={423:['热力学与统计力学','Winter 2027',base+'syllabus',base+'schedule',h=>base+[0,5652,5656,5659,5663,5664,5666][h]+'.pdf'],425:['量子力学','Winter 2026',quant+'syllabus',quant+'schedule',h=>quant+'5473.pdf'],481:['物理光学','Winter 2023',opt+'CourseInformation.html',opt,h=>opt+'HW/hw'+h+'.pdf']}
+const all=[],key='osu-physics-steps-v1',link=(url,t)=>'<a target="_blank" rel="noopener" href="'+url+'">'+t+' ↗</a>'
+let c,h,q,db={},pick=-1,wrong=[],order,notice=''
+try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
+for(const line of $('bank').textContent.trim().split('\n')){
+ if(line[0]=='#'){[c,h]=line.slice(1).split(' ');continue}
+ let a=line.split('|')
+ if(a.length===2){q={c,h,id:c+'-'+h+'-'+a[0].split(' ')[0],name:a[0],intro:a[1],steps:[],i:all.length};all.push(q)}
+ else q.steps.push(a)
+}
+const groups=c=>[...new Set(all.filter(x=>x.c==c).map(x=>x.h))]
+const fmt=s=>s.split('$').map((x,i)=>i%2?'<span class="math">'+(window.katex?katex.renderToString(x,{throwOnError:true,trust:false}):x)+'</span>':x).join('')
+const ans=x=>fmt(x.startsWith('~')?x.slice(1):'$'+x+'$')
+const done=x=>db[x.id]?.n===x.steps.length
+const button=(text,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+text+'</button>'
+function go(i,retry=false){
+ q=all[i];c=q.c;h=q.h
+ if(retry||!db[q.id])db[q.id]={n:0,miss:retry?false:db[q.id]?.miss}
+ db.last=q.id;save();history.replaceState(null,'','#'+q.id);reset();render()
+}
+function reset(){pick=-1;wrong=[];notice='';order=[0,1,2];for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
+function jump(course,hw){let arr=all.filter(x=>x.c==course&&(hw==null||x.h==hw));go((arr.find(x=>!done(x))||arr[0]).i)}
+function choose(j){pick=j;document.querySelectorAll('.choice').forEach(b=>{let yes=b.dataset.j==j;b.classList.toggle('sel',yes);b.setAttribute('aria-pressed',yes)});$('submit').disabled=false}
+function check(){
+ if(pick<0)return
+ let state=db[q.id]
+ if(pick===0){state.n++;reset();notice='✓ 正确'}
+ else{state.miss=true;wrong.push(pick);pick=-1;notice='请再试一次。先检查条件、方向和单位。'}
+ save();render()
+}
+function render(){
+ let a=courses[c],arr=all.filter(x=>x.c==c),s=db[q.id],k=s.n,n=q.steps.length,st=q.steps[k],missed=all.filter(x=>db[x.id]?.miss)
+ $('tabs').innerHTML=Object.keys(courses).map(t=>button('PH '+t+' · '+courses[t][0],'jump('+t+')',t==c?'active':'')).join('')
+ $('resources').innerHTML='<small>'+a[1]+'　</small>'+link(a[2],'Syllabus · 教学大纲')+link(a[3],'课程表')+link(a[4](h),'HW '+h+' 原版 PDF')
+ $('side').innerHTML='<b>PH '+c+'　'+arr.filter(done).length+' / '+arr.length+' 题</b><progress max="'+arr.length+'" value="'+arr.filter(done).length+'"></progress><select aria-label="作业" onchange="jump(c,this.value)">'+groups(c).map(v=>'<option '+(h==v?'selected':'')+' value="'+v+'">HW '+v+'　·　'+arr.filter(x=>x.h==v).length+' 题</option>').join('')+'</select>'+arr.filter(x=>x.h==h).map(x=>button((done(x)?'✓ ':'')+x.name,'go('+x.i+')',x===q?'active':'')).join('')+'<details><summary>错题重练 · '+missed.length+'</summary>'+missed.map(x=>button(x.c+' / HW '+x.h+' · '+x.name,'go('+x.i+',true)')).join('')+'</details>'
+ let out='<small>PH '+c+'　/　HW '+h+'　/　'+(k===n?'完成':('STEP '+(k+1)+' OF '+n))+'</small><h2>'+q.name+'</h2><div class="brief">'+fmt(q.intro)+'</div>'
+ if(q.id=='423-2-1')out+=link('https://webbook.nist.gov/chemistry/fluid/','NIST 流体数据')
+ function review(j){let r=q.steps[j];return '<div class="good"><b>✓ '+(j+1)+'　'+fmt(r[0])+'</b><div>'+ans(r[1])+'</div>'+fmt(r[4])+'</div>'}
+ if(st){
+ if(k>1)out+='<details><summary>前面的推导</summary>'+q.steps.slice(0,k-1).map((_,j)=>review(j)).join('')+'</details>'
+ if(k)out+=review(k-1)
+ out+='<h3>'+fmt(st[0])+'</h3>'+order.map((j,i)=>'<button aria-pressed="false" data-j="'+j+'" class="choice" '+(wrong.includes(j)?'disabled':'')+' onclick="choose('+j+')"><b>'+'ABC'[i]+'</b><span class="scroll">'+ans(st[j+1])+'</span></button>').join('')+'<div aria-live="polite">'+(wrong.length?'<div class="bad">'+notice+'</div>':'')+'</div><button id="submit" class="go" onclick="check()" disabled>提交答案</button>'
+ }else{
+ out+='<h3>✓ 最终答案与推导</h3>'+q.steps.map((_,j)=>review(j)).join('')+diagram(q.id)
+ if(q.id=='425-3-3')out+='<p>输入五组上方计数</p><div class="row">'+[1,2,3,4,5].map(i=>'<input type="number" min="0" max="10000" placeholder="第 '+i+' 组" aria-label="第 '+i+' 组">').join('')+button('画直方图','hist()')+'</div><div id="plot"></div>'
+ }
+ out+='<hr><div class="row">'+(q.i?button('上一题','go('+(q.i-1)+')'):'')+button('重做本题','go('+q.i+',true)')+(q.i<all.length-1?button('下一题 →','go('+(q.i+1)+')',st?'':'go'):button('回到第一题','go(0)'))+'</div>'
+ $('quiz').innerHTML=out
+ if($('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView()
+}
+function hist(){
+ const fields=[...document.querySelectorAll('#quiz input')],nums=fields.map(f=>f.valueAsNumber)
+ if(nums.some(x=>!Number.isInteger(x)||x<0||x>10000))return $('plot').textContent='每组请输入 0 到 10000 之间的整数。'
+ let avg=nums.reduce((a,b)=>a+b)/50000,bins=nums.map(x=>Math.min(499,Math.floor(x/20))),lo=Math.max(0,Math.min(...bins)-1),hi=Math.min(500,Math.max(...bins)+2),w=440/(hi-lo),x=30+(avg*500-lo)*w
+ let bars=[...new Set(bins)].map(i=>{let n=bins.filter(b=>b===i).length,l=30+(i-lo)*w;return '<rect fill="#087669" x="'+l+'" y="'+(160-n*26)+'" width="'+w+'" height="'+(n*26)+'"/><text x="'+(l+w/2)+'" y="'+(153-n*26)+'" text-anchor="middle">'+n+'</text>'}).join('')
+ $('plot').innerHTML=fmt('合并估计 $\\hat p='+avg.toFixed(5)+'$，红线为均值。箱宽 $0.002$，柱高为组数。')+'<svg viewBox="0 0 500 195">'+bars+'<path stroke="#b84030" stroke-width="2" d="M'+x+' 10V160"/><path stroke="#193735" d="M30 160H470"/><text x="30" y="182">'+(lo/500).toFixed(3)+'</text><text x="470" y="182" text-anchor="end">'+(hi/500).toFixed(3)+'</text></svg>'
+}
+function diagram(id){
+const svg=(body,caption)=>'<figure style="margin:18px 0"><svg viewBox="0 0 520 245" role="img" aria-label="'+caption+'">'+body+'</svg><figcaption>'+caption+'</figcaption></figure>'
+const path=(d,color='#176d64')=>'<path d="'+d+'" stroke="'+color+'" stroke-width="2" fill="none"/>'
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="14">'+t+'</text>'
+if(id=='423-2-3'){
+const pts=[[3.5,850],[2.96,1000],[3.28,900],[3.69,800],[4.26,700]],xy=([v,p])=>[65+220*(v-2.8),195-(p-650)*.45]
+let body=path('M65 15V195H485','#465958')
+for(let p=700;p<=1000;p+=100)body+=label(17,xy([3,p])[1]+4,p)
+for(let v of [3,3.5,4,4.5])body+=label(xy([v,700])[0]-5,215,v)
+body+=path('M'+pts.slice(1).map(u=>xy(u).join(' ')).join('L'))
+for(let [i,u] of pts.entries()){let [x,y]=xy(u);body+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(i?'#176d64':'#bf5022')+'"/>'}
+return svg(body+label(230,96,'A')+label(80,18,'压强 (Pa)')+label(368,237,'体积 (m³)'),'350 K 等温线的局部读图示意。橙点为 A，折线连接相邻的近似读数。')
+}
+if(id=='481-0-1')return svg(path('M10 115H510 M220 12V215 M216 22L220 12L224 22 M216 205L220 215L224 205 M40 115V65 M36 74L40 65L44 74 M490 115V190 M486 181L490 190L494 181','#334c50')+path('M40 65H220L490 190')+path('M40 65L490 190','#b45926')+path('M40 65L220 190H490','#5169bd')+label(22,53,'物')+label(480,212,'像')+label(107,134,'F')+label(324,134,'F′'),'三条主光线在右侧屏幕相交')
+if(id=='423-1-1')return svg('<rect x="54" y="44" width="404" height="170" fill="#dfefed"/>'+path('M134 24V174H384V24 M134 74H384 M259 74V5 M267 74V5 M136 80H382 M78 15V151 M66 151H90 M386 55H406 M386 75H406 M386 95H406 M386 115H406')+label(90,201,'恒温浴')+label(181,132,'气体 · 测吸热量')+label(18,32,'温度计')+label(290,27,'可移动活塞')+label(406,134,'体积刻度'),'缓慢移动活塞，恒温浴的放热量需扣除装置热损失。')
+if(id=='423-5-2'){
+let body=path('M35 15V208H500 M35 172H500','#526c69')
+;[.25,.29,.34].forEach((t,i)=>{let d='';for(let j=1;j<=500;j++){let x=1+j/100,y=172-600*(t/(x-1)-1/(x*x));if(y>10)d+=(d?'L':'M')+(35+j*.92)+' '+y}body+=path(d,['#167365','#cf7532','#5d64ba'][i])})
+return svg(body+label(32,228,'1')+label(122,228,'2')+label(490,228,'6')+label(160,22,'0.25  绿　 0.29  橙　 0.34  蓝'),'横轴为约化体积，纵轴为无量纲压强。')
+}
+if(id=='481-8-A')return svg(path('M175 205A140 140 0 0 1 315 65')+path('M175 205L315 65L303 69 M315 65L311 77','#c46536')+path('M175 205H315V65','#adb9b8')+label(125,221,'起点')+label(324,60,'终点'),'四分之一圆弧的弦给出合振幅。')
+if(id=='481-8-B'){
+let x=0,y=0,body=''
+for(let sign of [-1,1]){x=0;y=0;let d='M260 122';for(let j=1;j<=3000;j++){let u=(j-.5)/1000,a=Math.PI*u*u/2;x+=sign*.138*Math.cos(a);y-=sign*.138*Math.sin(a);d+='L'+(260+x).toFixed(2)+' '+(122+y).toFixed(2);if(sign===1&&(j==1414||j==2000))body+=path('M'+(260-x)+' '+(122-y)+'L'+(260+x)+' '+(122+y),j==1414?'#c46536':'#5364b4')}body+=path(d)}
+return svg(body,'Cornu 螺线。橙色长弦为一个波带，蓝色短弦为两个波带。')
+}
+if(id=='481-9-8.38')return svg(path('M150 30H360V210H150Z M210 30L300 210','#405b63')+path('M16 120H255L360 104L507 77')+path('M255 120L360 136L507 163','#bc6432')+label(173,85,'⊙')+label(294,78,'↕')+label(408,64,'e  ⊙')+label(406,181,'o  ↕'),'石英双楔示意。点表示垂直纸面，箭头表示平面内，分离角已放大。')
+return ''
+}
+$('list').innerHTML=Object.entries(courses).map(([t,a])=>'<p><b>PH '+t+' · '+a[1]+'</b>　'+link(a[2],'Syllabus')+'</p>'+groups(t).map(v=>link(a[4](v),'HW '+v)).join('　')).join('')+'<p>PH 425 额外练习　'+[5418,5487,5489].map((x,i)=>link(quant+x+'.pdf',['本征矢量','补充练习一','补充练习二'][i])).join('　')+'</p>'
+go((all.find(x=>x.id===(location.hash.slice(1)||db.last))||all.find(x=>x.c===location.hash.slice(1))||all[0]).i)
+</script></html>
