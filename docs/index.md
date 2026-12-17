@@ -10,6 +10,12 @@ Notes on physics, mathematics, semiconductors, and computational research.
 
 Several articles began as personal technical notes or Chinese answers on Zhihu and were later translated and edited into English.
 
+## PH 423 · Thermal Physics
+
+[**Homework 1 · 热力学分步选择题与详细解答（24 步）**](course-practice/ph423/homework-1/index.html)
+
+等温熵变实验示意图、量纲分析、强度量与广延量；支持逐步提交、错题重练与进度保存。
+
 ## MTH 231 · 期末模拟考试与图解（Final Review）
 
 [**▶ 开始 MTH 231 期末模拟考试 · 16 道同型题（含图论题图形）**](course-practice/logic/final-review-structure/index.html)
