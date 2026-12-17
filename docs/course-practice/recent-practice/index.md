@@ -6,6 +6,10 @@ title: 近期练习链接
 
 按课程打开最近新写的练习题。
 
+## PH 423 · 热力学
+
+- [Homework 1 · 两大题 / 24 步选择题与中英解析（2026-12-17）](../ph423/homework-1/index.html)
+
 ## MTH 231 · 离散数学
 
 - [轮换 15 · 四点最短 Hamilton 回路 · 5 道原创带图复习（2026-12-12）](../logic/rotation-15-hamilton-tsp/)
