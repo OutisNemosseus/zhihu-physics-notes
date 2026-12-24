@@ -72,6 +72,8 @@ title: 近期练习链接
 
 ## MTH 256 · 微分方程
 
+- [轮换 22 · 矩形输入下的初值问题 · 5 道原创复习（2026-12-24）](../differential-equations/rotation-22-pulse-ivp/)
+
 - [轮换 18 · 矩形脉冲的拉普拉斯变换 · 5 组原创带图复习（2026-12-18）](../differential-equations/rotation-18-rectangular-pulses/)
 
 - [轮换 14 · 分段斜坡的拉普拉斯变换 · 5 道原创带图复习（2026-12-10）](../differential-equations/rotation-14-ramp-to-plateau/)
