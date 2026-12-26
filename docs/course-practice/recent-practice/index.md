@@ -37,6 +37,8 @@ title: 近期练习链接
 
 ## ENGR 202 · 电路
 
+- [轮换 23 · 带负载的 RC 低通 · 5 道原创电路图题（2026-12-26）](../engr202/rotation-23-loaded-rc-lowpass/)
+
 - [轮换 16 · 理想变压器的反射阻抗 · 5 道原创电路图题（2026-12-14）](../engr202/rotation-16-reflected-impedance/)
 
 - [轮换 10 · 理想变压器两侧波形 · 5 道原创带图练习（2026-12-02）](../engr202/rotation-10-ideal-transformer/)
