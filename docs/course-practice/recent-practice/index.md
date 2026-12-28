@@ -12,6 +12,8 @@ title: 近期练习链接
 
 ## MTH 231 · 离散数学
 
+- [轮换 24 · 欧拉回路 · 5 道原创带图复习（2026-12-28）](../logic/rotation-24-euler-circuits/)
+
 - [轮换 19 · 有序根树的前序与后序 · 5 道原创带图复习（2026-12-20）](../logic/rotation-19-tree-traversals/)
 
 - [轮换 15 · 四点最短 Hamilton 回路 · 5 道原创带图复习（2026-12-12）](../logic/rotation-15-hamilton-tsp/)
